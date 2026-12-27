@@ -1,22 +1,17 @@
-# Little Muslim World — Founder Starter Kit v0.1
-**Little Hearts. Big Kindness. Endless Adventures.**
-27 Desember 2026 · Panduan eksekusi solo founder + AI · Working brand, belum diperiksa merek.
+# Founder documentation — integrated into the application repository
 
-## Mulai hari ini (2–3 jam)
-1. Buka prototype privat Little Muslim World dan mainkan Chef, Dash, dan Garden.
-2. Salin dokumen ini ke folder repository baru atau checkout source Site Anda. Simpan AGENTS.md dan CLAUDE.md di root.
-3. Pilih satu coding agent sebagai builder (Codex atau Claude Code); model lain reviewer independen.
-4. Tempel prompt FIRST TASK dari 05-PROMPTS. Jangan meminta implementasi seluruh platform sekaligus.
-5. Gunakan 06-OPERATIONS/TASKS.md, log bug, dan commit satu increment stabil.
-6. Jangan beli layanan atau publikasikan game sampai prototype lolos playtest orang tua, review konten dan privasi.
+All previous founder kit subjects are retained. This is the v0.2 Bun Edition; prototype gameplay remains v0.1. The active instructions all use Bun.
 
-## Isi kit
-- 01-PRODUCT: visi, persyaratan, model bisnis, strategi growth.
-- 02-GAME-DESIGN: GDD ringkas, progression, kurikulum dan sepuluh mini-game.
-- 03-CREATIVE: identitas, karakter orisinal, art direction.
-- 04-ENGINEERING: arsitektur, instruksi coding agent dan setup.
-- 05-PROMPTS: master prompt, sprint prompts, review & QA.
-- 06-OPERATIONS: roadmap, backlog, budget, keselamatan anak, playtest.
-- 07-ASSETS: standar pipeline aset dan lisensi.
+## Reading order
+1. [Product Vision](01-PRODUCT/PRODUCT_VISION.md), [Product Requirements](01-PRODUCT/PRODUCT_REQUIREMENTS.md), [Business Model](01-PRODUCT/BUSINESS_MODEL.md)
+2. [GDD](02-GAME-DESIGN/GDD.md), [Learning Framework](02-GAME-DESIGN/LEARNING_FRAMEWORK.md)
+3. [Art Direction](03-CREATIVE/ART_DIRECTION.md)
+4. [Architecture](04-ENGINEERING/ARCHITECTURE.md), [Agent Setup](04-ENGINEERING/AGENT_SETUP.md), [Bun Workflow](04-ENGINEERING/BUN_WORKFLOW.md)
+5. [Start Here](05-PROMPTS/START_HERE.md), [Master Prompt](05-PROMPTS/MASTER_PROMPT.md), [Development Prompts](05-PROMPTS/DEVELOPMENT_PROMPTS.md), [QA Prompts](05-PROMPTS/QA_PROMPTS.md)
+6. [Tasks](06-OPERATIONS/TASKS.md), [Roadmap](06-OPERATIONS/ROADMAP.md), [Budget](06-OPERATIONS/BUDGET.md), [Child Safety](06-OPERATIONS/CHILD_SAFETY.md), [Playtest](06-OPERATIONS/PLAYTEST.md)
+7. [Asset Pipeline](07-ASSETS/ASSET_PIPELINE.md)
+8. [Bun Edition QA](QA_REPORT.md), [Unified Kit Validation](UNIFIED_KIT_VALIDATION.md)
 
-Prototype source berada di repository Site (React + TypeScript + Vite + Three.js + React Three Fiber + Zustand). Kit ini adalah dokumentasi portabel, bukan source code duplikat. Tidak ada kredensial/secret atau layanan berbayar.
+Canonical agent instructions: [root AGENTS.md](../AGENTS.md), [root CLAUDE.md](../CLAUDE.md). The original duplicate copies contained identical text, so only one canonical pair is retained at root.
+
+Historic references: [history](history/README.md) retains the previous npm-based proof and README material. Do not follow historic setup commands. Current instructions are in root README, AGENTS and CLAUDE. See the [changelog](../CHANGELOG.md) for changes between kit versions.

@@ -1,4 +1,5 @@
-# Sprint prompts
+# Sprint prompts — Bun Edition v0.2
+For every implementation prompt: use the existing Bun-managed dependencies, bun.lock and Node-compatible tooling; run `bun run build` and `bun run test` (Vitest) when relevant. Do not use the native Bun test runner.
 ## P01 — mobile and 3D polish
 Act as technical artist. Improve orthographic diorama framing at 360–430px, soft shadow performance and pointer hit targets. Preserve accessible HTML tiles and 2D fallback. Test both rendering modes, not just screenshots. Only touch scene, related CSS and tests. Keep bundled assets local.
 ## P02 — Dash

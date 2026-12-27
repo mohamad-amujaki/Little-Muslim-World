@@ -1,5 +1,5 @@
 # Technical architecture
-Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in package-lock.json.
+Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in `bun.lock`. Bun Edition v0.2 migrates the package manager only; application remains v0.1. Node.js remains the runtime for Node-oriented tooling and the local demo server.
 Current files:
 - src/main.tsx: application shell, navigation, settings, parent information, garden
 - src/world.tsx: scene primitives, diorama, camera, lighting, procedural characters
@@ -7,10 +7,10 @@ Current files:
 - src/state.ts: guest storage schema and validation, store and rewards
 - src/styles.css: responsive styling, WebGL2 fallback
 - src/logic.test.ts: deterministic logic tests
-- package.json / package-lock.json / tsconfig.json / vite.config.ts
-Commands: npm ci; npm run dev; npm run build; npm test. Use a supported LTS Node, lockfile and source control.
+- package.json / bun.lock / tsconfig.json / vite.config.ts
+Commands: bun install --frozen-lockfile; bun run dev; bun run build; bun run test. Use Bun 1.5.0 as validated in `package.json`, a compatible LTS Node (tested v24), the single Bun lockfile and source control. Run Vitest through `bun run test`, never the native Bun test runner.
 Future modularization: lazy-load games, split modules by shared typed GameDefinition and GameResult; central locale catalogs and tests; IndexedDB migration for more complex saves; service worker with explicit offline tests; performance profiling. Avoid Phaser/Rapier/Drei until justified.
 Storage: schema version 1, stars, completed games, decorations, language, age range, reduced motion. Save locally; invalid older or unknown versions reset safely. Cross-device sync is not implemented. Do not use local storage for sensitive data.
 Performance targets (not measured real-device): under 3MB compressed initial download, 30 FPS on low-end supported devices, 60 FPS aspirational; adapt DPR, light and shadows, batch meshes, lazy loads, test actual devices. Three requires WebGL2; CSS and HTML fallback preserve game loop. 
 ## Deployment
-Preview private via Site; for future external deployment build dist and host statically. Do not publish publicly or introduce paid services without founder approval. Never commit secrets.
+Local-first preview via node serve.mjs or bun run dev. Earlier private Site registration did not complete deployment; see docs/QA_REPORT.md. For future external deployment build dist and host statically only after founder approval. Do not publish publicly or introduce paid services without founder approval. Never commit secrets.

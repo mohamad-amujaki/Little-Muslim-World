@@ -1,0 +1,94 @@
+# Little Muslim World — Prototype v0.2 (Bun Edition)
+**Little Hearts. Big Kindness. Endless Adventures.**
+
+**Prototype aplikasi v0.2 (Bun Edition)** | Kelanjutan Unified Starter Kit dengan peningkatan visual dan gameplay. Source code, dokumentasi founder, dan demo dalam satu folder.
+Target: anak Muslim 5–12 tahun; global, English + Bahasa Indonesia; browser-first, privacy-first.
+
+## 1. Mulai di sini
+
+Ekstrak ZIP, lalu buka folder **Little-Muslim-World** (folder yang mengandung `package.json`, `AGENTS.md`, dan `CLAUDE.md`) sebagai workspace di Codex, Claude Code, atau editor lokal. Jangan membuka folder `src` atau `docs` saja. Tidak perlu menggabungkan file lagi.
+
+### Pilihan A — mainkan demo tanpa setup project
+
+Buka `preview/Little-Muslim-World-Playable-v0.2.html` menggunakan browser laptop. Ini adalah build HTML mandiri dari prototype V0.2 yang disertakan untuk review cepat; bukan source utama. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
+
+### Pilihan B — jalankan production build yang sudah tersedia
+
+Prasyarat: Node.js. Dari terminal pada root folder:
+
+```sh
+node serve.mjs
+```
+
+Buka http://127.0.0.1:4173 di browser. Stop dengan Ctrl+C. Instalasi dependency tidak diperlukan untuk demo ini. Jangan membuka `dist/index.html` langsung melalui File Explorer karena ES module memerlukan HTTP server.
+
+### Pilihan C — mode development (direkomendasikan)
+
+Gunakan Bun 1.5.0 (versi tervalidasi pada kit, lihat packageManager dalam package.json), Node.js LTS yang kompatibel (tooling diuji dengan Node 24), dan Git bila ingin version control. Bun dipakai sebagai package manager dan script runner; Node tetap tersedia bagi Vite/Vitest/TypeScript dan server demo. Cek `bun --version` dan `node --version` sebelum menjalankan perintah. Jika Bun belum terpasang, ikuti https://bun.com/docs/installation.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+Untuk perubahan dependency yang telah disetujui, gunakan `bun add <package>` / `bun remove <package>`, kemudian commit `bun.lock`. Hindari menjalankan package manager lain pada project ini. Gunakan `bun run test` (Vitest), bukan `bun test` (runner bawaan Bun).
+
+Buka URL lokal yang ditampilkan terminal. Mode development default hanya mendengarkan localhost. Jangan membuka layanan ke internet atau melakukan deployment publik tanpa persetujuan founder.
+Untuk pengujian HP/tablet pada jaringan Wi-Fi pribadi yang sama, Anda dapat memilih secara eksplisit:
+
+```sh
+bun run dev --host 0.0.0.0
+```
+
+Gunakan alamat Network yang ditampilkan terminal. Hentikan server setelah pengujian. Jangan aktifkan port forwarding atau akses publik.
+
+## 2. Mulai dengan Codex / Claude Code
+
+- **Codex:** buka root folder sebagai workspace. Baca `AGENTS.md`, lalu ikuti [prompt builder](docs/05-PROMPTS/START_HERE.md).
+- **Claude Code:** dari root folder, jalankan `claude` apabila CLI sudah terpasang dan masuk ke akun. Baca `CLAUDE.md` dan `AGENTS.md`, lalu gunakan prompt reviewer atau builder yang sesuai.
+- **Dua-model workflow:** satu agent menjadi builder; agent lain melakukan review berbasiskan bukti setelah implementasi. Jangan menjalankan dua agent yang mengedit file sama secara bersamaan.
+- Founder memilih dan menyetujui satu tugas kecil saja sebelum perubahan. Mulai dari evaluasi prototype V0.2 di perangkat aktual; bukan membangun 10 mini-game sekaligus.
+
+## 3. Struktur repository
+
+| Path | Fungsi |
+|---|---|
+| `src/` | Aplikasi React, scene Three.js/R3F, game, state, CSS, unit tests |
+| `public/` | Aset lokal (gambar desa fallback) |
+| `dist/` | Production build untuk demo lokal |
+| `preview/` | Demo mandiri HTML V0.2, untuk review tanpa project |
+| `docs/01-PRODUCT/` | Vision, PRD, business model |
+| `docs/02-GAME-DESIGN/` | Game Design Document dan learning framework |
+| `docs/03-CREATIVE/` | Art direction dan karakter |
+| `docs/04-ENGINEERING/` | Arsitektur, setup agent, Bun workflow dan dokumentasi teknis |
+| `docs/05-PROMPTS/` | Master prompt, prompt implementasi, QA dan prompt pertama |
+| `docs/06-OPERATIONS/` | Roadmap, tasks, budget, child safety dan playtest |
+| `docs/07-ASSETS/` | Asset pipeline dan lisensi |
+| `docs/QA_REPORT.md` | Hasil QA Bun Edition dan keterbatasan |
+| `docs/UNIFIED_KIT_VALIDATION.md` | Validasi migrasi dan isi kit |
+| `docs/history/` | Bukti historis versi npm; jangan gunakan perintah setup di sana |
+| `AGENTS.md`, `CLAUDE.md` | Instruksi canonical bagi coding agents |
+| `package.json`, `bun.lock` | Dependency dan lockfile |
+| `serve.mjs` | Server HTTP lokal sederhana untuk production build |
+
+Lihat [changelog](CHANGELOG.md), [indeks dokumentasi](docs/README.md) dan [Bun workflow](docs/04-ENGINEERING/BUN_WORKFLOW.md). Dokumentasi npm asli disimpan hanya sebagai referensi historis; root README adalah instruksi setup terkini.
+
+## 4. Verifikasi setiap perubahan
+
+```sh
+bun install --frozen-lockfile
+bun run build
+bun run test
+```
+
+Jika menggunakan Git, inisialisasi secara opsional dengan `git init`, periksa `git status`, lalu buat commit baseline. Tidak ada repository remote, token, API key, atau akun berbayar yang dikonfigurasi dalam ZIP ini. Regenerasi demo HTML setelah build: bun run preview:html. File hasil build (`dist/`, `preview/`) disertakan dalam ZIP untuk kenyamanan dan diabaikan oleh Git.
+
+## 5. Status prototype dan batasan
+
+Saat ini: village hub prosedural 3D dengan fallback ilustrasi; Ramadan Dash, Little Iftar Chef, Kindness Garden (dekorasi lentera sederhana); Kindness Stars; kelompok usia; dua bahasa; pengaturan motion; pilihan Zayd/Maryam; Auto/Eco/Detail/Ilustrasi; progress lokal. Tidak ada akun anak, iklan, chat, tracking SDK, transaksi, cloud sync, PWA, soundtrack, share-card atau seluruh 10 game.
+
+Real-device WebGL2, layar Android/iOS/iPad, performa, aksesibilitas lengkap, buku kurikulum dan review qualified human masih perlu diuji/ditinjau. Prototype belum siap rilis publik. Hosting privat sebelumnya belum berhasil karena kegagalan sinkronisasi sertifikat Git; gunakan demo lokal dahulu. Target revenue/viralitas adalah hipotesis, bukan jaminan.
+
+## 6. Next action
+
+Baca [Panduan playtest V0.2](docs/06-OPERATIONS/DEVICE_PLAYTEST_V02.md), lalu [START_HERE](docs/05-PROMPTS/START_HERE.md), pilih satu tugas P0 dari [TASKS](docs/06-OPERATIONS/TASKS.md), jalankan baseline dan dokumentasikan temuan aktual.
