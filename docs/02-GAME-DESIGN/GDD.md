@@ -26,3 +26,6 @@ Stars are earned through play, spent on reversible decoration. No expiring rewar
 
 ## V0.3
 The three existing activities remain unchanged in core rules and rewards. Rigged GLB characters appear in hub/garden and Dash; optional character studio enables a close-up, pose selection, face controls and model rotation. Reduced motion stops animation; illustrated devices show real stills and original game fallbacks.
+
+## V0.4 village exploration
+Loop: choose Zayd or Maryam → explore with arrows, D-pad or tap → approach a place → interact → learn or enter activity → return to same place. No timed challenge or score for ordinary exploration. Noor and a companion model kindness; fixed dialogue, never free-text chat. The mosque has respectful descriptive information only, not a game/religious score. Three active mini-games kept; future seven remain backlog. All dialogue needs qualified review.

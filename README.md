@@ -1,7 +1,7 @@
-# Little Muslim World — Prototype v0.3 (Bun Edition)
+# Little Muslim World — Prototype v0.4 (Bun Edition)
 **Little Hearts. Big Kindness. Endless Adventures.**
 
-**Prototype aplikasi v0.3 (Bun Edition)** | Kelanjutan Unified Starter Kit dengan aset GLB, rig skeletal, facial morph dan profil LOD. Source code, dokumentasi founder, dan demo dalam satu folder.
+**Prototype aplikasi v0.4 (Bun Edition)** | Kelanjutan V0.3 dengan eksplorasi desa interaktif, GLB lingkungan, NPC, kamera follow, collision dan navigasi. Source code, dokumentasi founder, dan demo dalam satu folder.
 Target: anak Muslim 5–12 tahun; global, English + Bahasa Indonesia; browser-first, privacy-first.
 
 ## 1. Mulai di sini
@@ -10,7 +10,7 @@ Ekstrak ZIP, lalu buka folder **Little-Muslim-World** (folder yang mengandung `p
 
 ### Pilihan A — mainkan demo tanpa setup project
 
-Buka `preview/Little-Muslim-World-Playable-v0.3.html` menggunakan browser laptop. Ini adalah build HTML mandiri dari prototype V0.3 yang disertakan untuk review cepat; bukan source utama. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
+Buka `preview/Little-Muslim-World-Playable-v0.4.html` menggunakan browser laptop. Ini adalah build HTML mandiri dari prototype V0.4 yang disertakan untuk review cepat; bukan source utama. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
 
 ### Pilihan B — jalankan production build yang sudah tersedia
 
@@ -47,7 +47,7 @@ Gunakan alamat Network yang ditampilkan terminal. Hentikan server setelah penguj
 - **Codex:** buka root folder sebagai workspace. Baca `AGENTS.md`, lalu ikuti [prompt builder](docs/05-PROMPTS/START_HERE.md).
 - **Claude Code:** dari root folder, jalankan `claude` apabila CLI sudah terpasang dan masuk ke akun. Baca `CLAUDE.md` dan `AGENTS.md`, lalu gunakan prompt reviewer atau builder yang sesuai.
 - **Dua-model workflow:** satu agent menjadi builder; agent lain melakukan review berbasiskan bukti setelah implementasi. Jangan menjalankan dua agent yang mengedit file sama secara bersamaan.
-- Founder memilih dan menyetujui satu tugas kecil saja sebelum perubahan. Mulai dari evaluasi prototype V0.3 di perangkat aktual; bukan membangun 10 mini-game sekaligus.
+- Founder memilih dan menyetujui satu tugas kecil saja sebelum perubahan. Mulai dari evaluasi prototype V0.4 di perangkat aktual; bukan membangun 10 mini-game sekaligus.
 
 ## 3. Struktur repository
 
@@ -56,7 +56,7 @@ Gunakan alamat Network yang ditampilkan terminal. Hentikan server setelah penguj
 | `src/` | Aplikasi React, scene Three.js/R3F, game, state, CSS, unit tests |
 | `public/` | Aset lokal (gambar desa fallback) |
 | `dist/` | Production build untuk demo lokal |
-| `preview/` | Demo mandiri HTML V0.3, untuk review tanpa project |
+| `preview/` | Demo mandiri HTML V0.4, untuk review tanpa project |
 | `docs/01-PRODUCT/` | Vision, PRD, business model |
 | `docs/02-GAME-DESIGN/` | Game Design Document dan learning framework |
 | `docs/03-CREATIVE/` | Art direction dan karakter |
@@ -85,13 +85,13 @@ Jika menggunakan Git, inisialisasi secara opsional dengan `git init`, periksa `g
 
 ## 5. Status prototype dan batasan
 
-Saat ini: village hub prosedural 3D dengan fallback ilustrasi; Ramadan Dash, Little Iftar Chef, Kindness Garden (dekorasi lentera sederhana); Kindness Stars; kelompok usia; dua bahasa; pengaturan motion; pilihan Zayd/Maryam; Auto/Eco/Detail/Ilustrasi; progress lokal. Tidak ada akun anak, iklan, chat, tracking SDK, transaksi, cloud sync, PWA, soundtrack, share-card atau seluruh 10 game.
+Saat ini: mode eksplorasi desa V0.4 + village hub prosedural 3D dengan fallback ilustrasi; Ramadan Dash, Little Iftar Chef, Kindness Garden (dekorasi lentera sederhana); Kindness Stars; kelompok usia; dua bahasa; pengaturan motion; pilihan Zayd/Maryam; Auto/Eco/Detail/Ilustrasi; progress lokal. Tidak ada akun anak, iklan, chat, tracking SDK, transaksi, cloud sync, PWA, soundtrack, share-card atau seluruh 10 game.
 
 Real-device WebGL2, layar Android/iOS/iPad, performa, aksesibilitas lengkap, buku kurikulum dan review qualified human masih perlu diuji/ditinjau. Prototype belum siap rilis publik. Hosting privat sebelumnya belum berhasil karena kegagalan sinkronisasi sertifikat Git; gunakan demo lokal dahulu. Target revenue/viralitas adalah hipotesis, bukan jaminan.
 
 ## 6. Next action
 
-Baca [Panduan playtest V0.3](docs/06-OPERATIONS/DEVICE_PLAYTEST_V03.md), lalu [START_HERE](docs/05-PROMPTS/START_HERE.md), pilih satu tugas P0 dari [TASKS](docs/06-OPERATIONS/TASKS.md), jalankan baseline dan dokumentasikan temuan aktual.
+Baca [Panduan playtest V0.4](docs/06-OPERATIONS/DEVICE_PLAYTEST_V04.md), lalu [START_HERE](docs/05-PROMPTS/START_HERE.md), pilih satu tugas P0 dari [TASKS](docs/06-OPERATIONS/TASKS.md), jalankan baseline dan dokumentasikan temuan aktual.
 
 
 ## V0.3 Premium character pipeline
@@ -100,3 +100,9 @@ Baca [Panduan playtest V0.3](docs/06-OPERATIONS/DEVICE_PLAYTEST_V03.md), lalu [S
 - Buka URL development dengan ?perf=1 (mis. http://localhost:5173/?perf=1) untuk estimasi FPS, draw calls, triangles dan DPR secara lokal. HUD tidak mengirim data.
 - Model Blender editable: models/. Generator: tools/generate_assets.py. Paket tidak membutuhkan Blender untuk bermain atau build. Enam GLB tersedia di public/models/.
 - Verifikasi tambahan: bun run assets:verify (GLTFLoader dan AnimationMixer CPU, bukan benchmark GPU). Baca docs/07-ASSETS/PREMIUM_ASSETS_V03.md dan docs/QA_REPORT.md.
+
+## V0.4 Interactive World & Exploration
+- Dari hub pilih **Explore village / Jelajahi desa**. Jalankan Zayd/Maryam dengan tombol panah, WASD, atau D-pad. Tap/click permukaan peta atau pilih tujuan; A* memilih rute aman. Interaksi aktif jika dekat tujuan, dengan E atau tombol Interaksi.
+- Tujuh tempat interaktif, termasuk dua NPC (Noor dan sahabat); tiga aktivitas lama dapat dibuka dari tempatnya. Setelah selesai/kembali, posisi di desa dipertahankan selama sesi. Tombol Pulang mengembalikan ke spawn. Save bintang/dekorasi tetap schema v1.
+- GLB lingkungan Detail/Eco dan sumber Blender editable tersedia. Scene 3D memakai kamera follow; jika WebGL2 tidak tersedia atau scene gagal, peta 2D interaktif menggunakan simulation engine yang sama. Eco mengurangi triangles; bukan jaminan FPS.
+- Verifikasi: bun run world:verify, bun run assets:verify, bun run build, bun run test, bun run preview:html. Baca [Environment V0.4](docs/07-ASSETS/ENVIRONMENT_V04.md) dan [QA](docs/QA_REPORT.md).

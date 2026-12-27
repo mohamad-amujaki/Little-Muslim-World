@@ -1,3 +1,9 @@
+# V0.4 (Bun Edition) — Interactive World & Exploration
+- Added original environment GLB Detail and Eco, editable Blender scene, deterministic generator and world metric checks.
+- Added player-controlled exploration, 2D interactive fallback, follow camera, shared collision/A* navigation, seven destinations and localized NPC dialogue.
+- Existing mini-games remain available through hub and exploration; restore session position on return, v1 progress unchanged.
+- 13 navigation tests added; no dependency changes. Real-device review remains open.
+
 # Changelog
 
 ## Unified Starter Kit v0.2 — Bun Edition

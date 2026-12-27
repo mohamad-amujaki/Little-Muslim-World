@@ -13,3 +13,6 @@ Dates are target windows, not commitments. Ramadan 2027 date subject to official
 | Week 6 | Founder release decision, organic parent distribution | Signed checklist; public only with approval |
 If schedule slips, reduce scope to hub + best single game with reviewed content. Do not ship all ten games at once.
 After Ramadan: Eid Studio and Kindness Heroes; later Buddy and Market; then Arabic, Lost Lantern and Bedug Beat. Expand language, institution, and monetization only after validation.
+
+## V0.4 release gate
+Interactive world baseline implemented; P14 actual-device testing and P03 content review before private family beta. Next scope after results: polish collision/camera, NPC guidance or performance as evidence indicates; defer additional games, monetization and public launch.

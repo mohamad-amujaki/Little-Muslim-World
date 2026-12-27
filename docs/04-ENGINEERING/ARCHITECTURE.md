@@ -1,5 +1,5 @@
 # Technical architecture
-Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in `bun.lock`. Prototype v0.3 extends the prior Bun Edition without changing dependency ranges or lockfile. Node.js remains the runtime for Node-oriented tooling and the local demo server.
+Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in `bun.lock`. Prototype v0.4 extends the prior Bun Edition without changing dependency ranges or lockfile. Node.js remains the runtime for Node-oriented tooling and the local demo server.
 Current files:
 - src/main.tsx: application shell, navigation, settings, parent information, garden
 - src/world.tsx: shared rounded geometry/materials, diorama and procedural characters
@@ -26,3 +26,9 @@ Local-first preview via node serve.mjs or bun run dev. Earlier private Site regi
 - public/models has six self-contained GLBs (3 characters × 2 LODs), two vertex-colored meshes each. models/ contains the three editable Blender detail files.
 - scripts/verify-assets.mjs runs Three.js CPU integration checks and emits measured asset metrics. GPU FPS is not inferred from these results.
 - scripts/build-preview.mjs includes all six GLBs and three WebP actual renders in offline standalone HTML.
+
+## V0.4 exploration architecture
+- village-layout.json is the collision/landmark Blender export and UI source of truth. navigation.ts provides bounded circle-vs-AABB collision, substep sliding, bounded-delta movement, 8-way A* on 0.35-unit grid, segment checks, safe click snapping and waypoint following. navigation.test.ts covers invariants and all destinations.
+- explore.tsx uses session position ref + bounded RAF; inputs keyboard (arrows/WASD/E), touch pointer capture and map tap; route and manual input are mutually exclusive. Scene uses actual GLB from Model, orthographic follow camera and three reusable PremiumActors. Error/context fallback is interactive map with same simulation.
+- Scene active=false when modal open; motion preference reduces camera easing and character decorative animation without disabling movement. Visibility/blur clear input/routes. Navigation not persisted; activity progress remains schema v1.
+- No new dependencies, physics backend, or network calls. Node checks GLBs with world:verify. Standalone embeds eight GLBs, four WebPs.

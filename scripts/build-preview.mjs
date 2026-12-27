@@ -16,5 +16,5 @@ try {
  js=js.replaceAll('</script','<\\/script');
  const css=await readFile(join(tmp,'lmw.css'),'utf8');
  await mkdir('preview',{recursive:true});
- await writeFile('preview/Little-Muslim-World-Playable-v0.3.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f4ea"><title>Little Muslim World — Prototype V0.3</title><style>'+css+'</style></head><body><div id="root"></div><script>'+js+'</script></body></html>');
+ await writeFile('preview/Little-Muslim-World-Playable-v0.4.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f4ea"><title>Little Muslim World — Prototype V0.4</title><style>'+css+'</style></head><body><div id="root"></div><script>'+js+'</script></body></html>');
 } finally {await rm(tmp,{recursive:true,force:true})}

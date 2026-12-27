@@ -14,3 +14,6 @@ Generate downloadable PNG locally using canvas with original village render and 
 Add self-contained manifest, icon and versioned offline precache; test actual offline behavior, caching and updates. Make offline limitations explicit. No remote analytics and no push notifications.
 ## P07 — localization 
 Move UI copy to typed en/id catalogs, check text wrapping, keyboard navigation, translated errors; prepare direction support without claiming Arabic translations are complete.
+
+## V0.4 follow-up developer task
+Review P14 actual-device evidence before proposing one improvement. Preserve shared layout, collision/navigation engine, map fallback, camera follow and bilingual NPC scripts. No new dependencies or public deployment without approval. Run bun run world:verify, bun run assets:verify, bun run build, bun run test and bun run preview:html.
