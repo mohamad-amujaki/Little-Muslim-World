@@ -1,0 +1,38 @@
+import {describe,it,expect,vi,afterEach} from 'vitest';
+import {ACHIEVEMENTS,ACCESSORIES,CHAPTERS,DECOR,PALETTES,PADS,badges,changeLook,discoveries,emptyPersonalization,placeDecoration,unlocked,validatePersonalization,type Evidence,type PadId,type DecorId} from './progression';
+import {emptyQuests,QUEST_IDS,advanceQuest,toggleQuestDecoration} from './quests';
+import {fresh,readSave,useGame,validateSave} from './state';
+import {obstacles,bounds,places,spawn,distance} from './navigation';
+import {DECOR_SLOTS} from './story-decor';
+const evidence=(n=0):Evidence=>{let quests=emptyQuests();for(const q of QUEST_IDS.slice(0,Math.max(0,n-3))){quests=advanceQuest(quests,q,0,0);quests=advanceQuest(quests,q,1,1)}return {completed:['dash','chef','garden'].slice(0,Math.min(n,3)),quests}};
+describe('V0.6 discovery and reward rules',()=>{
+ it('starts with 0 discoveries and 2 starter decorations',()=>{expect(discoveries(evidence())).toEqual({games:0,stories:0,total:0});expect(DECOR.filter(d=>unlocked(d,evidence()))).toHaveLength(2)});
+ it('counts known games only once',()=>expect(discoveries({...evidence(),completed:['dash','dash','chef','invalid']})).toEqual({games:2,stories:0,total:2}));
+ it('does not count partial stories',()=>expect(discoveries({...evidence(),quests:advanceQuest(emptyQuests(),'noor',0,0)}).total).toBe(0));
+ it('counts all 10 discoveries',()=>expect(discoveries(evidence(10))).toEqual({games:3,stories:7,total:10}));
+ it('hiding earned story keepsake does not affect progression',()=>{const e=evidence(4);expect(discoveries({...e,quests:toggleQuestDecoration(e.quests,'noor')})).toEqual(discoveries(e))});
+ it('reward conditions are reachable and ordered',()=>{expect(CHAPTERS.map(c=>c.at)).toEqual([0,3,6,10]);for(const item of [...DECOR,...PALETTES,...ACCESSORIES]){expect(unlocked(item,evidence(item.at))).toBe(true);if(item.at>0)expect(unlocked(item,evidence(item.at-1))).toBe(false)}});
+ it('all completion badges are available without activity repetition',()=>expect(badges(evidence(10),emptyPersonalization())).toHaveLength(6));
+ it('all badges can be collected with one creative action each',()=>{let p=placeDecoration(emptyPersonalization(),evidence(10),'nw','flower');p=changeLook(p,evidence(10),'maryam',{palette:'rose',accessory:'badge'});expect(badges(evidence(10),p)).toHaveLength(ACHIEVEMENTS.length)});
+});
+describe('builder layout and ownership',()=>{
+ it('fixed spots remain beyond obstacles and away from NPCs, spawn and story slots',()=>{expect(new Set(PADS.map(x=>x.id)).size).toBe(8);for(const p of PADS){expect(p.x).toBeGreaterThanOrEqual(bounds.minX);expect(p.x).toBeLessThanOrEqual(bounds.maxX);expect(p.z).toBeGreaterThanOrEqual(bounds.minZ);expect(p.z).toBeLessThanOrEqual(bounds.maxZ);for(const o of obstacles)expect(Math.abs(p.x-o.x)>o.hx+.25||Math.abs(p.z-o.z)>o.hz+.25).toBe(true);for(const point of [...places,spawn,...Object.values(DECOR_SLOTS),...PADS.filter(x=>x.id!==p.id)])expect(distance(p,point)).toBeGreaterThan(.8)}});
+ it('places starter item at a valid spot',()=>{const p=placeDecoration(emptyPersonalization(),evidence(),'nw','flower');expect(p.placements).toEqual({nw:'flower'});expect(p.built).toBe(true)});
+ it('moves a unique item without duplicating it',()=>{let p=placeDecoration(emptyPersonalization(),evidence(),'nw','flower');p=placeDecoration(p,evidence(),'ne','flower');expect(p.placements).toEqual({ne:'flower'})});
+ it('replaces an occupied spot without losing the old reward',()=>{let p=placeDecoration(emptyPersonalization(),evidence(),'nw','flower');p=placeDecoration(p,evidence(),'nw','lantern');p=placeDecoration(p,evidence(),'ne','flower');expect(p.placements).toEqual({nw:'lantern',ne:'flower'})});
+ it('removes freely with persistent creative badge',()=>{let p=placeDecoration(emptyPersonalization(),evidence(),'nw','flower');p=placeDecoration(p,evidence(),'nw',null);expect(p.placements).toEqual({});expect(badges(evidence(),p).map(a=>a.id)).toEqual(['builder'])});
+ it('rejects locked, invalid item, and invalid spot',()=>{const p=emptyPersonalization();expect(placeDecoration(p,evidence(),'nw','fountain')).toBe(p);expect(placeDecoration(p,evidence(),'nw','fake' as DecorId)).toBe(p);expect(placeDecoration(p,evidence(),'fake' as PadId,'flower')).toBe(p)});
+ it('does not change an identical placement or empty removal',()=>{const p=placeDecoration(emptyPersonalization(),evidence(),'nw','flower');expect(placeDecoration(p,evidence(),'nw','flower')).toBe(p);expect(placeDecoration(p,evidence(),'ne',null)).toBe(p)});
+ it('invalid duplicate and locked placements are stripped on load',()=>{expect(validatePersonalization({placements:{nw:'flower',n:'flower',ne:'fountain',w:'invalid',bad:'lantern'}},evidence()).placements).toEqual({nw:'flower'})});
+});
+describe('wardrobe and save migration',()=>{
+ afterEach(()=>{vi.unstubAllGlobals();useGame.getState().reset()});
+ it('keeps looks independent',()=>{const p=changeLook(emptyPersonalization(),evidence(4),'maryam',{palette:'rose',accessory:'badge'});expect(p.looks.zayd).toEqual({palette:'mint',accessory:'none'});expect(p.looks.maryam).toEqual({palette:'rose',accessory:'badge'})});
+ it('blocks locked colour or accessory',()=>{const p=emptyPersonalization();expect(changeLook(p,evidence(),'zayd',{palette:'sky',accessory:'satchel'})).toBe(p);expect(changeLook(p,evidence(),'maryam',{palette:'mint',accessory:'pouch'})).toBe(p)});
+ it('rejects invalid avatar and look fields',()=>{const p=emptyPersonalization();expect(changeLook(p,evidence(),'noor' as 'zayd',{palette:'mint',accessory:'satchel'})).toBe(p);expect(changeLook(p,evidence(),'zayd',{palette:'bad' as 'mint',accessory:'satchel'})).toBe(p)});
+ it('retains style achievement after unequipping',()=>{let p=changeLook(emptyPersonalization(),evidence(),'zayd',{palette:'mint',accessory:'satchel'});p=changeLook(p,evidence(),'zayd',{palette:'mint',accessory:'none'});expect(p.styled).toBe(true);expect(badges(evidence(),p).map(a=>a.id)).toEqual(['stylist'])});
+ it('load sanitizes invalid looks without touching other avatar',()=>{expect(validatePersonalization({looks:{zayd:{palette:'invalid',accessory:'satchel'},maryam:{palette:'sky',accessory:'pouch'}}},evidence()).looks).toEqual({zayd:{palette:'mint',accessory:'satchel'},maryam:{palette:'mint',accessory:'none'}})});
+ it('migrates V0.5 save and retroactively unlocks rewards',()=>{const {personalization,...old}=fresh;const p=validateSave({...old,stars:39,decorations:2,lang:'id',avatar:'maryam',...evidence(4)});expect(p.personalization).toEqual(emptyPersonalization());expect(p.stars).toBe(39);expect(p.decorations).toBe(2);expect(p.lang).toBe('id');expect(discoveries(p).total).toBe(4);expect(unlocked(DECOR[3],p)).toBe(true)});
+ it('roundtrips the saved look and placements and resets cleanly',()=>{let raw:string|null=null;vi.stubGlobal('localStorage',{getItem:()=>raw,setItem:(_k:string,v:string)=>raw=v});const s=useGame.getState();s.reset();s.reward('dash',15);s.reward('dash',15);s.place('nw','flower');s.styleAvatar('maryam',{palette:'gold',accessory:'satchel'});expect(readSave()).toMatchObject({stars:30,completed:['dash'],personalization:{placements:{nw:'flower'},looks:{maryam:{palette:'gold',accessory:'satchel'}},built:true,styled:true}});expect(discoveries(readSave()).total).toBe(1);s.place('s','flower');expect(readSave().personalization.placements).toEqual({s:'flower'});s.reset();expect(readSave()).toEqual(fresh)});
+ it('creative actions and story rewards leave stars unchanged',()=>{const s=useGame.getState();s.reset();s.place('nw','lantern');s.styleAvatar('zayd',{palette:'mint',accessory:'satchel'});s.advanceStory('noor',0,0);s.advanceStory('noor',1,1);expect(useGame.getState().stars).toBe(0);expect(discoveries(useGame.getState()).total).toBe(1)});
+});

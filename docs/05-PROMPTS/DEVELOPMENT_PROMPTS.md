@@ -20,3 +20,6 @@ Review P14 actual-device evidence before proposing one improvement. Preserve sha
 
 ## V0.5 follow-up
 Before V0.6, complete P16/P14 actual-device and educational review. Preserve quest IDs, both locale texts, the atomic reducer, old save and one-time reward. Improve only the approved issue; no generative child chat, account, paid APIs, or public launch. 
+
+## V0.6 follow-up
+Implement only approved P17 fix. Keep distinct discovery count, unlock thresholds, existing save key, no repeat farming, two avatar saves, fixed pad coordinates, actual Chest attachments and accessible 2D map. Run all checks and report what could not be tested.

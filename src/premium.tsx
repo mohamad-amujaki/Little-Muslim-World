@@ -1,10 +1,12 @@
 import React,{Suspense,useEffect,useMemo,useRef,type ReactNode} from 'react';
-import {useFrame,useLoader,useThree} from '@react-three/fiber';
+import {useFrame,useLoader,useThree,createPortal} from '@react-three/fiber';
 import {AnimationMixer,Mesh,SkinnedMesh,type Object3D,type AnimationAction} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {ASSETS,animationStep,faceWeights,lodFor,type Actor,type Clip,type Expression} from './rig';
 import {useRenderSettings} from './scene';
+import {Wearable} from './personalization-art';
+import type {Look} from './progression';
 
 type P=[number,number,number];
 class AssetBoundary extends React.Component<{children:ReactNode;fallback:ReactNode},{failed:boolean}>{
@@ -12,7 +14,7 @@ class AssetBoundary extends React.Component<{children:ReactNode;fallback:ReactNo
  static getDerivedStateFromError(){return {failed:true}}
  render(){return this.state.failed?this.props.fallback:this.props.children}
 }
-function Rigged({actor,url,clip,expression,motion=false}:{actor:Actor;url:string;clip:Clip;expression:Expression;motion?:boolean}){
+function Rigged({actor,url,clip,expression,motion=false,look}:{actor:Actor;url:string;clip:Clip;expression:Expression;motion?:boolean;look?:Look}){
  const gltf=useLoader(GLTFLoader,url);
  // Share immutable geometry + material. Clone skeleton, pose and morph state per actor.
  const model=useMemo(()=>clone(gltf.scene),[gltf.scene]);
@@ -49,9 +51,10 @@ function Rigged({actor,url,clip,expression,motion=false}:{actor:Actor;url:string
   if(!step)return;
   mixer.update(step);time.current+=step;updateFace(time.current);
  });
- return <primitive object={model} dispose={null}/>;
+ const chest=model.getObjectByName('Chest');
+ return <><primitive object={model} dispose={null}/>{look&&chest&&createPortal(<Wearable look={look}/>,chest)}</>;
 }
-export function PremiumActor({actor,clip='Idle',expression='Auto',motion=false,p=[0,0,0],scale=1,rotation=0,fallback=null,loadingFallback}:{actor:Actor;clip?:Clip;expression?:Expression;motion?:boolean;p?:P;scale?:number;rotation?:number;fallback?:ReactNode;loadingFallback?:ReactNode}){
+export function PremiumActor({actor,clip='Idle',expression='Auto',motion=false,p=[0,0,0],scale=1,rotation=0,fallback=null,loadingFallback,look}:{actor:Actor;clip?:Clip;expression?:Expression;motion?:boolean;p?:P;scale?:number;rotation?:number;fallback?:ReactNode;loadingFallback?:ReactNode;look?:Look}){
  const {detail}=useRenderSettings();const url=ASSETS[actor][lodFor(detail)];
- return <AssetBoundary key={actor+url.length+lodFor(detail)} fallback={fallback}><Suspense fallback={loadingFallback??fallback}><group position={p} rotation={[0,rotation,0]} scale={scale}><Rigged actor={actor} url={url} clip={clip} expression={expression} motion={motion}/></group></Suspense></AssetBoundary>
+ return <AssetBoundary key={actor+url.length+lodFor(detail)} fallback={fallback}><Suspense fallback={loadingFallback??fallback}><group position={p} rotation={[0,rotation,0]} scale={scale}><Rigged actor={actor} url={url} clip={clip} expression={expression} motion={motion} look={look}/></group></Suspense></AssetBoundary>
 }

@@ -39,3 +39,9 @@ Local-first preview via node serve.mjs or bun run dev. Earlier private Site regi
 - src/story.tsx: journal, passport, storybook. Read from journal or visit via A*; open from NPC dialog; story from explore returns to exact session position. Replay uses in-memory index, never writes quest state.
 - src/story-decor.tsx: seven original small runtime Three meshes and 2D markers at fixed nonblocking slots, free show/hide through Passport/Garden shelf. These are separate from old five purchasable (in-game stars only) lanterns. No added assets in GLB or new deps.
 - src/quests.test.ts: validation, story completion/replay guards, both options, migration/local persistence, cosmetics/rewards separation, slot geometry coordinates. See QA.
+
+## V0.6 progression architecture
+- progression.ts: typed catalogs, 10 distinct discovery count, thresholds, badges and pure mutations. Achievement evidence is completion state plus sticky creative flags. No duplication of persisted derived unlocks.
+- state.ts: same lmw-save-v1 key/version; additive personalization field with placements, independent looks, built/styled booleans; validate IDs/unlock on read after legacy evidence. Invalid/duplicate/locked placements dropped. Earlier builds may drop new fields on write; back up and avoid downgrading same origin.
+- personalization.tsx: journey, builder, wardrobe, reward inventory; existing App navigation and Explore session position kept. Map uses canonical navigation coordinates; PADS outside colliders, dedicated tests.
+- personalization-art.tsx: lightweight original procedural decoration meshes, 2D markers, original accessory geometry; PremiumActor uses R3F portal into cloned GLB Chest bone; existing GLB/LOD assets unchanged. No fresh dependency. 2D portrait icon is symbolic. Run CPU asset verifiers and real-device GPU QA separately.

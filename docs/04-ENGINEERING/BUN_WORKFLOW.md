@@ -1,9 +1,9 @@
-# Bun workflow — v0.5 Bun Edition
+# Bun workflow — v0.6 Bun Edition
 
 ## Toolchain contract
 - Package manager: Bun. Validated version 1.5.0, specified in package.json as packageManager.
 - Node.js remains available for Node-oriented tooling and local HTTP preview. Tested Node 24.24.0 in the build environment.
-- Prototype v0.5 extends the prior Bun migration with unchanged dependency ranges and lockfile. Gameplay and rendering code are enhanced.
+- Prototype v0.6 extends the prior Bun migration with unchanged dependency ranges and lockfile. Gameplay and rendering code are enhanced.
 - Canonical lockfile: bun.lock. Historical npm documents are archival; do not regenerate a second lockfile.
 
 ## Clean install, run, check
@@ -25,7 +25,7 @@ To add or remove an approved dependency:
 bun add <package>
 bun remove <package>
 ```
-Review both package.json and bun.lock, rerun the build and test scripts, and commit the changes. No new dependency was needed for prototype v0.5.
+Review both package.json and bun.lock, rerun the build and test scripts, and commit the changes. No new dependency was needed for prototype v0.6.
 
 ## Prebuilt / network testing
 `node serve.mjs` serves the bundled production build at http://127.0.0.1:4173 without installing dependencies. A standalone HTML copy is included in preview/. Regenerate it with bun run preview:html. For device checks use a private Wi-Fi network and explicitly opt into LAN mode via `bun run dev --host 0.0.0.0`. No public port forwarding or deployment.

@@ -1,6 +1,6 @@
 # AGENTS.md — canonical repository instructions
 
-This is Little Muslim World: Ramadan Adventures, original educational browser game prototype v0.5 for ages 5–12. Work on existing code, do not create a separate app. Scope: play, learning and social impact; solo founder with AI; budget IDR 1–5 million; EN/ID; browser-first and privacy-first.
+This is Little Muslim World: Ramadan Adventures, original educational browser game prototype v0.6 for ages 5–12. Work on existing code, do not create a separate app. Scope: play, learning and social impact; solo founder with AI; budget IDR 1–5 million; EN/ID; browser-first and privacy-first.
 
 ## Read before changes
 - `README.md` and `docs/README.md` (entry points)
@@ -12,7 +12,7 @@ This is Little Muslim World: Ramadan Adventures, original educational browser ga
 - `docs/06-OPERATIONS/TASKS.md`
 - `docs/QA_REPORT.md` and `docs/UNIFIED_KIT_VALIDATION.md` (baseline and verification boundaries)
 
-## Development contract — Bun Edition v0.5
+## Development contract — Bun Edition v0.6
 - Work in small reversible increments. Build only accepted scope. Propose acceptance criteria, dependencies and risks before implementation.
 - Use the existing React/TypeScript/Vite/Three.js/R3F/Zustand stack with the single canonical `bun.lock` and the Bun version declared in package.json. Bun is the package manager. Keep Node.js available for project tooling; do not force the Bun runtime or swap the Vitest test runner. TypeScript strict; functional components, typed state, small reusable modules. Avoid new dependencies unless justified.
 - Preserve guest-first local save/schema, both locales, keyboard/pointer/touch alternatives, WebGL fallback, no tracking.
@@ -25,10 +25,10 @@ This is Little Muslim World: Ramadan Adventures, original educational browser ga
 - Do not rewrite the codebase or build all ten games at once. Do not delete existing functionality without justification.
 
 ## Verification boundary
-- The application is now v0.5; V0.4, V0.3 and V0.2 remain separately archived and the earlier Bun migration kit retained v0.1 gameplay. `docs/history/` contains historical npm-based evidence, not active engineering commands. Do not replay old setup steps.
+- The application is now v0.6; V0.5, V0.4, V0.3 and V0.2 remain separately archived and the earlier Bun migration kit retained v0.1 gameplay. `docs/history/` contains historical npm-based evidence, not active engineering commands. Do not replay old setup steps.
 
 ## First assignment
-Use `docs/05-PROMPTS/START_HERE.md`. Baseline evaluation first, one accepted bounded task next. Prefer P16 story UX/translation and P14 actual-device exploration, with remaining WebGL performance verification of P05/P13, and record device testing limitations transparently.
+Use `docs/05-PROMPTS/START_HERE.md`. Baseline evaluation first, one accepted bounded task next. Prefer P17 V0.6 personalization QA and P16 story UX/translation, P14 actual-device exploration, with remaining WebGL performance verification of P05/P13, and record device testing limitations transparently.
 
 ## V0.3 asset contract
 Read docs/07-ASSETS/PREMIUM_ASSETS_V03.md and docs/ASSET_METRICS_V03.json. Preserve GLB actor/LOD URLs, shared clip names Idle/Walk/Wave, morphs Blink/Smile/Surprise, skeleton instance independence and per-model fallback. Do not add external model/texture fetches or decoder dependencies without approval. Check bun run assets:verify after any asset edit; regenerate standalone with bun run preview:html. Use ?perf=1 on real devices and report measured results rather than infer FPS from triangles. Models are prototype-grade original assets, not final commercial assets.
@@ -38,3 +38,6 @@ Read docs/07-ASSETS/ENVIRONMENT_V04.md, docs/WORLD_METRICS_V04.json and docs/06-
 
 ## V0.5 quest contract
 Read docs/02-GAME-DESIGN/QUEST_SYSTEM_V05.md, docs/06-OPERATIONS/DEVICE_PLAYTEST_V05.md and src/quests.ts. Preserve fixed bilingual stories, both choices safe, no shame/religious scores/timers, no externally generated chat or voice fetch, local v1 migration, atomic per-scene checkpoints and one-time unlocks. Resume incomplete stories; replay never mutates rewards; hides do not remove earned stamps. Preserve legacy star/lantern economy and shared 3D/2D map. New content IDs must be stable. Run quest tests via bun run test plus the existing checks. Do not overwrite saves using earlier builds.
+
+## V0.6 progression contract
+Read docs/02-GAME-DESIGN/PROGRESSION_V06.md and docs/06-OPERATIONS/DEVICE_PLAYTEST_V06.md. Inspect src/progression.ts, progression.test.ts, personalization.tsx, personalization-art.tsx, state.ts, premium.tsx and explore.tsx. Ten discoveries from unique completed activities/stories only; no tracking, loss, daily streaks, religious ranking or random monetization. Keep stable IDs, validated additive migration, one decoration per item across 8 fixed slots, unlocked-only mutations, sticky creative achievements and per-avatar looks. Preserve all previous systems. Inspect real-device ornament and bone attachment appearance before release.

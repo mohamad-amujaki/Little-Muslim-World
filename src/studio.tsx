@@ -3,7 +3,7 @@ import {SceneCanvas} from './scene';
 import {PremiumActor} from './premium';
 import {PORTRAITS,type Actor,type Clip,type Expression} from './rig';
 import type {Quality} from './visual';
-import type {Lang} from './state';
+import {useGame,type Lang} from './state';
 const actors=['zayd','maryam','noor'] as const;
 const names={zayd:'Zayd',maryam:'Maryam',noor:'Noor'};
 const captions={zayd:['Little explorer','Penjelajah kecil'],maryam:['Little creator','Kreator kecil'],noor:['Little star guide','Pemandu bintang']};
@@ -11,6 +11,7 @@ const clips:Clip[]=['Idle','Walk','Wave'];
 const forms:Expression[]=['Auto','Neutral','Smile','Blink','Surprise'];
 function Failure({onFail}:{onFail:()=>void}){useEffect(()=>{onFail()},[onFail]);return null}
 export function Studio({lang,quality,motion,webgl,active,onSelect}:{lang:Lang;quality:Quality;motion:boolean;webgl:boolean;active:boolean;onSelect:(avatar:'zayd'|'maryam')=>void}){
+ const looks=useGame(s=>s.personalization.looks);
  const t=(en:string,id:string)=>lang==='id'?id:en;
  const [actor,setActor]=useState<Actor>('zayd'),[clip,setClip]=useState<Clip>('Idle'),[expression,setExpression]=useState<Expression>('Auto'),[angle,setAngle]=useState(0),[failed,setFailed]=useState(false);
  useEffect(()=>{setFailed(false)},[quality]);
@@ -24,7 +25,7 @@ export function Studio({lang,quality,motion,webgl,active,onSelect}:{lang:Lang;qu
  <div className="studio-stage">
  {live?<SceneCanvas studio quality={quality} framing={[2.5,2.22]} active={active} motion={motion} fallback={<><Failure onFail={()=>setFailed(true)}/>{fallback}</>}>
  <mesh position={[0,-.045,0]} receiveShadow><cylinderGeometry args={[.73,.78,.09,36]}/><meshStandardMaterial color="#d4c89f" roughness={.83}/></mesh>
- <PremiumActor actor={actor} clip={clip} expression={expression} rotation={angle*Math.PI/180} scale={actor==='noor'?1.9:1} motion={motion} fallback={<Failure onFail={()=>setFailed(true)}/>} loadingFallback={<group/>}/>
+ <PremiumActor actor={actor} look={actor==='noor'?undefined:looks[actor]} clip={clip} expression={expression} rotation={angle*Math.PI/180} scale={actor==='noor'?1.9:1} motion={motion} fallback={<Failure onFail={()=>setFailed(true)}/>} loadingFallback={<group/>}/>
  </SceneCanvas>:fallback}
  </div>
  <div className="studio-controls">

@@ -15,3 +15,6 @@ Private beta with consented families; release only after founder signs off on te
 
 ## V0.5 acceptance
 Seven location-linked bilingual story chapters; two scenes each; subjective safe choices, optional visit and direct reading; local progress after Continue; exact one stamp/keepsake upon completion; free reversible display in exploration; no loss through missed dates or repeat; old stars/lanterns/preferences survive migration. Human content review and real-device QA before release.
+
+## V0.6 scope
+Add local-only chapters/discovery progression, 8 achievements, fixed-slot reusable village decoration, character accessory customization and reward inventory. Preserve all V0.5 content, age/language, fallback, existing economy and validated additive saves. No advertising, paid purchase, external account/sharing, religious scoring or streak mechanics. See PROGRESSION_V06.md for acceptance.

@@ -1,0 +1,9 @@
+# V0.6 device playtest (manual checklist)
+Use local production server or private Wi-Fi dev server, not public deployment. Test actual Android phone, iPhone, iPad portrait/landscape and laptop. No names, screenshots with personal data or tracking. Record device/OS/browser, quality, fallback/live, FPS ranges with ?perf=1, issue and exact reproduction; distinguish measured from target.
+1. Existing migration: open prior v1 save (copy backup), check stars, stories, language, avatar, graphics and lanterns; unique discoveries reflect previously completed content. Do not downgrade same origin.
+2. Hub → Journey. Fresh save shows 0/10 and starter chapter. Read a story, repeat it, play one activity twice. Only one discovery per unique completion; hidden keepsake stays unlocked.
+3. Builder: select starter flower, place, view in Explore map/live; move it to another slot (single copy), replace with lantern, remove, reload. Check creative badge remains, locked items disabled, no stars deducted, pathfinding unaffected; tap both map and large list buttons.
+4. Wardrobe: equip satchel, choose colour, change avatar, verify independent looks, remove and reload. Inspect attachments in GLB idle/walk and both Eco/Detail for clipping; compare fallback portrait overlays. No skin/cloth colour changes. Test reduced motion.
+5. Inventory filters: check counts, requirements, builder/wardrobe links, story show/hide and legacy lantern count. Verify all EN/ID strings, readable at 320px, touch, keyboard/tab, visible focus, no horizontal overflow.
+6. Check Settings/parent panel, save reset wipes all fields, blocked storage plays in memory, browser back controls, portrait/landscape rotation, WebGL context loss. Test standalone file and local HTTP.
+7. Run P16 story and P14 exploration checklists, plus qualified bilingual Islamic/education review. Obtain adult supervision and consent before private family playtest. No publish until founder approves.

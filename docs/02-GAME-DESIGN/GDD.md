@@ -32,3 +32,6 @@ Loop: choose Zayd or Maryam → explore with arrows, D-pad or tap → approach a
 
 ## V0.5 story loop
 Choose a chapter → optional village travel → NPC dialogue → two story scenes with two safe choices and contextual feedback → per-scene checkpoint → discover one stamp plus one keepsake → free display/hide in exploration. Direct journal reading is an accessible alternative. Each story is an original fictional scenario, never a verified real-world charitable action or religious accomplishment. Replays do not issue rewards. Daily suggestion changes by local date but never expires a chapter. See QUEST_SYSTEM_V05.md.
+
+## V0.6 personalization
+See [PROGRESSION_V06.md](PROGRESSION_V06.md) for exact thresholds, rewards, eight badges, 8 builder spots, per-avatar accessories and inventory. Rewards are creative memories only, not assessments of actual kindness, fasting or devotion. Existing star economy, all seven quests and three activities remain.

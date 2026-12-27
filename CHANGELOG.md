@@ -1,3 +1,10 @@
+# Prototype V0.6 — Gamification, Progression & Village Personalization (Bun Edition)
+- 4 journey chapters, 10 distinct discoveries, 8 achievement badges.
+- 8 fixed builder spots, 6 ornaments; move/replace/remove free.
+- 3 wearable accessories, 4 accessory colours, independent Zayd/Maryam looks; actual 3D Chest attachments and portrait fallback.
+- Unified inventory of 20 collectibles, legacy lantern count retained, additive v1 save.
+- No new dependencies; 24 new progression tests; refreshed documentation and preview. Physical-device and content review pending.
+
 # V0.5 (Bun Edition) — Quest System & Interactive Storytelling
 - Seven original EN/ID chapters, 14 story scenes, two thoughtful choices per scene, contextual feedback.
 - Quest journal with optional local-date suggestion, direct access or A* visit, location-linked NPC entry and exact session return.

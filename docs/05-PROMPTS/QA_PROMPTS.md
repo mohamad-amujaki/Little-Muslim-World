@@ -9,3 +9,6 @@ Run the DEVICE_PLAYTEST_V04.md checklist; test route accessibility to all landma
 
 ## V0.5 quest QA
 Use DEVICE_PLAYTEST_V05.md. Reproduce checkpoint reload and replay without duplicate reward; compare old v1 save values, hidden earned state, language switch, quest→NPC→story→return and 3D/2D decoration visibility. Run actual build/tests plus both GLB validators. Mark device and qualified-review gaps.
+
+## V0.6 QA
+Follow DEVICE_PLAYTEST_V06.md. Validate upgrade, distinct discovery count, collection unlocks, placement ownership, removing/replacing, locked items, sticky badges, independent style, filter counts, map consistency, real GPU attachment and context-loss fallback. Report exact device/viewport and results; no implied physical testing.

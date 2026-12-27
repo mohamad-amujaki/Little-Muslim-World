@@ -19,3 +19,6 @@ Interactive world baseline implemented; P14 actual-device testing and P03 conten
 
 ## V0.5 release gate
 Seven story chapters and passport implemented. P16 (story UX, qualified content/translation review, actual devices) and P14 (3D/navigation) remain open. V0.6 progression/personalization only after the gate; preserve no timer/streak/leaderboard. No launch or monetization without founder approval.
+
+## V0.6 gate
+Core gamification and creation implemented in the local prototype. Prioritize P17 and P16; do not widen feature set until real-device and content-review blockers addressed. V0.7 proposal: one additional meaningful mini-game using current discovery/reward contract (update thresholds and tests intentionally). Parent-only export/share, monetization, and private pilot require separate approval and safety review.
