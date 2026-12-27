@@ -1,6 +1,7 @@
-# Unified Development Kit validation — V0.8 Bun Edition
-- One root Little-Muslim-World, source, Bun lockfile, founder documentation, AGENTS.md/CLAUDE.md, original GLBs/editable Blender assets, prebuilt dist, standalone HTML. Version 0.8.0, bun@1.5.0, same dependency ranges and byte-identical bun.lock vs V0.7.
-- Tests (132), strict build, both asset validators, standalone generation, static local server and inline file browser smoke passed. See QA_REPORT.md for precise scenarios and physical-device limits. 
-- Save key/version unchanged (lmw-save-v1). Add family.tried stable known identifiers only; no changed game/learning rewards, no new child identity, timestamps, account or analytics. Old V0.7 reads automatically; older versions may drop new field so use separate origin or back up before downgrade.
-- ZIP single root, CRC verified, preview inside ZIP byte-identical to separate HTML; temporary browser QA copy excluded; no node_modules, extra lockfile, secrets or deployment configurations.
-- Parent prompt and review are not authentication or verified consent; local PNG only, no upload or direct sharing. P21 and preceding real-device, educational and privacy review gates remain before public release. V0.9 only proposed.
+# Unified Development Kit validation — V0.9 Bun Edition
+- One root Little-Muslim-World: source, single Bun lockfile, founder documentation, AGENTS.md/CLAUDE.md, original GLBs/editable Blender assets, production dist, standalone HTML. Version 0.9.0 and bun@1.5.0; no additional dependency.
+- 141 tests passed, TypeScript/Vite/PWA build, both GLB validators, PWA manifest/integrity and standalone generation passed. QA_REPORT.md distinguishes actual browser smoke from pending release testing. 
+- Save key/version stable (lmw-save-v1), no new persisted data fields. Storage availability warning is runtime only. Four activities, 7 stories, 28 letters, 11 badges, 28 rewards retained. Dash relaxed optional time-free play default, timed remains.
+- PWA installation explicitly adult-initiated; production localhost/HTTPS only, dedicated root origin. Cache holds public versioned game assets, not player data. Cloud browser readiness attempt failed; **offline end-to-end and physical devices remain unverified**. Do not publicly deploy.
+- Private beta preparation: DEVICE_PLAYTEST_V09.md, PRIVATE_BETA_RAMADAN_2027.md, PWA_OFFLINE_V09.md; P23 gate and prior educator/privacy review remain. No recruitment, consent claim or launch.
+- ZIP root, CRC, embedded-vs-separate preview equality, source archive identity/lock, no node_modules or extra lockfile validated during packaging.

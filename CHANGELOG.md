@@ -1,3 +1,8 @@
+# V0.9.0 — 2026-12-28
+- Production-only parent-controlled PWA/offline shell, manifest and icons, integrity/revision/cache status, local server headers.
+- Relaxed default Dash option and optional timed mode, touch/focus/screen responsive polish, storage warning.
+- Private beta readiness documentation and PWA tests. No new game, backend, trackers or deployment.
+
 # Prototype V0.8 — Parent Dashboard & Safe Sharing System (Bun Edition)
 - Adult-facing entry prompt and local dashboard / detailed learning report for 28 letters, 7 groups, 4 activities and 7 stories; no scores or proficiency claims.
 - Six bilingual optional adult-guided family activity invitations with reversible fixed-ID local notes, no game rewards.

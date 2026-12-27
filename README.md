@@ -1,7 +1,7 @@
-# Little Muslim World — Prototype v0.8 (Bun Edition)
+# Little Muslim World — Prototype v0.9 (Bun Edition)
 **Little Hearts. Big Kindness. Endless Adventures.**
 
-**Prototype aplikasi v0.8 (Bun Edition)** | Kelanjutan V0.7: Parent Dashboard, Learning Report, 6 aktivitas keluarga opsional, dan Village Postcard PNG yang hanya dibuat/disimpan lokal. Empat mini-game, 11 lencana dan 28 koleksi; semua fitur lama dipertahankan. Source code, dokumentasi founder, dan demo dalam satu folder.
+**Prototype aplikasi v0.9 (Bun Edition)** | Kelanjutan V0.8: MVP readiness — mode santai Dash, aksesibilitas layar kecil, PWA offline khusus orang tua, dokumentasi private beta Ramadan 2027. Parent Dashboard dan seluruh fitur sebelumnya tetap tersedia. Empat mini-game, 11 lencana dan 28 koleksi; semua fitur lama dipertahankan. Source code, dokumentasi founder, dan demo dalam satu folder.
 Target: anak Muslim 5–12 tahun; global, English + Bahasa Indonesia; browser-first, privacy-first.
 
 ## 1. Mulai di sini
@@ -10,7 +10,7 @@ Ekstrak ZIP, lalu buka folder **Little-Muslim-World** (folder yang mengandung `p
 
 ### Pilihan A — mainkan demo tanpa setup project
 
-Buka `preview/Little-Muslim-World-Playable-v0.8.html` menggunakan browser laptop. Ini adalah build HTML mandiri dari prototype V0.8 yang disertakan untuk review cepat; bukan source utama. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
+Buka `preview/Little-Muslim-World-Playable-v0.9.html` menggunakan browser laptop. Ini adalah build HTML mandiri dari prototype V0.9 yang disertakan untuk review cepat; bukan source utama. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
 
 ### Pilihan B — jalankan production build yang sudah tersedia
 
@@ -47,7 +47,7 @@ Gunakan alamat Network yang ditampilkan terminal. Hentikan server setelah penguj
 - **Codex:** buka root folder sebagai workspace. Baca `AGENTS.md`, lalu ikuti [prompt builder](docs/05-PROMPTS/START_HERE.md).
 - **Claude Code:** dari root folder, jalankan `claude` apabila CLI sudah terpasang dan masuk ke akun. Baca `CLAUDE.md` dan `AGENTS.md`, lalu gunakan prompt reviewer atau builder yang sesuai.
 - **Dua-model workflow:** satu agent menjadi builder; agent lain melakukan review berbasiskan bukti setelah implementasi. Jangan menjalankan dua agent yang mengedit file sama secara bersamaan.
-- Founder memilih dan menyetujui satu tugas kecil saja sebelum perubahan. Mulai dari evaluasi prototype V0.8 di perangkat aktual; bukan membangun 10 mini-game sekaligus.
+- Founder memilih dan menyetujui satu tugas kecil saja sebelum perubahan. Mulai dari evaluasi prototype V0.9 di perangkat aktual; bukan membangun 10 mini-game sekaligus.
 
 ## 3. Struktur repository
 
@@ -56,7 +56,7 @@ Gunakan alamat Network yang ditampilkan terminal. Hentikan server setelah penguj
 | `src/` | Aplikasi React, scene Three.js/R3F, game, state, CSS, unit tests |
 | `public/` | Aset lokal (gambar desa fallback) |
 | `dist/` | Production build untuk demo lokal |
-| `preview/` | Demo mandiri HTML V0.8, untuk review tanpa project |
+| `preview/` | Demo mandiri HTML V0.9, untuk review tanpa project |
 | `docs/01-PRODUCT/` | Vision, PRD, business model |
 | `docs/02-GAME-DESIGN/` | Game Design Document dan learning framework |
 | `docs/03-CREATIVE/` | Art direction dan karakter |
@@ -85,13 +85,13 @@ Jika menggunakan Git, inisialisasi secara opsional dengan `git init`, periksa `g
 
 ## 5. Status prototype dan batasan
 
-Saat ini: dashboard orang tua dan laporan belajar, aktivitas keluarga, kartu pos lokal, Arabic Adventure (28 huruf Hijaiyah, 7 kelompok, kartu, latihan mencocokkan, progres lokal), Village Builder, Kindness Journey, pencapaian, wardrobe, koleksi hadiah, tujuh cerita interaktif, jurnal misi, Paspor Kebaikan, hadiah hiasan, mode eksplorasi desa V0.4 + village hub prosedural 3D dengan fallback ilustrasi; Ramadan Dash, Little Iftar Chef, Kindness Garden (dekorasi lentera sederhana); Kindness Stars; kelompok usia; dua bahasa; pengaturan motion; pilihan Zayd/Maryam; Auto/Eco/Detail/Ilustrasi; progress lokal. Tidak ada akun anak, iklan, chat, tracking SDK, transaksi, cloud sync, PWA, soundtrack, unggahan/berbagi langsung atau seluruh 10 game.
+Saat ini: dashboard orang tua dan laporan belajar, aktivitas keluarga, kartu pos lokal, Arabic Adventure (28 huruf Hijaiyah, 7 kelompok, kartu, latihan mencocokkan, progres lokal), Village Builder, Kindness Journey, pencapaian, wardrobe, koleksi hadiah, tujuh cerita interaktif, jurnal misi, Paspor Kebaikan, hadiah hiasan, mode eksplorasi desa V0.4 + village hub prosedural 3D dengan fallback ilustrasi; Ramadan Dash, Little Iftar Chef, Kindness Garden (dekorasi lentera sederhana); Kindness Stars; kelompok usia; dua bahasa; pengaturan motion; pilihan Zayd/Maryam; Auto/Eco/Detail/Ilustrasi; progress lokal. Tidak ada akun anak, iklan, chat, tracking SDK, transaksi, cloud sync, soundtrack, unggahan/berbagi langsung atau seluruh 10 game.
 
 Real-device WebGL2, layar Android/iOS/iPad, performa, aksesibilitas lengkap, buku kurikulum dan review qualified human masih perlu diuji/ditinjau. Prototype belum siap rilis publik. Hosting privat sebelumnya belum berhasil karena kegagalan sinkronisasi sertifikat Git; gunakan demo lokal dahulu. Target revenue/viralitas adalah hipotesis, bukan jaminan.
 
 ## 6. Next action
 
-Baca [Panduan playtest V0.8](docs/06-OPERATIONS/DEVICE_PLAYTEST_V08.md), lalu [START_HERE](docs/05-PROMPTS/START_HERE.md), pilih satu tugas P0 dari [TASKS](docs/06-OPERATIONS/TASKS.md), jalankan baseline dan dokumentasikan temuan aktual.
+Baca [Panduan playtest V0.9](docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md), lalu [START_HERE](docs/05-PROMPTS/START_HERE.md), pilih satu tugas P0 dari [TASKS](docs/06-OPERATIONS/TASKS.md), jalankan baseline dan dokumentasikan temuan aktual.
 
 
 ## V0.3 Premium character pipeline
@@ -138,3 +138,9 @@ Baca [Panduan playtest V0.8](docs/06-OPERATIONS/DEVICE_PLAYTEST_V08.md), lalu [S
 - Kartu pos: tiga bingkai, tiga ucapan tetap (EN/ID), ilustrasi desa asli, avatar fiksi, pilihan warna/aksesori, stiker dekorasi terpasang dan lentera. Buat preview PNG 1200×900, tinjau dan centang konfirmasi dewasa, lalu unduh. Kartu bukan screenshot 3D; kosmetik terpilih bisa secara tidak langsung mencerminkan unlock, tetapi tidak ada angka progres, identitas, tanggal, catatan keluarga, nama/foto/lokasi anak atau input teks bebas. Tidak ada upload, Web Share API atau integrasi media sosial. Di perangkat yang tidak mendukung unduhan, menu simpan gambar browser dapat digunakan oleh orang dewasa.
 - Save v1 tambahan family.tried (ID katalog saja); V0.7 tetap dibaca. Reset lokal menghapus catatan keluarga tetapi tidak menghapus PNG yang sudah diunduh. Hindari downgrade di origin sama.
 - [Desain V0.8](docs/02-GAME-DESIGN/PARENT_DASHBOARD_V08.md) · [Playtest V0.8](docs/06-OPERATIONS/DEVICE_PLAYTEST_V08.md) · [QA](docs/QA_REPORT.md).
+
+## V0.9 MVP Release Readiness
+- Empat aktivitas tetap, 7 cerita, 28 huruf, 11 badge, 28 reward. Dash default santai tanpa timer, timed opsional.
+- Production PWA: buka dashboard orang tua → Instal & offline → Siapkan file offline. Setelah status siap, putus jaringan lalu reload sendiri untuk konfirmasi. Instal sesuai menu browser. HTML mandiri tidak menginstal PWA.
+- Jalankan `bun run pwa:verify` setelah build. Baca [arsitektur PWA](docs/04-ENGINEERING/PWA_OFFLINE_V09.md), [matriks device QA](docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md), [rencana private beta](docs/06-OPERATIONS/PRIVATE_BETA_RAMADAN_2027.md). Hasil aktual dan limitasi ada di [QA report](docs/QA_REPORT.md).
+- P23: verifikasi perangkat fisik dan review konten/privasi. Tidak ada peluncuran publik, pemasangan layanan eksternal atau monetisasi.

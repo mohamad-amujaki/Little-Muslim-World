@@ -1,15 +1,16 @@
 {
   "name": "little-muslim-world",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/build-pwa.mjs",
     "test": "vitest run",
     "preview:html": "node scripts/build-preview.mjs",
     "assets:verify": "node scripts/verify-assets.mjs",
-    "world:verify": "node scripts/verify-world.mjs"
+    "world:verify": "node scripts/verify-world.mjs",
+    "pwa:verify": "node scripts/verify-pwa.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

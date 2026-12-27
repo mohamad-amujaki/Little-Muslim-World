@@ -10,3 +10,6 @@ Progress records only known correct letter IDs locally, no incorrect-answer logs
 
 ## V0.8 parent companion
 Parent prompt and review checkbox are friction/intent reminders, not verified adult identity, authentication or legal consent. No child identification, arbitrary text/photo entry, community, uploads, direct posting or network share. Local-only report: evidence of in-game practice, no grades or moral metric; no report exported. Optional family notes record fixed IDs only, reversible; no child rewards or goals. Postcard exports only fictional avatar, selected unlocked decoration/wardrobe cosmetics, local art and preset text, no explicit score or learning results; cosmetics may indirectly reflect unlocks. No PII, dates, location or user text. Adult previews and explicitly reviews before download; no guarantee that screenshot/save-image actions are access-controlled. Parent decides separately whether to share privately; downloaded file remains until deleted by user. Obtain qualified privacy/legal and educational review before public release.
+
+## V0.9 update
+V0.9: parent-triggered asset cache only, no user data caching or outbound requests. Adult gate NOT authentication or consent. Use private beta plan, actual qualified review before recruitment; no public deployment.

@@ -1,0 +1,6 @@
+# Unified Development Kit validation — V0.8 Bun Edition
+- One root Little-Muslim-World, source, Bun lockfile, founder documentation, AGENTS.md/CLAUDE.md, original GLBs/editable Blender assets, prebuilt dist, standalone HTML. Version 0.8.0, bun@1.5.0, same dependency ranges and byte-identical bun.lock vs V0.7.
+- Tests (132), strict build, both asset validators, standalone generation, static local server and inline file browser smoke passed. See QA_REPORT.md for precise scenarios and physical-device limits. 
+- Save key/version unchanged (lmw-save-v1). Add family.tried stable known identifiers only; no changed game/learning rewards, no new child identity, timestamps, account or analytics. Old V0.7 reads automatically; older versions may drop new field so use separate origin or back up before downgrade.
+- ZIP single root, CRC verified, preview inside ZIP byte-identical to separate HTML; temporary browser QA copy excluded; no node_modules, extra lockfile, secrets or deployment configurations.
+- Parent prompt and review are not authentication or verified consent; local PNG only, no upload or direct sharing. P21 and preceding real-device, educational and privacy review gates remain before public release. V0.9 only proposed.

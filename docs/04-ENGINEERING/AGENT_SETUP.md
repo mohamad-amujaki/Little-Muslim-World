@@ -11,3 +11,6 @@ The extracted `Little-Muslim-World` directory is the shared workspace. The canon
 6. Retest and commit stable increments. Avoid concurrent edit conflicts and automatic public deployment.
 
 The repository does not install either AI tool or configure a paid subscription. Use accounts and tools already available to the founder; do not put credentials or secrets in source.
+
+## V0.9 update
+V0.9 P23 actual-device QA is next; include bun run pwa:verify. Use updated START_HERE.md.

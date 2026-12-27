@@ -1,4 +1,4 @@
-# Independent review prompt — Bun Edition v0.8
+# Independent review prompt — Bun Edition v0.9
 Use the canonical Bun lockfile. Never switch test runners; `bun run test` executes the project Vitest suite.
 You are a reviewer who did not write the code. Inspect actual repository. Run bun run build and bun run test. Review security, save schema, runtime errors, accessibility, responsive layouts, child privacy, manipulative patterns, asset/dependency licensing, localization and 3D resource disposal. Classify P0 safety/security, P1 blocker, P2 improvement, P3 optional. Every finding needs evidence, file/line, reproduction, impact, smallest fix and verification. Separate verified defects from risks. Do not report unexecuted tests as passed.
 # Browser QA
@@ -18,3 +18,6 @@ Follow DEVICE_PLAYTEST_V07.md. Cover all 28 IDs, two/four options and hint, wron
 
 ## V0.8 QA
 Follow DEVICE_PLAYTEST_V08.md. Check adult prompt from settings/footer, no direct child route to export, EN/ID report for empty and migrated V0.7 saves, family mark/undo/reload/reset and zero effects on game rewards. Generate all frames/greetings; verify preview dimensions and image content, disabled download before review, reset on options change/exit, local-only anchor and Blob disposal, actual Android/iOS/iPad/laptop save behavior. Record failures/untested cases and educator/privacy review.
+
+## Next: P23 actual-device and supervised beta readiness
+Read PWA_OFFLINE_V09.md, DEVICE_PLAYTEST_V09.md, PRIVATE_BETA_RAMADAN_2027.md, QA_REPORT.md. Inspect offline.tsx, games.tsx, main.tsx, styles.css, state.ts, scripts/build-pwa.mjs and pwa-worker.mjs. Verify cold start online, parent-triggered cache, offline reload and four activities on actual iPhone/Android/iPad/laptop, interrupted install, update without mixed builds, blocked storage, standalone, relaxed/timed Dash, keyboard/focus, reduced motion, bilingual UI, qualified educational and safety/privacy review. Run bun install --frozen-lockfile, bun run build, bun run test, bun run assets:verify, bun run world:verify, bun run pwa:verify, bun run preview:html. Use real measurements, distinguish simulated and physical devices. Fix one approved blocker; no child data, accounts, tracking, new game, payments, recruitment or public deployment.

@@ -1,0 +1,11 @@
+{
+ "id": "/", "name": "Little Muslim World", "short_name": "Little Muslim",
+ "description": "A cozy world of learning and kindness.",
+ "start_url": "/", "scope": "/", "display": "standalone",
+ "background_color": "#f8f3e7", "theme_color": "#24766b",
+ "icons": [
+  {"src":"/icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+  {"src":"/icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ]
+}

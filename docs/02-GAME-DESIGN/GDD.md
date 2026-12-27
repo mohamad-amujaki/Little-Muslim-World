@@ -41,3 +41,6 @@ See [ARABIC_ADVENTURE_V07.md](ARABIC_ADVENTURE_V07.md). Choose group → study f
 
 ## V0.8 parent companion
 See [PARENT_DASHBOARD_V08.md](PARENT_DASHBOARD_V08.md). Adult prompt → local report → optional conversation/activity → reversible family note; optional postcard with 3 frames and 3 preset greetings → create preview → review and confirm → save PNG locally. No new game, game reward or pressure for real-world acts. Personalization comes from fictional avatar and local illustration + placed decoration stickers. Separate adult review, no external sharing, paywall or identity.
+
+## V0.9 update
+V0.9 Ramadan Dash: default relaxed mode has 12 rounds, manual Catch lantern, clear text lane hints, same reward 5–17 stars. Timed mode still optional; no time-based penalty outside timed play.

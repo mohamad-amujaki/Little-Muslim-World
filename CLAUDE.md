@@ -8,7 +8,7 @@ Run `bun install --frozen-lockfile`, `bun run build` and `bun run test` (Vitest)
 
 Start with `docs/05-PROMPTS/START_HERE.md`. Never claim deployment or passing tests without executed evidence. Do not enable paid services or publish.
 
-Current gameplay version: prototype 0.8. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V08.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
+Current gameplay version: prototype 0.9. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
 
 For any rig, GLB or runtime change, run bun run assets:verify and use the current asset contract in docs/07-ASSETS/PREMIUM_ASSETS_V03.md. Read docs/QA_REPORT.md before making performance claims.
 
@@ -21,3 +21,5 @@ For V0.6 read PROGRESSION_V06.md and progression.test.ts; verify one-time discov
 For V0.7 read ARABIC_ADVENTURE_V07.md, DEVICE_PLAYTEST_V07.md and learning.test.ts. Retain P19; verify both age bands, both locales, resume/replay, one-time learning unlocks, local font, Journey and Inventory integration, V0.6 migration, actual-device layout and qualified content review. No new mini-games or services without approval.
 
 For V0.8 read PARENT_DASHBOARD_V08.md, DEVICE_PLAYTEST_V08.md and family.test.ts. Start P21: verify adult prompt limitations, local report accuracy, reversible fixed-ID notes, canonical cosmetic-only exported PNG, approval and invalidation, local browser save behavior (including iOS fallback), no network transfer, no PII or recorded consent. Physical/device, educator and privacy review gates remain.
+
+V0.9: prioritize P23. Read PWA_OFFLINE_V09.md and PRIVATE_BETA_RAMADAN_2027.md. Run bun run pwa:verify. Follow AGENTS.md V0.9 contract; maintain versioned offline cache, standalone, relaxed Dash, local-only save; no launch, new game, or monetization. Distinguish actual QA from targets.

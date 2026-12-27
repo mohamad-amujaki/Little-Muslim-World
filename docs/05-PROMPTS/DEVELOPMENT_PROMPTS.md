@@ -1,4 +1,4 @@
-# Sprint prompts — Bun Edition v0.8
+# Sprint prompts — Bun Edition v0.9
 For every implementation prompt: use the existing Bun-managed dependencies, bun.lock and Node-compatible tooling; run `bun run build` and `bun run test` (Vitest) when relevant. Do not use the native Bun test runner.
 ## P01 — mobile and 3D polish
 Act as technical artist. Improve orthographic diorama framing at 360–430px, soft shadow performance and pointer hit targets. Preserve accessible HTML tiles and 2D fallback. Test both rendering modes, not just screenshots. Only touch scene, related CSS and tests. Keep bundled assets local.
@@ -29,3 +29,6 @@ Read the Arabic design and device checklist. Test both age bands and locales, pe
 
 ## V0.8 P21 follow-up
 Read the parent design and device checklist. Validate the report against local progress, reversible note and no reward changes, parent entry/exit and review invalidation; test local PNG rendering and download on actual device, verify exported content/allowlist. Fix only accepted verified issue. Never introduce parent account, identity, arbitrary text, upload, share API or paid service. Run Bun build, Vitest, both verifiers and standalone generation.
+
+## Next: P23 actual-device and supervised beta readiness
+Read PWA_OFFLINE_V09.md, DEVICE_PLAYTEST_V09.md, PRIVATE_BETA_RAMADAN_2027.md, QA_REPORT.md. Inspect offline.tsx, games.tsx, main.tsx, styles.css, state.ts, scripts/build-pwa.mjs and pwa-worker.mjs. Verify cold start online, parent-triggered cache, offline reload and four activities on actual iPhone/Android/iPad/laptop, interrupted install, update without mixed builds, blocked storage, standalone, relaxed/timed Dash, keyboard/focus, reduced motion, bilingual UI, qualified educational and safety/privacy review. Run bun install --frozen-lockfile, bun run build, bun run test, bun run assets:verify, bun run world:verify, bun run pwa:verify, bun run preview:html. Use real measurements, distinguish simulated and physical devices. Fix one approved blocker; no child data, accounts, tracking, new game, payments, recruitment or public deployment.

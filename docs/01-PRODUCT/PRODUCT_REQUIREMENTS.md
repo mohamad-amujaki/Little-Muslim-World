@@ -24,3 +24,6 @@ Add one Arabic learning game for ages 5–12: 28 isolated letters, seven groups,
 
 ## V0.8 scope (approved)
 Local adult-facing dashboard, derived learning report, six optional family activity invitations, local cosmetic-only downloadable PNG. Adult acknowledgement and explicit preview review, no authentication or consent claims; no identity fields, arbitrary text, direct posting, upload, share API, child accounts, tracking, monetization or additional games. Preserve V0.7. See PARENT_DASHBOARD_V08.md and DEVICE_PLAYTEST_V08.md.
+
+## V0.9 update
+V0.9 scope: four existing games only; optional offline preparation, relaxed Dash, responsive/accessibility polish, parent guidance. Private beta preparation only, no public release.

@@ -204,3 +204,31 @@ body{background:radial-gradient(ellipse at 50% 0,#fffdf3 0%,#f5f1e3 75%);min-wid
 @media(max-width:480px){.parent-banner{padding:17px 14px;gap:9px;border-radius:16px}.parent-banner img{width:62px;height:62px;border-radius:14px}.parent-banner h1{font-size:1.58rem}.parent-banner p{font-size:.86rem}.parent-kicker{font-size:.63rem}.parent-local{font-size:.68rem;margin-top:10px}.parent-tabs{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 17px;gap:5px}.parent-tabs button{font-size:.82rem}.parent-stat-grid,.parent-report-head{gap:8px}.parent-stat{padding:10px 8px;gap:7px}.parent-stat-icon{width:32px;height:32px;font-size:1.08rem;border-radius:9px}.parent-stat strong{font-size:1.3rem}.parent-stat strong small{font-size:.73rem}.parent-stat>div>span{font-size:.68rem}.parent-feature-grid,.parent-family-grid,.parent-group-grid{grid-template-columns:1fr}.parent-sheet{padding:14px}.parent-sub{font-size:.86rem}.parent-report-row{gap:5px}.parent-status{font-size:.67rem;white-space:normal;text-align:right}.parent-letter-row .arabic-glyph{font-size:2.25rem}.parent-sheet .primary,.parent-sheet .outline{min-height:46px}.postcard-review{font-size:.8rem}.parent-exit{margin:16px 0}}
 
 .parent-collection{display:flex;flex-wrap:wrap;gap:9px 18px;margin:10px 0;font-size:.83rem;color:#4c675a}.parent-collection b{font-size:1rem;color:#28665a}
+
+/* V0.9: responsive, touch-safe, no decorative animation requirement. */
+.app{padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right));padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.app-content{min-width:0}.app-content:focus{outline:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #12675f;outline-offset:3px}
+.close{width:48px;height:48px}.modal{max-height:calc(100dvh - 32px);overscroll-behavior:contain}
+footer button,.studio-link{min-height:44px}.motion-option{min-height:48px}.motion-option input{width:24px;height:24px}
+.parent-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.parent-tabs button{min-width:0;overflow-wrap:anywhere}
+.offline-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.offline-card{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.offline-status{display:flex;align-items:center;gap:12px;background:#eee8d6;border-radius:13px;padding:13px}
+.offline-status.ready{background:#e0edd8;border:1px solid #a0bf9c}
+.offline-status>span{font-size:1.7rem;color:#28665a;font-weight:900;flex:none}
+.offline-status small{font-size:.77rem;color:#46665d}
+.install-steps{display:grid;gap:12px;padding-left:22px;margin:0}
+.install-steps p{margin-top:4px}.offline-card .parent-note{margin-top:auto}
+.dash-modes{border:1px solid #d9d2b6;background:#fff9ec;border-radius:15px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin:5px 0 12px;min-width:0}
+.dash-modes legend{font-weight:800;color:#385e53;padding:0 6px}
+.dash-modes button{border:1px solid #c6d4b9;background:#f7f5e7;min-height:48px;border-radius:12px;padding:8px 13px;font-weight:800;flex:1;min-width:0}
+.dash-modes button[aria-pressed=true]{background:#dcebd5;border:2px solid #408773;padding:7px 12px;color:#244c40}
+.dash-target{text-align:center;color:#244c40;background:#e4edd7;padding:9px;border-radius:10px;margin:10px 0 0}
+.dash-next{display:block;width:min(100%,420px);margin:0 auto}
+.runner-controls button{min-width:0;min-height:48px}.runner-controls button span{display:block}
+@media (max-width:850px){.app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}.parent-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.offline-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.app{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.parent-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.parent-tabs button:last-child{grid-column:1/-1}.runner-controls{gap:6px;flex-wrap:wrap}.runner-controls button{padding:7px 6px;font-size:.9rem;flex:1 1 21%}.dash-modes button{flex:1 1 100%}.game-popup{padding:13px}.game-popup p{font-size:.9rem}.modal-backdrop{padding:10px}.modal{padding:20px 16px;max-height:calc(100dvh - 20px)}.header-actions{gap:5px}.parent-sheet .primary,.parent-sheet .outline{white-space:normal}.offline-card{padding:14px}}
+@media (max-height:500px) and (orientation:landscape){.runner-view,.chef-scene,.garden-scene{height:280px}.game-popup{padding:10px}.game-popup .big-emoji{font-size:30px}.game-popup p{margin:7px 0}.modal{max-height:calc(100dvh - 20px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.game-tile:hover,button:active:not(:disabled){transform:none}}

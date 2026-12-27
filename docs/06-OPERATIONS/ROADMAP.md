@@ -26,5 +26,8 @@ Core gamification and creation implemented in the local prototype. Prioritize P1
 ## V0.7 gate and approved V0.8
 Arabic Adventure and shared learning/reward integration implemented. First P19: actual-device and qualified Arabic/Islamic educational review; retain prior QA gates. Founder approved V0.8: parent dashboard with local learning summary and parent-controlled local export/share-card (no child PII, no direct social posting, no network). Implemented as a local prototype; safety review remains. Then supervised private pilot; defer more mini-games, monetization and public launch until evidence supports them.
 
-## V0.8 gate and proposed V0.9
-Parent companion and local PNG implemented. P21 actual-device, accessibility, privacy/content and export review plus P19 and prior 3D/story QA remain P0. Proposed V0.9: release-readiness polish, responsive/offline preparation and supervised private family pilot plan (not public deployment or adding five games). Gather guardian feedback without names, compare playability and learning clarity, improve one verified blocker. No account, tracking, payments or public launch without separate approval.
+## V0.8 gate and implemented V0.9
+Parent companion and local PNG implemented. P21 actual-device, accessibility, privacy/content and export review plus P19 and prior 3D/story QA remain P0. Founder-approved V0.9 implemented: release-readiness polish, responsive/offline preparation and supervised private family pilot plan (not public deployment or adding five games). Gather guardian feedback without names, compare playability and learning clarity, improve one verified blocker. No account, tracking, payments or public launch without separate approval.
+
+## V0.9 go/no-go
+P23 actual devices, offline, accessibility, qualified content and privacy review are open. Follow PRIVATE_BETA_RAMADAN_2027.md. No additional game or public launch until evidence supports the choice.

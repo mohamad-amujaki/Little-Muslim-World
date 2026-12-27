@@ -1,6 +1,6 @@
-# First session — Bun Edition v0.8: copy a prompt to the chosen coding agent
+# First session — Bun Edition v0.9: copy a prompt to the chosen coding agent
 
-Use the Bun package manager and single `bun.lock`; use `bun run test` to execute Vitest, not `bun test`. Keep Node.js for tooling. The app is now prototype v0.8. First priority: P21 adult companion/export actual-device and privacy QA; retain P19 Arabic learning/qualified content, P17 personalization, P16 quest and P14 exploration verification.
+Use the Bun package manager and single `bun.lock`; use `bun run test` to execute Vitest, not `bun test`. Keep Node.js for tooling. The app is now prototype v0.9. First priority: P23 V0.9 actual-device, offline and beta gate; then P21 adult companion/export actual-device and privacy QA; retain P19 Arabic learning/qualified content, P17 personalization, P16 quest and P14 exploration verification.
 
 ## Prompt A — baseline builder (Codex or Claude Code)
 ```text
@@ -12,7 +12,7 @@ Inspect actual source before planning. Run bun install --frozen-lockfile, bun ru
 if not already run for this checkout. Report actual results, dependencies,
 verified risks, and any limits of your environment.
 Do not edit gameplay, add features, install paid services or deploy yet.
-Recommend the single highest priority bounded task for V0.8 from
+Recommend the single highest priority bounded task for V0.9 from
 docs/06-OPERATIONS/TASKS.md, with acceptance criteria and a 2–3 hour plan.
 Distinguish physical-device testing needed from tests you actually ran.
 Wait for founder approval before implementing.
@@ -41,3 +41,6 @@ Do not make code changes in this initial review. Wait for founder approval.
 ```
 
 Read MASTER_PROMPT.md for the full product context. Do not request all ten mini-games in a single implementation session.
+
+## Next: P23 actual-device and supervised beta readiness
+Read PWA_OFFLINE_V09.md, DEVICE_PLAYTEST_V09.md, PRIVATE_BETA_RAMADAN_2027.md, QA_REPORT.md. Inspect offline.tsx, games.tsx, main.tsx, styles.css, state.ts, scripts/build-pwa.mjs and pwa-worker.mjs. Verify cold start online, parent-triggered cache, offline reload and four activities on actual iPhone/Android/iPad/laptop, interrupted install, update without mixed builds, blocked storage, standalone, relaxed/timed Dash, keyboard/focus, reduced motion, bilingual UI, qualified educational and safety/privacy review. Run bun install --frozen-lockfile, bun run build, bun run test, bun run assets:verify, bun run world:verify, bun run pwa:verify, bun run preview:html. Use real measurements, distinguish simulated and physical devices. Fix one approved blocker; no child data, accounts, tracking, new game, payments, recruitment or public deployment.

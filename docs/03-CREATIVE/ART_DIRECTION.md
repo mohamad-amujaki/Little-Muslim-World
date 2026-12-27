@@ -14,3 +14,6 @@ Cream paper, soft moss/gold and emerald binding, chapter-specific pastel icons, 
 V0.7: keep cozy pastel village palette and original Noor portrait; letter cards use high-contrast real Arabic glyphs in the local Noto Naskh Arabic font. No Arabic text as decoration on sacred elements. Reward Pojok Baca is a small original stack of books, shown on a fixed village slot.
 
 V0.8: parent area uses calm cream/green, clear reading hierarchy and local Noor portrait. Postcard raster artwork reuses original illustrated village, fictional avatar portrait with accessory color/symbol, three frame palettes and original small vector-style stickers for placed ornaments; no actual scene capture, screenshot, photo or new remote asset.
+
+## V0.9 update
+V0.9 retains V0.3–V0.8 GLB, portraits and original palette; new original crescent and star app icons. No additional art or audio.

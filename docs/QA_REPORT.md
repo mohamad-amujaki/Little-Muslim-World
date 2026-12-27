@@ -1,31 +1,28 @@
-# QA report — Prototype V0.8 Bun Edition
-Date: 28 December 2026. Original V0.7 archive untouched. Educational private prototype; this is not a release certification.
-
-## Executed checks
-| Check | Evidence |
+# QA report — Prototype V0.9 Bun Edition
+Date: 28 December 2026. V0.8 archive untouched. **Implemented prototype, NOT a beta-ready/release-certified product.**
+## Executed checks (final source)
+| Check | Result |
 |---|---|
-| Bun 1.5.0, Node v24.24.0 | Bun version command and existing Node 24 tooling |
-| bun install --frozen-lockfile | Passed, 77 packages installed; dependency ranges unchanged |
-| bun run build | Strict TypeScript and Vite 6.4.6 final build passed |
-| bun run test | 6 test files, 132/132 passed: logic 18, navigation 13, quests 21, progression 24, learning 28, family 28 |
-| bun run assets:verify | Six character GLBs passed CPU parse, skeletal/clip/morph checks |
-| bun run world:verify | Both environment GLBs passed CPU parse, collision footprint and LOD budget |
-| bun run preview:html | Final build passed; 11,731,815 bytes; common village image embedded once |
-| HTML structure | 8 GLB, 4 WebP, Noto Naskh Arabic TTF byte-identical in standalone and dist; OFL notice present; Node syntax check passed |
-| node serve.mjs | Final production index HTTP bytes match dist; font bytes match and MIME font/ttf |
-| Lockfile | byte-identical to V0.7 |
-
-Vite chunk-size warning remains: Three.js 749.83 kB minified / 194.70 kB gzip. CPU validation is not a GPU FPS benchmark.
-
-## Browser scenarios actually exercised
-Cloud Chrome desktop 1363×936, illustrated fallback; running dev source via Vite. Existing V0.7 device save: 39 stars, Maryam, 5/28 letters, 1/7 groups, 4/4 activities, 1/7 story, 5/11 discoveries, NW olive tree, NE books, rose badge. 
-- Footer parent prompt, adult acknowledgement opens separate dashboard, clear local-only and non-authentication message. Initial inherited counts correct. EN and ID navigation. Parent report 7 groups / 28 individual letters / 5 practiced indicators / 4 games + 7 stories; 14/28 rewards, 7/11 badges, 1/7 letter packs in final standalone. No horizontal overflow measured on desktop.
-- Six family activity cards. Marked sample first activity, switched to ID, refreshed, re-entered adult prompt; mark persisted. Undid sample. Tests confirm no reward effect, idempotent change, reset, invalid input and storage unavailable.
-- Moon/Ramadan, garden/kindness and peach/peace combinations rendered, actual PNG natural dimensions 1200×900; selected fictional avatar and rose accent, tree and books stickers. Initial data-URL download event timed out; changed to Canvas PNG Blob and local object URL. Retested: no download link before checkbox; review exposes exact matching preview Blob and fixed download filename; actual browser download event and file path returned. Changing theme removed preview, acknowledgement and download; regenerated preview with review unchecked. No external posting or sharing action.
-- Final standalone HTML served temporarily as a static local file over HTTP: confirmed title V0.8, single inline script, village image data URI, no module script. Parent report displayed correct counts and all 28 letters; PNG via embedded assets generated at 1200×900; reviewed and actual download event/file created. Test-only copy removed before packaging. Direct file:// and phone/tablet handling not tested.
-- Unit tests cover complete report, canonical family IDs, prior-save migration, full learning/reward totals, malformed inputs and cosmetic-only export whitelist; human QA not exhaustive across every game, every frame/greeting combination, or all accessibility modes.
-
-## Release blockers and limitations
-- Physical iPhone/Android/iPad/laptop: portrait/landscape, touch, keyboard, AT, browser file handling and save-image fallback, graphics actual GPU, PWA/offline/file:// and full end-to-end prior-game regression. No real-device test claimed.
-- Qualified educators/Arabic/Islamic review (all content, labels, translations and family activities), child-safety/privacy/legal review, supervised private pilot. No legal compliance/verified consent claim.
-- Adult prompt and review checkbox are not real authentication or a guarantee against a child taking a screenshot or using context menu. Card illustrates cosmetic choices and not exact 3D scene; cosmetics may indirectly reflect unlocks. No explicit learning/identity or family log in image, no upload/automatic posting. No monetization, child accounts, tracking or public deployment.
+| Bun 1.5.0, Node v24.24.0 | Version verified |
+| bun install --frozen-lockfile | PASS; 77 packages; no new dependencies |
+| bun run build | PASS; strict TypeScript + Vite + generated PWA |
+| bun run test | PASS; 7 files, 141/141 (132 retained + 9 new worker tests) |
+| bun run assets:verify | PASS; 6 rigged character GLBs, CPU validation |
+| bun run world:verify | PASS; 2 environment GLBs, collision/LOD/CPU checks |
+| bun run pwa:verify | PASS; manifest sizes, revision/integrity/all 23 shell files, 9,199,758 bytes (~8.77 MiB), b3cb384d22f5d75da683 |
+| bun run preview:html | PASS; standalone 11,742,680 bytes; embedded assets |
+| Local production HTTP server | PASS on pre-final UI revision: HTTP bytes match 23 shell files and sw.js; SW no-cache, webmanifest MIME, CSP, HEAD, POST 405 |
+| Unit test PWA scenarios | PASS: successful precache mock; rejected incomplete cache; own old-cache deletion; root and assets; ignore foreign/unknown/non-GET; status and repair; fallback integrity; repair failure and version changes |
+## Actual browser smoke
+Cloud Chrome desktop 1363 px viewport, illustrated fallback (no actual mobile GPU). Pre-final build (same gameplay/accessibility; final edits improve install failure handling and storage warning).
+- Existing V0.8 test fixture displayed 39 stars, Maryam, 5/28 letters, 1/7 story, activities 4/4. No data changed: game rewards not claimed. Hub no horizontal overflow at measured desktop width.
+- Settings dialog opened with background inert, dialog focus, Escape closed and restored focus to Pengaturan. 
+- ID relaxed Dash default selected; lane text clue and Catch Lantern. Round stayed at 1/12 while waiting; chose all twelve matching lanes; 12/12, result +17 stars. Returned to hub without claiming to preserve old fixture, 39 stars still displayed. 
+- Adult dashboard opened → Instal & offline → Siapkan file offline. Status progressed to Menyiapkan file game, then Persiapan belum selesai after timeout. Ready status was NOT achieved; offline reload and native install NOT verified. No cause isolated from cloud browser. VM unit and HTTP checks don't establish real-world offline success. Final changes detect redundant install and wait for actual controlling worker; not re-tested in actual browser.
+- Local headless Chromium unavailable (installed wrapper has no binary). No simulated mobile viewport or file:// browser test claimed this turn. Standalone built and validated statically.
+## Open release blockers
+1. **P0:** PWA real end-to-end install, interruption/retry, offline reload, update, repair and actual home-screen install on Android/iOS/iPad/laptop; if not robust, keep online-only beta with offline disabled until fixed.
+2. Actual phone/tablet/laptop devices including portrait/landscape, touch, keyboard, AT, 3D/WebGL GPU and performance, all flows. Vite Three.js chunk warning 749.83 kB minified /194.70 kB gzipped persists; no FPS benchmark.
+3. Human qualified Arabic/Islamic educational review, bilingual translations, child safety/privacy review and guardian-supervised private pilot. No claim of legal compliance or consent verification. Private beta plan is preparation only.
+4. Postcard file handling and standalone file:// behavior vary by device (prior V0.8 desktop smoke documented, not revalidated in V0.9).
+No additional mini-games, accounts, PII, tracking, advertisements, payment, public deployment, recruitment or sharing integration. All V0.8 original assets and dependencies retained.

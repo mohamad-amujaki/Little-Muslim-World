@@ -17,9 +17,10 @@ export function validateSave(value:unknown):Progress {
  return {...base,personalization:validatePersonalization(s.personalization,base)};
 }
 export function readSave():Progress{try{return validateSave(JSON.parse(localStorage.getItem(SAVE)||'null'))}catch{return {...fresh,quests:emptyQuests(),personalization:emptyPersonalization(),learning:emptyLearning(),family:emptyFamily()}}}
-interface Store extends Progress {update:(p:Partial<Progress>)=>void;reward:(game:Game,amount:number)=>void;reset:()=>void; decorate:(undo?:boolean)=>void;advanceStory:(id:QuestId,step:number,choice:number)=>void;toggleStoryDecoration:(id:QuestId)=>void;place:(pad:PadId,item:DecorId|null)=>void;styleAvatar:(avatar:Avatar,look:Look)=>void;practiceLetter:(lesson:LessonId,target:LetterId,choice:LetterId)=>void;markFamily:(id:FamilyId,tried:boolean)=>void}
+interface Store extends Progress {storageAvailable:boolean;update:(p:Partial<Progress>)=>void;reward:(game:Game,amount:number)=>void;reset:()=>void; decorate:(undo?:boolean)=>void;advanceStory:(id:QuestId,step:number,choice:number)=>void;toggleStoryDecoration:(id:QuestId)=>void;place:(pad:PadId,item:DecorId|null)=>void;styleAvatar:(avatar:Avatar,look:Look)=>void;practiceLetter:(lesson:LessonId,target:LetterId,choice:LetterId)=>void;markFamily:(id:FamilyId,tried:boolean)=>void}
 export const useGame=create<Store>((set,get)=>({
  ...readSave(),
+ storageAvailable:checkStorage(),
  update:p=>{set(p);persist(get())},
  reward:(game,amount)=>{const s=get();set({stars:s.stars+Math.max(0,Math.floor(amount)),completed:[...new Set([...s.completed,game])]});persist(get())},
  decorate:(undo=false)=>{const s=get();if(undo){if(s.decorations===0)return;set({stars:s.stars+5,decorations:s.decorations-1})}else{if(s.stars<5||s.decorations>=5)return;set({stars:s.stars-5,decorations:s.decorations+1,completed:[...new Set([...s.completed,'garden' as Game])]})}persist(get())},
@@ -31,4 +32,5 @@ export const useGame=create<Store>((set,get)=>({
  markFamily:(id,tried)=>{const current=get().family,next=setFamilyTried(current,id,tried);if(next!==current){set({family:next});persist(get())}},
  reset:()=>{set({...fresh,quests:emptyQuests(),personalization:emptyPersonalization(),learning:emptyLearning(),family:emptyFamily()});persist(get())}
 }));
-function persist(s:Progress){try{localStorage.setItem(SAVE,JSON.stringify({version:1,stars:s.stars,completed:s.completed,decorations:s.decorations,lang:s.lang,age:s.age,motion:s.motion,avatar:s.avatar,quality:s.quality,quests:s.quests,personalization:s.personalization,learning:s.learning,family:s.family}))}catch{/* Guest mode remains playable */}}
+export function checkStorage(){try{if(typeof localStorage==='undefined')return false;const key='lmw-storage-check';localStorage.setItem(key,'1');localStorage.removeItem(key);return true}catch{return false}}
+function persist(s:Progress){try{localStorage.setItem(SAVE,JSON.stringify({version:1,stars:s.stars,completed:s.completed,decorations:s.decorations,lang:s.lang,age:s.age,motion:s.motion,avatar:s.avatar,quality:s.quality,quests:s.quests,personalization:s.personalization,learning:s.learning,family:s.family}));useGame.setState({storageAvailable:true})}catch{useGame.setState({storageAvailable:false})}}

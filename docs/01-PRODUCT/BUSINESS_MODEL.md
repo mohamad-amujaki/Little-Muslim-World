@@ -9,3 +9,6 @@ Unit economics scenario: 10,000 unique players × 1% family conversion × $4.99 
 5. Recipient opens the guest game.
 Start with 5 communities, 10 parents, 2 teachers; use opt-in feedback, not personal tracking. Measure play completion, voluntary shares, referral visits in aggregate subject to privacy review. Test creator and school partnerships without collecting child identities.
 Aim: 20–50 supervised family beta tests; 5 community partners; 1,000 initial players as aspirational. Viral growth cannot be guaranteed. No paid marketing before proving learning value and usability.
+
+## V0.9 update
+V0.9 prioritizes private family playability and social impact; no monetization activated or viral claims. Evaluate voluntary guardian referral and licensing only after beta.

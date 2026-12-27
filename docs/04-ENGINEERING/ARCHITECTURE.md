@@ -1,5 +1,5 @@
 # Technical architecture
-Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in `bun.lock`. Prototype v0.8 extends the prior Bun Edition without changing dependency ranges or lockfile. Node.js remains the runtime for Node-oriented tooling and the local demo server.
+Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in `bun.lock`. Prototype v0.9 extends the prior Bun Edition without changing dependency ranges or lockfile. Node.js remains the runtime for Node-oriented tooling and the local demo server.
 Current files:
 - src/main.tsx: application shell, navigation, settings, parent information, garden
 - src/world.tsx: shared rounded geometry/materials, diorama and procedural characters
@@ -56,3 +56,6 @@ Local-first preview via node serve.mjs or bun run dev. Earlier private Site regi
 - state.ts: additive family.tried, persisted in existing key, empty for older/corrupt data, reset with rest of guest save. No time, names, text, verified consent or interactions logged.
 - parent.tsx: separate screen behind adult-facing prompt, overview/report/activities/postcard navigation; no game incentives. Canvas uses local art only; review state nonpersistent and invalidated when frame/greeting/locale changes, generated Blob URL revoked on change/unmount. Explicit review before download link. No uploads, clipboard/social/share API or external URLs.
 - postcard.ts: canvas 1200×900 PNG Blob, fixed text/branding/stickers, ready-to-save filename. Non-WebGL. Parent controls local file; browser handling is device-dependent. family.test.ts pure tests + browser checklist.
+
+## V0.9 update
+V0.9 production-only service worker exact same-origin shell allowlist, integrity/versioned caches and localStorage v1 separately. See PWA_OFFLINE_V09.md.

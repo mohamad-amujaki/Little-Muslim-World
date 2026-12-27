@@ -9,7 +9,7 @@
 | P06 | P1 | Chef recipe extension | Correct sequence, friendly retry, tests |
 | P07 | P1 | Garden grid/undo | Save migration, no overlapping placements |
 | P08 | Done (prototype) | Parent-only local postcard (V0.8) | No child PII/free text, preview/review and local PNG; device QA in P21 |
-| P09 | P1 | PWA/offline | Verified offline load and cache update |
+| P09 | Done (prototype) | PWA/offline implementation | Versioned cache, adult initiation, tests; physical/offline installation validation P23 |
 | P10 | P1 | Private beta | Consent, 20–50 families aspirational |
 | P11 | P2 | Parent support monetization | Legal review, price validation, founder approval |
 | P12 | P2 | More mini-games | Stable shared contract and educational value |
@@ -22,7 +22,8 @@
 | P19 | P0 | V0.7 Arabic learning and real-device QA | Qualified Arabic/Islamic educator review; all letters and names; physical phone/iPad/laptop layout, controls, font, resume/replay, no duplicate rewards, 3D/2D books decor; record evidence and fix verified blockers |
 | P20 | Done (prototype) | V0.8 parent dashboard, learning report, family notes & local postcard | Founder-approved local report, 6 optional invitations, 3 frames × 3 fixed greetings, no PII or posting; P21 release gate |
 | P21 | P0 | V0.8 adult companion and export QA | Physical iPhone/Android/iPad/laptop, EN/ID, save migration and reset, keyboard/AT, local PNG save, review gate and privacy/qualified content review; evidence and fixes |
-| P22 | P1 (proposed) | V0.9 release-readiness and private family pilot preparation | After P21/P19/prior QA: one approved blocker, consent-aware supervised pilot plan, no names, no public release or tracking |
+| P22 | Done (prototype) | V0.9 release-readiness and private family pilot preparation | Relaxed Dash, focus/touch, PWA, privacy and plan; QA report records open limits |
+| P23 | P0 | Real-device readiness, offline install and content/privacy review | Actual iOS/Android/iPad/laptop; PWA cold/offline/update, AT/touch, qualified review; supervised pilot only after review; no public release |
 
 ## 20 hours
 0–2 read and test; 2–5 setup/architecture; 5–8 scene and camera; 8–11 game logic; 11–14 UX and accessibility; 14–17 data/rewards and localization; 17–20 QA/deployment. Timebox, learn only what blocks the next increment.

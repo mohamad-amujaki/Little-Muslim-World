@@ -1,6 +1,6 @@
 # Founder documentation — integrated into the application repository
 
-All previous founder kit subjects are retained. This is the v0.8 Bun Edition; prototype gameplay is now v0.8. The active instructions all use Bun.
+All previous founder kit subjects are retained. This is the v0.9 Bun Edition; prototype gameplay is now v0.9. The active instructions all use Bun.
 
 ## Reading order
 1. [Product Vision](01-PRODUCT/PRODUCT_VISION.md), [Product Requirements](01-PRODUCT/PRODUCT_REQUIREMENTS.md), [Business Model](01-PRODUCT/BUSINESS_MODEL.md)
@@ -15,3 +15,5 @@ All previous founder kit subjects are retained. This is the v0.8 Bun Edition; pr
 Canonical agent instructions: [root AGENTS.md](../AGENTS.md), [root CLAUDE.md](../CLAUDE.md). The original duplicate copies contained identical text, so only one canonical pair is retained at root.
 
 Historic references: [history](history/README.md) retains the previous npm-based proof and README material. Do not follow historic setup commands. Current instructions are in root README, AGENTS and CLAUDE. See the [changelog](../CHANGELOG.md) for changes between kit versions.
+
+**V0.9:** [PWA/offline architecture](04-ENGINEERING/PWA_OFFLINE_V09.md) · [Device playtest](06-OPERATIONS/DEVICE_PLAYTEST_V09.md) · [Private beta Ramadan 2027](06-OPERATIONS/PRIVATE_BETA_RAMADAN_2027.md)

@@ -79,7 +79,7 @@ export function Explore({lang,avatar,motion,webgl,quality,blocked,position,onPla
   }raf=requestAnimationFrame(tick)};
  raf=requestAnimationFrame(tick);const clear=()=>{cancelInput();last=0};window.addEventListener('blur',clear);document.addEventListener('visibilitychange',clear);return()=>{cancelAnimationFrame(raf);window.removeEventListener('blur',clear);document.removeEventListener('visibilitychange',clear);input.current.clear();touch.current.clear()};
  },[active,cancelInput,publish]);
- useEffect(()=>{if(!active)return;const down=(e:KeyboardEvent)=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)return;
+ useEffect(()=>{if(!active)return;const down=(e:KeyboardEvent)=>{if(e.ctrlKey||e.metaKey||e.altKey||(e.target instanceof HTMLElement&&!!e.target.closest('button,input,textarea,select,a,[contenteditable=true]')&&!e.target.closest('.direction-pad,.explore-stage')))return;
  const k=e.key.length===1?e.key.toLowerCase():e.key;if(keys[k]){e.preventDefault();input.current.set(k,keys[k]);state.current.route=[];setStatus('')}else if(k==='e'){e.preventDefault();if(!e.repeat)talk()}};
  const up=(e:KeyboardEvent)=>{input.current.delete(e.key.length===1?e.key.toLowerCase():e.key)};
  window.addEventListener('keydown',down);window.addEventListener('keyup',up);return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up)};
