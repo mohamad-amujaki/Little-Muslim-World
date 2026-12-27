@@ -1,0 +1,14 @@
+# PRD
+## V0.1 vertical slice (private)
+- Interactive 3D village with HTML alternatives and WebGL2 fallback.
+- Ramadan Dash: 12 lane rounds, age-specific timing, gentle retry, pause, result and stars.
+- Little Iftar Chef: four/seven virtual ingredients ordered by age; gentle feedback, result.
+- Kindness Garden: add up to five lanterns, 5 stars each, undo with refund.
+- English/Indonesian choice, age range, reduced decorative motion.
+- Guest device-local progress. No user identifiers, network tracking, external chat, purchases, external sharing.
+## Acceptance
+Open hub; select each activity with keyboard and touch targets; complete Dash and Chef; stars persist through reload; decoration remains on device and can be undone; invalid saved data recovers; app stays usable without WebGL; both languages readable.
+## V0.2–MVP
+Improve 3D fidelity and scene contrast, touch/keyboard controls, target actual phones; privacy-safe downloadable art card via parent zone; optional PWA/offline; independent content review; exact viewport tests; automated E2E test suite.
+## V1.0
+Private beta with consented families; release only after founder signs off on tests, content, accessibility and privacy. All core educational content free. Remaining games after validation. No child accounts or public leaderboard.

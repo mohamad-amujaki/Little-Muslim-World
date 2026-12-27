@@ -1,0 +1,4 @@
+# Asset pipeline
+Initial assets procedural Three.js primitives: cottages, trees, fountain, mosque exterior and figures, lanterns, fruit. For polished assets use original concept images and create original optimized GLB models; Blender for inspection and compression. Keep consistent scale units, pivot at ground, materials named, textures 512–1024 max unless justified, compressed textures, low-poly LODs. Use reusable components rather than duplicating geometry. 
+For each external asset: filename; source; creator; license; commercial rights; modification rights; attribution; approval date. Keep license evidence. Never use borrowed assets from existing games or protected music. Original sound effects/ambience only with mute control; optional silent experience. 
+Naming: world_building_kitchen_v01.glb, char_noor_idle_v01.glb, ui_tile_dash_v01.webp. Avoid embedding metadata containing personal information. No final character bible is implied by prototype placeholders.
