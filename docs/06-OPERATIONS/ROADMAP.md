@@ -12,7 +12,7 @@ Dates are target windows, not commitments. Ramadan 2027 date subject to official
 | Week 5 | Private 20–50 family beta / school pilot | Parent consent, feedback, no release blockers |
 | Week 6 | Founder release decision, organic parent distribution | Signed checklist; public only with approval |
 If schedule slips, reduce scope to hub + best single game with reviewed content. Do not ship all ten games at once.
-After Ramadan: Eid Studio and Kindness Heroes; later Buddy and Market; then Arabic, Lost Lantern and Bedug Beat. Expand language, institution, and monetization only after validation.
+After Ramadan: Eid Studio and Kindness Heroes; later Buddy and Market; then Lost Lantern and Bedug Beat (Arabic Adventure moved into V0.7). Expand language, institution, and monetization only after validation.
 
 ## V0.4 release gate
 Interactive world baseline implemented; P14 actual-device testing and P03 content review before private family beta. Next scope after results: polish collision/camera, NPC guidance or performance as evidence indicates; defer additional games, monetization and public launch.
@@ -21,4 +21,7 @@ Interactive world baseline implemented; P14 actual-device testing and P03 conten
 Seven story chapters and passport implemented. P16 (story UX, qualified content/translation review, actual devices) and P14 (3D/navigation) remain open. V0.6 progression/personalization only after the gate; preserve no timer/streak/leaderboard. No launch or monetization without founder approval.
 
 ## V0.6 gate
-Core gamification and creation implemented in the local prototype. Prioritize P17 and P16; do not widen feature set until real-device and content-review blockers addressed. V0.7 proposal: one additional meaningful mini-game using current discovery/reward contract (update thresholds and tests intentionally). Parent-only export/share, monetization, and private pilot require separate approval and safety review.
+Core gamification and creation implemented in the local prototype. Prioritize P17 and P16; do not widen feature set until real-device and content-review blockers addressed. V0.7 approved scope: one additional meaningful mini-game using current discovery/reward contract (update thresholds and tests intentionally). Parent-only export/share, monetization, and private pilot require separate approval and safety review.
+
+## V0.7 gate and proposed V0.8
+Arabic Adventure and shared learning/reward integration implemented. First P19: actual-device and qualified Arabic/Islamic educational review; retain prior QA gates. Proposed next milestone V0.8: parent dashboard with local learning summary and parent-controlled local export/share-card (no child PII, no direct social posting, no network). Requires approval and safety review. Then supervised private pilot; defer more mini-games, monetization and public launch until evidence supports them.

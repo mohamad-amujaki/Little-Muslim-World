@@ -1,4 +1,4 @@
-# GDD 0.5 — cumulative prototype
+# GDD 0.7 — cumulative prototype
 ## Game overview
 Cozy single-player browser village. Explore → Play → Learn → Collect → Create. Orthographic diorama and perspective runner. Touch, mouse, keyboard. V0.2 adds avatar choice, direct lane buttons, swipe filtering, keyboard 1–3, settings pause, responsive controls, quality presets and scene-local fallback. Gentle feedback and no competitive devotion metric. Reward stars are non-monetary, not a measure of moral worth.
 ## MVP games
@@ -16,7 +16,7 @@ These are intentionally small games; Dash is a lane-selection prototype, not a f
 5. Little Buddy — virtual pet care, no neglect penalty.
 6. Little Market — counting, honest exchange and simple change.
 7. Lost Lantern — logic puzzles and spatial thinking.
-8. Arabic Adventure — letter/word match with human-reviewed pronunciations.
+8. Arabic Adventure — isolated letter recognition (V0.7 implemented); words and reviewed pronunciation deferred.
 9. Bedug Beat — pattern tapping, optional original percussion and silent mode.
 10. Eid Studio — original art and greeting cards (parent-controlled downloads).
 ## Learning measurement
@@ -28,10 +28,13 @@ Stars are earned through play, spent on reversible decoration. No expiring rewar
 The three existing activities remain unchanged in core rules and rewards. Rigged GLB characters appear in hub/garden and Dash; optional character studio enables a close-up, pose selection, face controls and model rotation. Reduced motion stops animation; illustrated devices show real stills and original game fallbacks.
 
 ## V0.4 village exploration
-Loop: choose Zayd or Maryam → explore with arrows, D-pad or tap → approach a place → interact → learn or enter activity → return to same place. No timed challenge or score for ordinary exploration. Noor and a companion model kindness; fixed dialogue, never free-text chat. The mosque has respectful descriptive information only, not a game/religious score. Three active mini-games kept; future seven remain backlog. All dialogue needs qualified review.
+Loop: choose Zayd or Maryam → explore with arrows, D-pad or tap → approach a place → interact → learn or enter activity → return to same place. No timed challenge or score for ordinary exploration. Noor and a companion model kindness; fixed dialogue, never free-text chat. The mosque has respectful descriptive information only, not a game/religious score. V0.4 retained three active mini-games; V0.7 adds Arabic Adventure. All dialogue needs qualified review.
 
 ## V0.5 story loop
 Choose a chapter → optional village travel → NPC dialogue → two story scenes with two safe choices and contextual feedback → per-scene checkpoint → discover one stamp plus one keepsake → free display/hide in exploration. Direct journal reading is an accessible alternative. Each story is an original fictional scenario, never a verified real-world charitable action or religious accomplishment. Replays do not issue rewards. Daily suggestion changes by local date but never expires a chapter. See QUEST_SYSTEM_V05.md.
 
 ## V0.6 personalization
 See [PROGRESSION_V06.md](PROGRESSION_V06.md) for exact thresholds, rewards, eight badges, 8 builder spots, per-avatar accessories and inventory. Rewards are creative memories only, not assessments of actual kindness, fasting or devotion. Existing star economy, all seven quests and three activities remain.
+
+## V0.7 learning
+See [ARABIC_ADVENTURE_V07.md](ARABIC_ADVENTURE_V07.md). Choose group → study four letter cards → match letters (2 or 4 choices) → supportive feedback → resume/finish → one-time collection and learning discovery → review cards or personalize village. All seven groups accessible immediately; incorrect/replay does not cost stars. Journey and Inventory derive unlocks from canonical letter IDs. Four games active, six remaining backlog.

@@ -1,0 +1,3 @@
+# Unified Development Starter Kit — V0.6 validation
+One project root Little-Muslim-World: package.json, Bun lockfile, AGENTS.md and CLAUDE.md, complete current source, original GLB and Blender files, founder documentation, production dist and standalone HTML. No node_modules or credentials. Prior V0.5 ZIP and QA remain separate; docs/history preserves previous QA and validation.
+Bun frozen install, build, 76 unit tests, 8 GLB CPU validations, standalone build, local HTTP, browser fallback workflow executed. See QA_REPORT.md for scope and actual measured evidence. Open actual-device GPU and qualified educational review tasks remain. Extract into a new folder; open project root in Codex or Claude Code. No external publishing performed.

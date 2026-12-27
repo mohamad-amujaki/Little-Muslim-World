@@ -4,3 +4,6 @@ Before launch, get qualified jurisdiction-specific privacy/legal review for inte
 Release checklist: no network tracking, no personal data UI, privacy statement understandable to adults, actual device tests, no unsafe content, documented content sources, parental supervision beta process, bug reporting that does not solicit child identities, accessible feedback, founder approval.
 
 V0.5: stamps count fictional stories read, not religious behavior or real-world kindness. Both choice paths are supportive. No obligation to fast, donate, share names, meet people, or complete daily tasks; no rating, streak loss, expiration or penalty. All story content and translations await human education/cultural review.
+
+## V0.7 learning
+Progress records only known correct letter IDs locally, no incorrect-answer logs, timestamps, user identity or cloud profiling. Recognition is not mastery, religious status or a ranking. No timers, penalties, forced goals, locked learning content or purchase. Rewards are cosmetic and deterministic; parent review and qualified Arabic/Islamic educational review required.

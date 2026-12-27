@@ -1,4 +1,4 @@
-# Sprint prompts — Bun Edition v0.2
+# Sprint prompts — Bun Edition v0.7
 For every implementation prompt: use the existing Bun-managed dependencies, bun.lock and Node-compatible tooling; run `bun run build` and `bun run test` (Vitest) when relevant. Do not use the native Bun test runner.
 ## P01 — mobile and 3D polish
 Act as technical artist. Improve orthographic diorama framing at 360–430px, soft shadow performance and pointer hit targets. Preserve accessible HTML tiles and 2D fallback. Test both rendering modes, not just screenshots. Only touch scene, related CSS and tests. Keep bundled assets local.
@@ -8,7 +8,7 @@ Review lane controls, pause/visibility handling, deterministic reward and fast/s
 Extend virtual fruit plate to a second reviewed culturally relevant recipe. Age 5–7 uses picture count, age 8–12 multi-step sequences. Use accessible buttons and non-color-only feedback. No hazardous real-life cooking. Mark content review status. Test incorrect and correct selections.
 ## P04 — decoration evolution
 Replace fixed lantern placement with constrained grid, overlap prevention, undo and restore. Use deterministic non-monetary reward and versioned save migration; test old saves and refunds. Do not add paid currency.
-## P05 — parent share card
+## Parent share card proposal (task P08)
 Generate downloadable PNG locally using canvas with original village render and fixed brand/website text. No personal input or external share by default. Provide parent-facing instructions; never transmit child data. Test download, fallback, contents and absence of PII. Parent-controlled sharing is opt-in in a clearly separate area; do not claim legal authorization from a simple UI button.
 ## P06 — PWA 
 Add self-contained manifest, icon and versioned offline precache; test actual offline behavior, caching and updates. Make offline limitations explicit. No remote analytics and no push notifications.
@@ -23,3 +23,6 @@ Before V0.6, complete P16/P14 actual-device and educational review. Preserve que
 
 ## V0.6 follow-up
 Implement only approved P17 fix. Keep distinct discovery count, unlock thresholds, existing save key, no repeat farming, two avatar saves, fixed pad coordinates, actual Chest attachments and accessible 2D map. Run all checks and report what could not be tested.
+
+## V0.7 P19 follow-up
+Read the Arabic design and device checklist. Test both age bands and locales, per-letter save, no duplicate unlock, group cards, books decor placement, Journey and inventory consistency. Verify local font and qualified educator feedback; fix only approved, verified P0/P1 issues. All Bun/asset checks and standalone rebuild.

@@ -1,7 +1,7 @@
-# Little Muslim World — Prototype v0.6 (Bun Edition)
+# Little Muslim World — Prototype v0.7 (Bun Edition)
 **Little Hearts. Big Kindness. Endless Adventures.**
 
-**Prototype aplikasi v0.6 (Bun Edition)** | Kelanjutan V0.5 dengan Village Builder, delapan lencana, Kindness Journey, personalisasi karakter, Reward Inventory; semua cerita dan mini-game sebelumnya tetap tersedia. Source code, dokumentasi founder, dan demo dalam satu folder.
+**Prototype aplikasi v0.7 (Bun Edition)** | Kelanjutan V0.6 dengan Arabic Adventure, learning system lokal, Kindness Journey dan Reward Inventory terintegrasi. Empat mini-game, 11 lencana dan 28 koleksi; semua fitur lama dipertahankan. Source code, dokumentasi founder, dan demo dalam satu folder.
 Target: anak Muslim 5–12 tahun; global, English + Bahasa Indonesia; browser-first, privacy-first.
 
 ## 1. Mulai di sini
@@ -10,7 +10,7 @@ Ekstrak ZIP, lalu buka folder **Little-Muslim-World** (folder yang mengandung `p
 
 ### Pilihan A — mainkan demo tanpa setup project
 
-Buka `preview/Little-Muslim-World-Playable-v0.6.html` menggunakan browser laptop. Ini adalah build HTML mandiri dari prototype V0.6 yang disertakan untuk review cepat; bukan source utama. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
+Buka `preview/Little-Muslim-World-Playable-v0.7.html` menggunakan browser laptop. Ini adalah build HTML mandiri dari prototype V0.7 yang disertakan untuk review cepat; bukan source utama. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
 
 ### Pilihan B — jalankan production build yang sudah tersedia
 
@@ -47,7 +47,7 @@ Gunakan alamat Network yang ditampilkan terminal. Hentikan server setelah penguj
 - **Codex:** buka root folder sebagai workspace. Baca `AGENTS.md`, lalu ikuti [prompt builder](docs/05-PROMPTS/START_HERE.md).
 - **Claude Code:** dari root folder, jalankan `claude` apabila CLI sudah terpasang dan masuk ke akun. Baca `CLAUDE.md` dan `AGENTS.md`, lalu gunakan prompt reviewer atau builder yang sesuai.
 - **Dua-model workflow:** satu agent menjadi builder; agent lain melakukan review berbasiskan bukti setelah implementasi. Jangan menjalankan dua agent yang mengedit file sama secara bersamaan.
-- Founder memilih dan menyetujui satu tugas kecil saja sebelum perubahan. Mulai dari evaluasi prototype V0.6 di perangkat aktual; bukan membangun 10 mini-game sekaligus.
+- Founder memilih dan menyetujui satu tugas kecil saja sebelum perubahan. Mulai dari evaluasi prototype V0.7 di perangkat aktual; bukan membangun 10 mini-game sekaligus.
 
 ## 3. Struktur repository
 
@@ -56,7 +56,7 @@ Gunakan alamat Network yang ditampilkan terminal. Hentikan server setelah penguj
 | `src/` | Aplikasi React, scene Three.js/R3F, game, state, CSS, unit tests |
 | `public/` | Aset lokal (gambar desa fallback) |
 | `dist/` | Production build untuk demo lokal |
-| `preview/` | Demo mandiri HTML V0.6, untuk review tanpa project |
+| `preview/` | Demo mandiri HTML V0.7, untuk review tanpa project |
 | `docs/01-PRODUCT/` | Vision, PRD, business model |
 | `docs/02-GAME-DESIGN/` | Game Design Document dan learning framework |
 | `docs/03-CREATIVE/` | Art direction dan karakter |
@@ -85,13 +85,13 @@ Jika menggunakan Git, inisialisasi secara opsional dengan `git init`, periksa `g
 
 ## 5. Status prototype dan batasan
 
-Saat ini: Village Builder, Kindness Journey, pencapaian, wardrobe, koleksi hadiah, tujuh cerita interaktif, jurnal misi, Paspor Kebaikan, hadiah hiasan, mode eksplorasi desa V0.4 + village hub prosedural 3D dengan fallback ilustrasi; Ramadan Dash, Little Iftar Chef, Kindness Garden (dekorasi lentera sederhana); Kindness Stars; kelompok usia; dua bahasa; pengaturan motion; pilihan Zayd/Maryam; Auto/Eco/Detail/Ilustrasi; progress lokal. Tidak ada akun anak, iklan, chat, tracking SDK, transaksi, cloud sync, PWA, soundtrack, share-card atau seluruh 10 game.
+Saat ini: Arabic Adventure (28 huruf Hijaiyah, 7 kelompok, kartu, latihan mencocokkan, progres lokal), Village Builder, Kindness Journey, pencapaian, wardrobe, koleksi hadiah, tujuh cerita interaktif, jurnal misi, Paspor Kebaikan, hadiah hiasan, mode eksplorasi desa V0.4 + village hub prosedural 3D dengan fallback ilustrasi; Ramadan Dash, Little Iftar Chef, Kindness Garden (dekorasi lentera sederhana); Kindness Stars; kelompok usia; dua bahasa; pengaturan motion; pilihan Zayd/Maryam; Auto/Eco/Detail/Ilustrasi; progress lokal. Tidak ada akun anak, iklan, chat, tracking SDK, transaksi, cloud sync, PWA, soundtrack, share-card atau seluruh 10 game.
 
 Real-device WebGL2, layar Android/iOS/iPad, performa, aksesibilitas lengkap, buku kurikulum dan review qualified human masih perlu diuji/ditinjau. Prototype belum siap rilis publik. Hosting privat sebelumnya belum berhasil karena kegagalan sinkronisasi sertifikat Git; gunakan demo lokal dahulu. Target revenue/viralitas adalah hipotesis, bukan jaminan.
 
 ## 6. Next action
 
-Baca [Panduan playtest V0.6](docs/06-OPERATIONS/DEVICE_PLAYTEST_V06.md), lalu [START_HERE](docs/05-PROMPTS/START_HERE.md), pilih satu tugas P0 dari [TASKS](docs/06-OPERATIONS/TASKS.md), jalankan baseline dan dokumentasikan temuan aktual.
+Baca [Panduan playtest V0.7](docs/06-OPERATIONS/DEVICE_PLAYTEST_V07.md), lalu [START_HERE](docs/05-PROMPTS/START_HERE.md), pilih satu tugas P0 dari [TASKS](docs/06-OPERATIONS/TASKS.md), jalankan baseline dan dokumentasikan temuan aktual.
 
 
 ## V0.3 Premium character pipeline
@@ -122,3 +122,11 @@ Baca [Panduan playtest V0.6](docs/06-OPERATIONS/DEVICE_PLAYTEST_V06.md), lalu [S
 - Inventory: 20 reward koleksi (6 dekorasi, 7 item/warna wardrobe, 7 keepsake cerita). Lentera legacy terpisah.
 - Local save v1 additive; V0.1–V0.5 migrasi otomatis. Hindari menjalankan build lama pada origin yang sama setelah V0.6.
 - [Desain V0.6](docs/02-GAME-DESIGN/PROGRESSION_V06.md) · [Playtest V0.6](docs/06-OPERATIONS/DEVICE_PLAYTEST_V06.md).
+
+## V0.7 Mini-Game Expansion & Learning System
+- Buka **Arabic Adventure / Petualangan Huruf Arab** dari hub. Pilih kelompok, kenali kartu, mulai latihan. Usia 5–7: 2 pilihan dan contoh bentuk; usia 8–12: 4 pilihan dan petunjuk opsional. Salah boleh mencoba lagi, tanpa kehilangan hadiah.
+- 28 huruf terisolasi, 7 kelompok × 4, progres per huruf. Setelah 4 huruf dalam kelompok selesai, satu paket kartu terbuka; kelompok pertama membuka Pojok Baca dan penemuan keempat mini-game. Kartu dapat ditinjau ulang di Reward Inventory. Semua materi terbuka untuk dipelajari, tidak ada paywall, streak, skor ibadah, timer atau penilaian kemahiran.
+- Kindness Journey menampilkan 11 penemuan (7 cerita + 4 game), 11 lencana, 4 bab; 28 koleksi. Ambang bab lama tidak berubah. Pojok Baca dapat dipasang pada salah satu dari 8 slot di Village Builder; terlihat di peta 2D/3D.
+- Save v1 additive: learning.practiced. V0.6 tetap dibaca; jangan menjalankan build lama pada origin yang sama setelah V0.7. Tidak menyimpan jawaban salah/identitas.
+- Huruf dan nama tertulis EN/ID; belum mengajarkan pengucapan, harakat, bentuk sambung atau bacaan Al-Quran. Review pengajar Bahasa Arab dan konten Islami wajib sebelum rilis. Noto Naskh Arabic lokal, lisensi OFL di public/licenses/.
+- [Desain V0.7](docs/02-GAME-DESIGN/ARABIC_ADVENTURE_V07.md) · [QA V0.7](docs/QA_REPORT.md) · [Playtest V0.7](docs/06-OPERATIONS/DEVICE_PLAYTEST_V07.md).

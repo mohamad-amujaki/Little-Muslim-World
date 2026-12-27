@@ -1,6 +1,6 @@
-# First session — Bun Edition v0.6: copy a prompt to the chosen coding agent
+# First session — Bun Edition v0.7: copy a prompt to the chosen coding agent
 
-Use the Bun package manager and single `bun.lock`; use `bun run test` to execute Vitest, not `bun test`. Keep Node.js for tooling. The app is now prototype v0.6. First priority: P17 personalization and actual-device QA; retain P16 quest and P14 exploration verification.
+Use the Bun package manager and single `bun.lock`; use `bun run test` to execute Vitest, not `bun test`. Keep Node.js for tooling. The app is now prototype v0.7. First priority: P19 Arabic learning actual-device and qualified-content QA; retain P17 personalization, P16 quest and P14 exploration verification.
 
 ## Prompt A — baseline builder (Codex or Claude Code)
 ```text
@@ -12,7 +12,7 @@ Inspect actual source before planning. Run bun install --frozen-lockfile, bun ru
 if not already run for this checkout. Report actual results, dependencies,
 verified risks, and any limits of your environment.
 Do not edit gameplay, add features, install paid services or deploy yet.
-Recommend the single highest priority bounded task for V0.6 from
+Recommend the single highest priority bounded task for V0.7 from
 docs/06-OPERATIONS/TASKS.md, with acceptance criteria and a 2–3 hour plan.
 Distinguish physical-device testing needed from tests you actually ran.
 Wait for founder approval before implementing.

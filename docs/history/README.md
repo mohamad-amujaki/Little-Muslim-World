@@ -7,3 +7,5 @@ Historical QA: QA_REPORT_V0.1_NPM.md. Historical package validation: UNIFIED_KIT
 Bun migration snapshots: QA_REPORT_BUN_MIGRATION.md and UNIFIED_KIT_VALIDATION_BUN_MIGRATION.md record the original toolchain-only migration, when gameplay was still 0.1. The current prototype is 0.2.
 
 V0.2 gameplay/visual QA preserved as QA_REPORT_V02.md and UNIFIED_KIT_VALIDATION_V02.md. Current prototype V0.3 supersedes these for active implementation.
+
+V0.6 archived evidence: QA_REPORT_V06.md and UNIFIED_KIT_VALIDATION_V06.md. Current proof and instructions are in the active docs and root README.

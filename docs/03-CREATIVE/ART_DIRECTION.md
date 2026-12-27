@@ -10,3 +10,5 @@ Zayd and Maryam now have sculpted-style chibi silhouettes, tapered clothing with
 
 ## V0.5 storybook
 Cream paper, soft moss/gold and emerald binding, chapter-specific pastel icons, actual local V0.3 portrait renders in story panels. Story props are simple original runtime geometry; 2D map uses symbolic icons. No new GLB/texture or external font. Illustration is a still portrait, not a cinematic or voiced animation.
+
+V0.7: keep cozy pastel village palette and original Noor portrait; letter cards use high-contrast real Arabic glyphs in the local Noto Naskh Arabic font. No Arabic text as decoration on sacred elements. Reward Pojok Baca is a small original stack of books, shown on a fixed village slot.

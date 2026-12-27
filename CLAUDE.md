@@ -8,7 +8,7 @@ Run `bun install --frozen-lockfile`, `bun run build` and `bun run test` (Vitest)
 
 Start with `docs/05-PROMPTS/START_HERE.md`. Never claim deployment or passing tests without executed evidence. Do not enable paid services or publish.
 
-Current gameplay version: prototype 0.6. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V06.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
+Current gameplay version: prototype 0.7. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V07.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
 
 For any rig, GLB or runtime change, run bun run assets:verify and use the current asset contract in docs/07-ASSETS/PREMIUM_ASSETS_V03.md. Read docs/QA_REPORT.md before making performance claims.
 
@@ -16,4 +16,6 @@ For exploration, inspect src/explore.tsx, src/navigation.ts, src/village-layout.
 
 For quest changes inspect src/quests.ts, quests.test.ts, story.tsx, story-decor.tsx, state.ts and main/explore integration; read QUEST_SYSTEM_V05.md. Keep the same v1 key and never duplicate stamps or alter old star-based decorations.
 
-For V0.6 read PROGRESSION_V06.md and progression.test.ts; verify one-time discovery unlocks, builder move/remove/replace, inventory, per-avatar accessory style, additive local v1 save and 3D/2D consistency. Start with P17 real-device QA; never add monetization or deploy without explicit approval.
+For V0.6 read PROGRESSION_V06.md and progression.test.ts; verify one-time discovery unlocks, builder move/remove/replace, inventory, per-avatar accessory style, additive local v1 save and 3D/2D consistency. Retain P17 real-device QA; never add monetization or deploy without explicit approval.
+
+For V0.7 read ARABIC_ADVENTURE_V07.md, DEVICE_PLAYTEST_V07.md and learning.test.ts. Start with P19; verify both age bands, both locales, resume/replay, one-time learning unlocks, local font, Journey and Inventory integration, V0.6 migration, actual-device layout and qualified content review. No new mini-games or services without approval.

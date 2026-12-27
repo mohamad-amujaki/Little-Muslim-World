@@ -18,7 +18,9 @@
 | P15 | P1 | Refine village art and NPC interactions | After P14; one bounded fix, art/accessibility/educational review. |
 | P16 | P0 | V0.5 story, translation and actual-device UX verification | EN/ID human review, portrait/landscape touch, resume/replay, stamps, reward toggle, NPC route and return, device performance. |
 | P17 | P0 | V0.6 personalization/device QA | Validate fixed slots, move/replace/remove, badge persistence, unlock once, independent looks, inventory EN/ID; actual WebGL attachment and ornament QA, 2D/3D parity and device performance |
-| P18 | P1 | V0.7 first new mini-game (only after approval) | One learning goal, reusable reward integration, safe fallback, user validation |
+| P18 | Done (prototype) | V0.7 Arabic Adventure | 28 letters, age-adapted matching, local learning, Journey/Inventory, tests/build passed; user validation in P19 |
+| P19 | P0 | V0.7 Arabic learning and real-device QA | Qualified Arabic/Islamic educator review; all letters and names; physical phone/iPad/laptop layout, controls, font, resume/replay, no duplicate rewards, 3D/2D books decor; record evidence and fix verified blockers |
+| P20 | P1 (proposed) | V0.8 parent dashboard and safe local export | Separate approval, local-only summary, no child PII or direct posting, parent review and consent; after P19 |
 
 ## 20 hours
 0–2 read and test; 2–5 setup/architecture; 5–8 scene and camera; 8–11 game logic; 11–14 UX and accessibility; 14–17 data/rewards and localization; 17–20 QA/deployment. Timebox, learn only what blocks the next increment.

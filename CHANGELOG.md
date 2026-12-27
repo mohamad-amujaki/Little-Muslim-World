@@ -1,3 +1,9 @@
+# Prototype V0.7 — Mini-Game Expansion & Learning System (Bun Edition)
+- Arabic Adventure: 28 isolated Hijaiyah letters in seven four-letter groups, study cards and age-adapted matching; gentle retry and optional hint.
+- Validated local per-letter progress and repeat-safe unlocks; first completed group counts as the fourth mini-game discovery.
+- Journey 11 discoveries, 11 badges, four existing chapters. Inventory 28 rewards: seven letter packs and new Reading Nook decoration plus prior 20.
+- Local OFL Arabic font, bilingual UI, no new dependencies, 28 additional unit tests (104 total), additive v1 save and rebuilt offline HTML. Actual-device and qualified educational review pending.
+
 # Prototype V0.6 — Gamification, Progression & Village Personalization (Bun Edition)
 - 4 journey chapters, 10 distinct discoveries, 8 achievement badges.
 - 8 fixed builder spots, 6 ornaments; move/replace/remove free.

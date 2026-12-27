@@ -1,4 +1,4 @@
-# Independent review prompt — Bun Edition v0.2
+# Independent review prompt — Bun Edition v0.7
 Use the canonical Bun lockfile. Never switch test runners; `bun run test` executes the project Vitest suite.
 You are a reviewer who did not write the code. Inspect actual repository. Run bun run build and bun run test. Review security, save schema, runtime errors, accessibility, responsive layouts, child privacy, manipulative patterns, asset/dependency licensing, localization and 3D resource disposal. Classify P0 safety/security, P1 blocker, P2 improvement, P3 optional. Every finding needs evidence, file/line, reproduction, impact, smallest fix and verification. Separate verified defects from risks. Do not report unexecuted tests as passed.
 # Browser QA
@@ -12,3 +12,6 @@ Use DEVICE_PLAYTEST_V05.md. Reproduce checkpoint reload and replay without dupli
 
 ## V0.6 QA
 Follow DEVICE_PLAYTEST_V06.md. Validate upgrade, distinct discovery count, collection unlocks, placement ownership, removing/replacing, locked items, sticky badges, independent style, filter counts, map consistency, real GPU attachment and context-loss fallback. Report exact device/viewport and results; no implied physical testing.
+
+## V0.7 QA
+Follow DEVICE_PLAYTEST_V07.md. Cover all 28 IDs, two/four options and hint, wrong retry, reload mid-lesson, replay, 7 packs, first discovery, 3 learning badges, books decor ownership, old save and local font/offline standalone. Record qualified content and physical-device gaps. Test actual mobile portrait and landscape before release.

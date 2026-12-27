@@ -25,7 +25,7 @@ To add or remove an approved dependency:
 bun add <package>
 bun remove <package>
 ```
-Review both package.json and bun.lock, rerun the build and test scripts, and commit the changes. No new dependency was needed for prototype v0.6.
+Review both package.json and bun.lock, rerun the build and test scripts, and commit the changes. No new dependency was needed for prototype v0.7; bun.lock remains unchanged from V0.6.
 
 ## Prebuilt / network testing
 `node serve.mjs` serves the bundled production build at http://127.0.0.1:4173 without installing dependencies. A standalone HTML copy is included in preview/. Regenerate it with bun run preview:html. For device checks use a private Wi-Fi network and explicitly opt into LAN mode via `bun run dev --host 0.0.0.0`. No public port forwarding or deployment.
