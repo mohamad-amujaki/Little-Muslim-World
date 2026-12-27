@@ -1,0 +1,47 @@
+import {describe,it,expect,vi,afterEach} from 'vitest';
+import {FAMILY_CHALLENGES,emptyFamily,validateFamily,setFamilyTried,learningReport,postcardModel,POSTCARD_THEMES,POSTCARD_GREETINGS,type FamilyId} from './family';
+import {POSTCARD_SIZE,POSTCARD_FILENAME} from './postcard';
+import {fresh,validateSave,useGame,readSave,SAVE,type Progress} from './state';
+import {LETTERS,LESSONS} from './learning';
+import {QUEST_IDS,emptyQuests,advanceQuest} from './quests';
+import {discoveries,badges} from './progression';
+const practice=(n:number)=>({practiced:LETTERS.slice(0,n).map(l=>l.id)});
+function completedStories(n:number){let q=emptyQuests();for(const id of QUEST_IDS.slice(0,n)){q=advanceQuest(q,id,0,0);q=advanceQuest(q,id,1,1)}return q}
+const seed=():Progress=>validateSave({...fresh,stars:39,lang:'id',avatar:'maryam',completed:['dash','chef','garden'],decorations:3,quests:completedStories(1),learning:practice(4),personalization:{placements:{nw:'tree',ne:'books'},looks:{maryam:{palette:'rose',accessory:'badge'},zayd:{palette:'gold',accessory:'satchel'}},built:true,styled:true}});
+describe('optional family invitations',()=>{
+ it('has 6 unique bilingual fixed invitations with reflection',()=>{expect(FAMILY_CHALLENGES).toHaveLength(6);expect(new Set(FAMILY_CHALLENGES.map(x=>x.id)).size).toBe(6);for(const x of FAMILY_CHALLENGES)for(const l of ['en','id'] as const){expect(x.title[l]).toBeTruthy();expect(x.activity[l]).toBeTruthy();expect(x.reflect[l]).toBeTruthy()}});
+ it('defaults malformed/legacy data to empty',()=>{for(const x of [null,undefined,1,'test',[],{tried:'tidy'},{tried:null}])expect(validateFamily(x)).toEqual(emptyFamily())});
+ it('filters unknown and duplicate IDs in canonical order',()=>expect(validateFamily({tried:['plant','tidy','plant','bad',null,{}],notes:'private'})).toEqual({tried:['tidy','plant']}));
+ it('marks exactly one known activity',()=>expect(setFamilyTried(emptyFamily(),'letters',true)).toEqual({tried:['letters']}));
+ it('marking already tried is a no-op',()=>{const s=setFamilyTried(emptyFamily(),'letters',true);expect(setFamilyTried(s,'letters',true)).toBe(s)});
+ it('unmarks without affecting other invitations',()=>expect(setFamilyTried({tried:['tidy','letters']},'tidy',false)).toEqual({tried:['letters']}));
+ it('ignores invalid IDs and nonboolean changes',()=>{const s=emptyFamily();expect(setFamilyTried(s,'secret' as FamilyId,true)).toBe(s);expect(setFamilyTried(s,'tidy','true' as unknown as boolean)).toBe(s)});
+ it('all invitations can be tried in any order',()=>{let s=emptyFamily();for(const x of [...FAMILY_CHALLENGES].reverse())s=setFamilyTried(s,x.id,true);expect(s.tried).toEqual(FAMILY_CHALLENGES.map(x=>x.id))});
+});
+describe('local report derives from existing validated evidence',()=>{
+ it('fresh save report has correct zero practice totals and no explored content',()=>{const r=learningReport(fresh);expect([r.letters,r.groups,r.gameCount,r.storyCount]).toEqual([0,0,0,0]);expect([r.letterTotal,r.groupTotal,r.storyTotal,r.activities.length]).toEqual([28,7,7,4]);expect(r.activities.every(x=>!x.done)).toBe(true)});
+ it('report matches prior learning, stories and activity evidence',()=>{const r=learningReport(seed());expect([r.letters,r.groups,r.gameCount,r.storyCount]).toEqual([4,1,4,1]);expect(r.activities.every(a=>a.done)).toBe(true)});
+ it('partial letters show practice without counting Arabic as explored',()=>{const r=learningReport({...fresh,learning:practice(3)});expect(r.letterGroups[0].count).toBe(3);expect(r.groups).toBe(0);expect(r.activities.find(x=>x.id==='arabic')?.done).toBe(false)});
+ it('every individual letter and group appears once',()=>{const r=learningReport({...fresh,learning:practice(28)});expect(r.letterGroups.map(g=>g.id)).toEqual(LESSONS.map(g=>g.id));expect(r.letterGroups.flatMap(g=>g.letters.map(l=>l.id))).toEqual(LETTERS.map(l=>l.id));expect(r.letterGroups.every(g=>g.count===4&&g.letters.every(l=>l.practised))).toBe(true)});
+ it('partial story checkpoint is reported without a completion',()=>{const q=advanceQuest(emptyQuests(),QUEST_IDS[0],0,1);const r=learningReport({...fresh,quests:q});expect(r.storyCount).toBe(0);expect(r.stories[0]).toMatchObject({steps:1,total:2,done:false})});
+ it('full report contains 28 rewards, 11 badges for all completed + created/styled',()=>{const e=validateSave({...fresh,completed:['dash','chef','garden'],quests:completedStories(7),learning:practice(28),personalization:{built:true,styled:true}});const r=learningReport(e);expect([r.rewardCount,r.badgeCount,r.groups,r.storyCount,r.gameCount]).toEqual([28,11,7,7,4])});
+ it('duplicate/unknown practice IDs do not inflate counts',()=>{const r=learningReport({...fresh,learning:{practiced:['ba','ba','bad'] as never}});expect(r.letters).toBe(1);expect(r.groups).toBe(0)});
+ it('family notes never alter learning report, badge or discovery count',()=>{const e=seed(),before=learningReport(e);const after={...e,family:{tried:['tidy','letters'] as FamilyId[]}};expect(learningReport(after)).toEqual(before);expect(discoveries(after)).toEqual(discoveries(e));expect(badges(after,e.personalization)).toEqual(badges(e,e.personalization))});
+});
+describe('postcards are an allowlisted cosmetic projection',()=>{
+ it('has 3 fixed frames, 3 bilingual greetings and fixed PNG filename/dimensions',()=>{expect(POSTCARD_THEMES).toHaveLength(3);expect(POSTCARD_GREETINGS).toHaveLength(3);expect(POSTCARD_SIZE).toEqual({width:1200,height:900});expect(POSTCARD_FILENAME).toBe('little-muslim-world-village.png')});
+ it('only known IDs and allowed cosmetic state enter postcard model',()=>{const model=postcardModel(seed(),'moon','ramadan');expect(model).toEqual({language:'id',theme:'moon',greeting:'ramadan',avatar:'maryam',palette:'rose',accessory:'badge',placed:[{pad:'nw',item:'tree'},{pad:'ne',item:'books'}],lanterns:3})});
+ it('drops arbitrary content and does not export identity, scores, report or family log',()=>{const e={...seed(),name:'PRIVATE NAME',location:'PRIVATE LOCATION',photo:'PRIVATE PHOTO',email:'PRIVATE EMAIL',date:'PRIVATE DATE',family:{tried:['tidy'] as FamilyId[]}};const model=postcardModel(e,'PRIVATE TEXT','PRIVATE MESSAGE');const json=JSON.stringify(model);expect(json).not.toContain('PRIVATE');expect(Object.keys(model).sort()).toEqual(['language','theme','greeting','avatar','palette','accessory','placed','lanterns'].sort());expect(model.theme).toBe('garden');expect(model.greeting).toBe('kindness')});
+ it('invalid, duplicate, locked decoration IDs omitted',()=>{const e={...fresh,personalization:{...fresh.personalization,placements:{nw:'books',ne:'flower',sw:'flower',s:'bad'}}} as unknown as Progress;expect(postcardModel(e,'garden','peace').placed).toEqual([{pad:'ne',item:'flower'}])});
+ it('unlocked appearance is from selected avatar and not the other look',()=>{const e=seed();expect(postcardModel({...e,avatar:'zayd'},'peach','peace')).toMatchObject({avatar:'zayd',palette:'gold',accessory:'satchel'})});
+ it('invalid graphics, avatars, locale, negative or oversized lanterns constrained',()=>{expect(postcardModel({...fresh,avatar:'unknown',lang:'bad',decorations:900} as unknown as Progress,null,null)).toMatchObject({avatar:'zayd',language:'en',lanterns:5});expect(postcardModel({...fresh,decorations:-3},null,null).lanterns).toBe(0);expect(postcardModel({...fresh,decorations:NaN},null,null).lanterns).toBe(0)});
+ it('changing family, stars, age, motion and quality does not affect export',()=>{const e=seed(),changed:Progress={...e,family:{tried:['letters']},stars:9999,age:'8-12',motion:true,quality:'illustrated'};expect(postcardModel(changed,'moon','peace')).toEqual(postcardModel(e,'moon','peace'))});
+});
+describe('family migration persistence and reset',()=>{
+ afterEach(()=>{vi.unstubAllGlobals();useGame.getState().reset()});
+ it('V0.7 save migration preserves all fields and adds empty family',()=>{const {family,...old}=seed();expect(validateSave(old)).toEqual({...old,family:emptyFamily()})});
+ it('malformed new field does not alter valid V0.7 data',()=>{const e=seed();expect(validateSave({...e,family:{tried:['typo','tidy','tidy'],name:'private'}})).toEqual({...e,family:{tried:['tidy']}})});
+ it('mark and undo persisted under same v1 key; no duplicate writes, child state unchanged',()=>{let raw:string|null=null;const writes:string[]=[];vi.stubGlobal('localStorage',{getItem:()=>raw,setItem:(k:string,v:string)=>{expect(k).toBe(SAVE);raw=v;writes.push(v)}});const s=useGame.getState();s.reset();s.update(seed());const before=readSave();s.markFamily('tidy',true);expect(readSave()).toEqual({...before,family:{tried:['tidy']}});const count=writes.length;s.markFamily('tidy',true);expect(writes.length).toBe(count);s.markFamily('tidy',false);expect(readSave()).toEqual(before)});
+ it('reset clears family, letters and all other local fields',()=>{let raw:string|null=null;vi.stubGlobal('localStorage',{getItem:()=>raw,setItem:(_k:string,v:string)=>raw=v});const s=useGame.getState();s.update(seed());s.markFamily('tidy',true);s.reset();expect(readSave()).toEqual(fresh)});
+ it('blocked local storage leaves reversible in-memory family notes usable',()=>{vi.stubGlobal('localStorage',{getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}});const s=useGame.getState();s.reset();s.markFamily('tidy',true);expect(useGame.getState().family.tried).toEqual(['tidy']);s.markFamily('tidy',false);expect(useGame.getState().family.tried).toEqual([])});
+});

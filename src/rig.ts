@@ -1,4 +1,5 @@
 // Model URLs are explicitly enumerated for the standalone HTML asset embedder.
+export const VILLAGE_ART='/village-fallback.webp';
 export type Actor = 'zayd'|'maryam'|'noor';
 export type Lod = 'eco'|'detail';
 export type Clip = 'Idle'|'Walk'|'Wave';

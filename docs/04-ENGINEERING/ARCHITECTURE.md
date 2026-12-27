@@ -1,5 +1,5 @@
 # Technical architecture
-Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in `bun.lock`. Prototype v0.7 extends the prior Bun Edition without changing dependency ranges or lockfile. Node.js remains the runtime for Node-oriented tooling and the local demo server.
+Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in `bun.lock`. Prototype v0.8 extends the prior Bun Edition without changing dependency ranges or lockfile. Node.js remains the runtime for Node-oriented tooling and the local demo server.
 Current files:
 - src/main.tsx: application shell, navigation, settings, parent information, garden
 - src/world.tsx: shared rounded geometry/materials, diorama and procedural characters
@@ -50,3 +50,9 @@ Local-first preview via node serve.mjs or bun run dev. Earlier private Site regi
 - src/learning.ts: static typed letter/group catalogue, valid-ID normalization, pure practice reducer, deterministic distinct choices and resume queue. src/learning.test.ts verifies malformed save, mastery-neutral progress, replay, choices and integration.
 - src/arabic.tsx: HTML accessible native buttons and local font; study, match, result, review and Journey summary. No WebGL required for this game. Local font at src/assets and license in public/licenses; standalone build embeds font.
 - state.ts: add learning.practiced to lmw-save-v1, default empty for earlier saves; sanitize before personalization. progression.ts derives completed groups, Arabic discovery, 3 new badges, 7 card packs, books unlock; preserve old 3-game badge and chapter thresholds. Inventory filter and cards deep-link to lessons. Reading Nook uses existing runtime 3D art and 2D markers. No backend, no new dependencies.
+
+## V0.8 adult companion architecture
+- family.ts: fixed bilingual challenge catalogue, canonical validated tried IDs and idempotent mark/undo; report derives normalized prior evidence; postcardModel projects only locale, fixed theme/greeting, fictional avatar, unlocked accessory palette/type, allowed pad/decor IDs, capped lantern count. Never pass full save to renderer.
+- state.ts: additive family.tried, persisted in existing key, empty for older/corrupt data, reset with rest of guest save. No time, names, text, verified consent or interactions logged.
+- parent.tsx: separate screen behind adult-facing prompt, overview/report/activities/postcard navigation; no game incentives. Canvas uses local art only; review state nonpersistent and invalidated when frame/greeting/locale changes, generated Blob URL revoked on change/unmount. Explicit review before download link. No uploads, clipboard/social/share API or external URLs.
+- postcard.ts: canvas 1200×900 PNG Blob, fixed text/branding/stickers, ready-to-save filename. Non-WebGL. Parent controls local file; browser handling is device-dependent. family.test.ts pure tests + browser checklist.

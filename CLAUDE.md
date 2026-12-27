@@ -8,7 +8,7 @@ Run `bun install --frozen-lockfile`, `bun run build` and `bun run test` (Vitest)
 
 Start with `docs/05-PROMPTS/START_HERE.md`. Never claim deployment or passing tests without executed evidence. Do not enable paid services or publish.
 
-Current gameplay version: prototype 0.7. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V07.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
+Current gameplay version: prototype 0.8. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V08.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
 
 For any rig, GLB or runtime change, run bun run assets:verify and use the current asset contract in docs/07-ASSETS/PREMIUM_ASSETS_V03.md. Read docs/QA_REPORT.md before making performance claims.
 
@@ -18,4 +18,6 @@ For quest changes inspect src/quests.ts, quests.test.ts, story.tsx, story-decor.
 
 For V0.6 read PROGRESSION_V06.md and progression.test.ts; verify one-time discovery unlocks, builder move/remove/replace, inventory, per-avatar accessory style, additive local v1 save and 3D/2D consistency. Retain P17 real-device QA; never add monetization or deploy without explicit approval.
 
-For V0.7 read ARABIC_ADVENTURE_V07.md, DEVICE_PLAYTEST_V07.md and learning.test.ts. Start with P19; verify both age bands, both locales, resume/replay, one-time learning unlocks, local font, Journey and Inventory integration, V0.6 migration, actual-device layout and qualified content review. No new mini-games or services without approval.
+For V0.7 read ARABIC_ADVENTURE_V07.md, DEVICE_PLAYTEST_V07.md and learning.test.ts. Retain P19; verify both age bands, both locales, resume/replay, one-time learning unlocks, local font, Journey and Inventory integration, V0.6 migration, actual-device layout and qualified content review. No new mini-games or services without approval.
+
+For V0.8 read PARENT_DASHBOARD_V08.md, DEVICE_PLAYTEST_V08.md and family.test.ts. Start P21: verify adult prompt limitations, local report accuracy, reversible fixed-ID notes, canonical cosmetic-only exported PNG, approval and invalidation, local browser save behavior (including iOS fallback), no network transfer, no PII or recorded consent. Physical/device, educator and privacy review gates remain.

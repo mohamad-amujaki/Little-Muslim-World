@@ -23,5 +23,8 @@ Seven story chapters and passport implemented. P16 (story UX, qualified content/
 ## V0.6 gate
 Core gamification and creation implemented in the local prototype. Prioritize P17 and P16; do not widen feature set until real-device and content-review blockers addressed. V0.7 approved scope: one additional meaningful mini-game using current discovery/reward contract (update thresholds and tests intentionally). Parent-only export/share, monetization, and private pilot require separate approval and safety review.
 
-## V0.7 gate and proposed V0.8
-Arabic Adventure and shared learning/reward integration implemented. First P19: actual-device and qualified Arabic/Islamic educational review; retain prior QA gates. Proposed next milestone V0.8: parent dashboard with local learning summary and parent-controlled local export/share-card (no child PII, no direct social posting, no network). Requires approval and safety review. Then supervised private pilot; defer more mini-games, monetization and public launch until evidence supports them.
+## V0.7 gate and approved V0.8
+Arabic Adventure and shared learning/reward integration implemented. First P19: actual-device and qualified Arabic/Islamic educational review; retain prior QA gates. Founder approved V0.8: parent dashboard with local learning summary and parent-controlled local export/share-card (no child PII, no direct social posting, no network). Implemented as a local prototype; safety review remains. Then supervised private pilot; defer more mini-games, monetization and public launch until evidence supports them.
+
+## V0.8 gate and proposed V0.9
+Parent companion and local PNG implemented. P21 actual-device, accessibility, privacy/content and export review plus P19 and prior 3D/story QA remain P0. Proposed V0.9: release-readiness polish, responsive/offline preparation and supervised private family pilot plan (not public deployment or adding five games). Gather guardian feedback without names, compare playability and learning clarity, improve one verified blocker. No account, tracking, payments or public launch without separate approval.

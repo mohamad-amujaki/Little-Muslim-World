@@ -1,3 +1,9 @@
+# Prototype V0.8 — Parent Dashboard & Safe Sharing System (Bun Edition)
+- Adult-facing entry prompt and local dashboard / detailed learning report for 28 letters, 7 groups, 4 activities and 7 stories; no scores or proficiency claims.
+- Six bilingual optional adult-guided family activity invitations with reversible fixed-ID local notes, no game rewards.
+- Three postcard frames × three fixed greetings, original local village art and fictional avatar, selected decoration stickers, PNG 1200×900 with explicit preview/review and local-only download.
+- Additive V1 family.tried; 28 new unit tests (132 total); prior 4 games, 11 achievements, 28 collectibles and lockfile unchanged. No accounts, direct posting, uploads, ads or paid services. Real-device, qualified content and privacy review pending.
+
 # Prototype V0.7 — Mini-Game Expansion & Learning System (Bun Edition)
 - Arabic Adventure: 28 isolated Hijaiyah letters in seven four-letter groups, study cards and age-adapted matching; gentle retry and optional hint.
 - Validated local per-letter progress and repeat-safe unlocks; first completed group counts as the fourth mini-game discovery.

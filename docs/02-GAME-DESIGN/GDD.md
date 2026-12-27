@@ -1,4 +1,4 @@
-# GDD 0.7 — cumulative prototype
+# GDD 0.8 — cumulative prototype
 ## Game overview
 Cozy single-player browser village. Explore → Play → Learn → Collect → Create. Orthographic diorama and perspective runner. Touch, mouse, keyboard. V0.2 adds avatar choice, direct lane buttons, swipe filtering, keyboard 1–3, settings pause, responsive controls, quality presets and scene-local fallback. Gentle feedback and no competitive devotion metric. Reward stars are non-monetary, not a measure of moral worth.
 ## MVP games
@@ -38,3 +38,6 @@ See [PROGRESSION_V06.md](PROGRESSION_V06.md) for exact thresholds, rewards, eigh
 
 ## V0.7 learning
 See [ARABIC_ADVENTURE_V07.md](ARABIC_ADVENTURE_V07.md). Choose group → study four letter cards → match letters (2 or 4 choices) → supportive feedback → resume/finish → one-time collection and learning discovery → review cards or personalize village. All seven groups accessible immediately; incorrect/replay does not cost stars. Journey and Inventory derive unlocks from canonical letter IDs. Four games active, six remaining backlog.
+
+## V0.8 parent companion
+See [PARENT_DASHBOARD_V08.md](PARENT_DASHBOARD_V08.md). Adult prompt → local report → optional conversation/activity → reversible family note; optional postcard with 3 frames and 3 preset greetings → create preview → review and confirm → save PNG locally. No new game, game reward or pressure for real-world acts. Personalization comes from fictional avatar and local illustration + placed decoration stickers. Separate adult review, no external sharing, paywall or identity.

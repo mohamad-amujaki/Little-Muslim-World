@@ -21,3 +21,6 @@ Add local-only chapters/discovery progression, 8 achievements, fixed-slot reusab
 
 ## V0.7 scope (approved)
 Add one Arabic learning game for ages 5–12: 28 isolated letters, seven groups, two age-adjusted matching modes, optional hints and unlimited review. Guest save only; 11 discoveries, 11 badges, 28 rewards, four existing chapters. No mastery claims, audio pronunciation, connected forms, personal data, ads, transactions or sharing. Acceptance in ARABIC_ADVENTURE_V07.md and DEVICE_PLAYTEST_V07.md; actual-device and qualified content review still release gates.
+
+## V0.8 scope (approved)
+Local adult-facing dashboard, derived learning report, six optional family activity invitations, local cosmetic-only downloadable PNG. Adult acknowledgement and explicit preview review, no authentication or consent claims; no identity fields, arbitrary text, direct posting, upload, share API, child accounts, tracking, monetization or additional games. Preserve V0.7. See PARENT_DASHBOARD_V08.md and DEVICE_PLAYTEST_V08.md.

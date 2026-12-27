@@ -9,3 +9,5 @@ Bun migration snapshots: QA_REPORT_BUN_MIGRATION.md and UNIFIED_KIT_VALIDATION_B
 V0.2 gameplay/visual QA preserved as QA_REPORT_V02.md and UNIFIED_KIT_VALIDATION_V02.md. Current prototype V0.3 supersedes these for active implementation.
 
 V0.6 archived evidence: QA_REPORT_V06.md and UNIFIED_KIT_VALIDATION_V06.md. Current proof and instructions are in the active docs and root README.
+
+V0.7 archived evidence: QA_REPORT_V07.md and UNIFIED_KIT_VALIDATION_V07.md. Current V0.8 checks and setup are in active docs.

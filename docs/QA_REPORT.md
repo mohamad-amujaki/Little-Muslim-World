@@ -1,31 +1,31 @@
-# QA report — Prototype V0.7 Bun Edition
-Date: 27 December 2026. Original V0.6 source/archive retained; this report describes V0.7. Educational prototype only; not public-release certification.
+# QA report — Prototype V0.8 Bun Edition
+Date: 28 December 2026. Original V0.7 archive untouched. Educational private prototype; this is not a release certification.
 
 ## Executed checks
 | Check | Evidence |
 |---|---|
-| Bun 1.5.0, Node v24.24.0 | Actual version commands |
-| bun install --frozen-lockfile | Passed; no dependency changes |
-| bun run build | TypeScript strict check and Vite 6.4.6 passed after final CSS namespace fix |
-| bun run test | 5 files, 104/104 tests passed: logic 18, navigation 13, quests 21, progression 24, learning 28 |
-| bun run assets:verify | 6 character GLBs, rig, clips, morphs and mixer CPU checks passed |
-| bun run world:verify | 2 village GLBs and environment CPU verification passed |
-| bun run preview:html | Passed after final CSS fix; 11,695,550 bytes |
-| Offline preview structure | All 8 GLBs, 4 WebPs and Noto Naskh Arabic TTF embedded byte-identically; font license included; JS node --check passed |
-| Production server | node serve.mjs; HTTP index bytes matched dist, font bytes matched dist with Content-Type font/ttf |
-| Dependency lock | bun.lock byte-identical to V0.6 |
+| Bun 1.5.0, Node v24.24.0 | Bun version command and existing Node 24 tooling |
+| bun install --frozen-lockfile | Passed, 77 packages installed; dependency ranges unchanged |
+| bun run build | Strict TypeScript and Vite 6.4.6 final build passed |
+| bun run test | 6 test files, 132/132 passed: logic 18, navigation 13, quests 21, progression 24, learning 28, family 28 |
+| bun run assets:verify | Six character GLBs passed CPU parse, skeletal/clip/morph checks |
+| bun run world:verify | Both environment GLBs passed CPU parse, collision footprint and LOD budget |
+| bun run preview:html | Final build passed; 11,731,815 bytes; common village image embedded once |
+| HTML structure | 8 GLB, 4 WebP, Noto Naskh Arabic TTF byte-identical in standalone and dist; OFL notice present; Node syntax check passed |
+| node serve.mjs | Final production index HTTP bytes match dist; font bytes match and MIME font/ttf |
+| Lockfile | byte-identical to V0.7 |
 
-Build warning retained: Three.js bundle 749.83 kB minified / 194.70 kB gzip; Vite warns above 500 kB. No GPU FPS inference from CPU validation.
+Vite chunk-size warning remains: Three.js 749.83 kB minified / 194.70 kB gzip. CPU validation is not a GPU FPS benchmark.
 
-## Manual browser test
-Production site in cloud desktop Chrome, viewport 1363×936, illustrated fallback (no WebGL2). Existing V0.6 fixture: 39 stars, Maryam, ID, 3 activities, 1 story stamp, NW olive tree and rose pin. Observed:
-- V0.6 fixture survives upgrade; initial 3/4 games, 4/11 discoveries, 0/28 letters. Seven groups rendered with local Arabic glyphs and readable names.
-- ID 5–7 two-choice visual practice. Wrong Ba for Alif prompted retry without reducing stars. Correct Alif saved; reload resumed at Ba. Finished group 1 with Ba/Ta/Tsa. 4/28, 1/7, letter pack and Reading Nook awarded.
-- Inventory 14/28 with seed save, Letters filter opens group study cards. EN 8–12 four choices, hidden visual target then hint, replay without extra reward. Journey 5/11 discoveries and 7/11 badges with fixture; hub 4/4 games and 4/28 letters. Pojok Baca selected and placed NE free; NW tree and rose pin preserved; map marker visible.
-- Final compact lesson UI initially collided with existing map-mode CSS; renamed Arabic map class, rebuilt and rechecked. Group 2 opened; four-choice question at 1363×936 displayed all answers (answer grid bottom 905px; no horizontal overflow). Correct Jim advanced saved total 5/28; next button focused. 
-- All 28 catalogue IDs and 7 group completions covered by unit tests; manual browser session did not play through all 28. Standalone generated/byte-checked and JS syntax-checked; separate file:// interaction on real devices not verified.
+## Browser scenarios actually exercised
+Cloud Chrome desktop 1363×936, illustrated fallback; running dev source via Vite. Existing V0.7 device save: 39 stars, Maryam, 5/28 letters, 1/7 groups, 4/4 activities, 1/7 story, 5/11 discoveries, NW olive tree, NE books, rose badge. 
+- Footer parent prompt, adult acknowledgement opens separate dashboard, clear local-only and non-authentication message. Initial inherited counts correct. EN and ID navigation. Parent report 7 groups / 28 individual letters / 5 practiced indicators / 4 games + 7 stories; 14/28 rewards, 7/11 badges, 1/7 letter packs in final standalone. No horizontal overflow measured on desktop.
+- Six family activity cards. Marked sample first activity, switched to ID, refreshed, re-entered adult prompt; mark persisted. Undid sample. Tests confirm no reward effect, idempotent change, reset, invalid input and storage unavailable.
+- Moon/Ramadan, garden/kindness and peach/peace combinations rendered, actual PNG natural dimensions 1200×900; selected fictional avatar and rose accent, tree and books stickers. Initial data-URL download event timed out; changed to Canvas PNG Blob and local object URL. Retested: no download link before checkbox; review exposes exact matching preview Blob and fixed download filename; actual browser download event and file path returned. Changing theme removed preview, acknowledgement and download; regenerated preview with review unchecked. No external posting or sharing action.
+- Final standalone HTML served temporarily as a static local file over HTTP: confirmed title V0.8, single inline script, village image data URI, no module script. Parent report displayed correct counts and all 28 letters; PNG via embedded assets generated at 1200×900; reviewed and actual download event/file created. Test-only copy removed before packaging. Direct file:// and phone/tablet handling not tested.
+- Unit tests cover complete report, canonical family IDs, prior-save migration, full learning/reward totals, malformed inputs and cosmetic-only export whitelist; human QA not exhaustive across every game, every frame/greeting combination, or all accessibility modes.
 
-## Remaining release blockers
-- Physical iPhone/Android/iPad/laptop, portrait/landscape, touch/keyboard, screen reader, font across devices, actual WebGL2 ornaments/attachments, FPS and resource tests, context loss, full prior-game regression and supervised family usability.
-- Qualified Arabic educator and Islamic pedagogical reviewer: check glyphs, EN/ID written labels, story content and age appropriateness. This does not assess pronunciation or reading proficiency. No audio, harakat, connected forms, words or recitation in this version.
-- No public deployment, account, monetization, tracking or parent export. Future parent dashboard requires separate approval. P19/earlier gates open.
+## Release blockers and limitations
+- Physical iPhone/Android/iPad/laptop: portrait/landscape, touch, keyboard, AT, browser file handling and save-image fallback, graphics actual GPU, PWA/offline/file:// and full end-to-end prior-game regression. No real-device test claimed.
+- Qualified educators/Arabic/Islamic review (all content, labels, translations and family activities), child-safety/privacy/legal review, supervised private pilot. No legal compliance/verified consent claim.
+- Adult prompt and review checkbox are not real authentication or a guarantee against a child taking a screenshot or using context menu. Card illustrates cosmetic choices and not exact 3D scene; cosmetics may indirectly reflect unlocks. No explicit learning/identity or family log in image, no upload/automatic posting. No monetization, child accounts, tracking or public deployment.

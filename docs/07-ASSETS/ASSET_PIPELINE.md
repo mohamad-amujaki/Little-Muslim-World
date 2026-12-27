@@ -14,3 +14,5 @@ See PREMIUM_ASSETS_V03.md for authored GLB, Blender sources, mesh/rig/morph cont
 
 ## V0.7 local Arabic type
 Noto Naskh Arabic Regular, unmodified TTF, local bundled font under SIL Open Font License; upstream/distro notice at public/licenses/NOTO-FONT-COPYRIGHT.txt. Font is used only for Arabic glyphs and embedded in the standalone preview. No remote font request. Reading Nook uses original procedural meshes and a 2D marker; no new GLB or network art.
+
+V0.8 local Canvas postcards: reuse original village-fallback.webp, three local portrait sources and typed cosmetics. Draw original raster sticker motifs from code; no external assets, fonts or capture. Export PNG 1200×900 with sanitized model only.

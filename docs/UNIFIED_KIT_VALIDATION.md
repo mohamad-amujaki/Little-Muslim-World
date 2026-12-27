@@ -1,7 +1,6 @@
-# Unified Development Kit validation — V0.7 Bun Edition
-- Preserved root Little-Muslim-World; source, Bun lockfile, founder documentation, Codex AGENTS.md and Claude Code CLAUDE.md, editable Blender sources, local assets, prebuilt dist and standalone HTML in one package.
-- package.json 0.7.0, bun@1.5.0, unchanged dependency ranges and byte-identical bun.lock. No alternate lockfile, no node_modules, secrets or deployment configs in archive.
-- Build/test/asset verifiers/standalone generation executed successfully; 104 tests. Font notice present, local server returns correct font MIME. Standalone includes all 13 assets byte-identically, inline JS syntax check passed. See QA_REPORT.md for precise manual coverage and limitations.
-- v1 same key, additive learning.practiced canonical IDs; existing avatar/quality/quests/personalization preserved. Old saves accepted; older builds can discard new fields, so back up or use separate origin when comparing versions. 
-- Archive verified with CRC, single root and embedded preview byte-identical to separately delivered HTML. Documents updated for P19 and proposed V0.8, earlier QA proof in history.
-- Not release-ready: physical device, actual WebGL2, accessibility and qualified learning/religious content review pending. No claims of commercial readiness or viral/revenue outcomes.
+# Unified Development Kit validation — V0.8 Bun Edition
+- One root Little-Muslim-World, source, Bun lockfile, founder documentation, AGENTS.md/CLAUDE.md, original GLBs/editable Blender assets, prebuilt dist, standalone HTML. Version 0.8.0, bun@1.5.0, same dependency ranges and byte-identical bun.lock vs V0.7.
+- Tests (132), strict build, both asset validators, standalone generation, static local server and inline file browser smoke passed. See QA_REPORT.md for precise scenarios and physical-device limits. 
+- Save key/version unchanged (lmw-save-v1). Add family.tried stable known identifiers only; no changed game/learning rewards, no new child identity, timestamps, account or analytics. Old V0.7 reads automatically; older versions may drop new field so use separate origin or back up before downgrade.
+- ZIP single root, CRC verified, preview inside ZIP byte-identical to separate HTML; temporary browser QA copy excluded; no node_modules, extra lockfile, secrets or deployment configurations.
+- Parent prompt and review are not authentication or verified consent; local PNG only, no upload or direct sharing. P21 and preceding real-device, educational and privacy review gates remain before public release. V0.9 only proposed.
