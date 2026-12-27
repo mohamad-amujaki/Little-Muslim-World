@@ -1,5 +1,5 @@
 # PRD
-## V0.1 vertical slice (private)
+## V0.2 vertical slice (private)
 - Interactive 3D village with HTML alternatives and WebGL2 fallback.
 - Ramadan Dash: 12 lane rounds, age-specific timing, gentle retry, pause, result and stars.
 - Little Iftar Chef: four/seven virtual ingredients ordered by age; gentle feedback, result.

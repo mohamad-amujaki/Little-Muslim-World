@@ -7,3 +7,7 @@ As builder, execute only one accepted bounded task from `docs/06-OPERATIONS/TASK
 Run `bun install --frozen-lockfile`, `bun run build` and `bun run test` (Vitest). Do not use `bun test` or switch package managers. Read `docs/04-ENGINEERING/BUN_WORKFLOW.md`.
 
 Start with `docs/05-PROMPTS/START_HERE.md`. Never claim deployment or passing tests without executed evidence. Do not enable paid services or publish.
+
+Current gameplay version: prototype 0.3. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V03.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
+
+For any rig, GLB or runtime change, run bun run assets:verify and use the current asset contract in docs/07-ASSETS/PREMIUM_ASSETS_V03.md. Read docs/QA_REPORT.md before making performance claims.

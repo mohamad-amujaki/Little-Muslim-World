@@ -1,13 +1,13 @@
-# GDD 0.1
+# GDD 0.2
 ## Game overview
-Cozy single-player browser village. Explore → Play → Learn → Collect → Create. Orthographic diorama and perspective runner. Touch, mouse, keyboard. Gentle feedback and no competitive devotion metric. Reward stars are non-monetary, not a measure of moral worth.
+Cozy single-player browser village. Explore → Play → Learn → Collect → Create. Orthographic diorama and perspective runner. Touch, mouse, keyboard. V0.2 adds avatar choice, direct lane buttons, swipe filtering, keyboard 1–3, settings pause, responsive controls, quality presets and scene-local fallback. Gentle feedback and no competitive devotion metric. Reward stars are non-monetary, not a measure of moral worth.
 ## MVP games
 | Activity | Loop | Result | Age adjustment |
 |---|---|---|---|
 | Ramadan Dash | Choose lane containing golden lantern; automatic rounds, no loss for missed lantern | 5 + lanterns stars | 2.6s or 2s per round, 12 rounds |
 | Little Iftar Chef | Read picture recipe; pick next ingredient; correct picks add to virtual plate | 15 stars | 4 vs 7 ingredients |
 | Kindness Garden | Spend 5 stars to add lantern; undo refunds 5; up to 5 placements | Persistent appearance | No timer |
-These are intentionally small games; Dash is a lane-selection prototype, not a full obstacle runner. Chef is virtual, no unsupervised food prep. Garden is fixed placement, not grid building.
+These are intentionally small games; Dash is a lane-selection prototype, not a full obstacle runner. Chef is virtual, no unsupervised food prep. Garden is fixed placement, not grid building. Garden spends/refunds atomically; Chef freezes age level per session and guards steps and reward; Dash freezes difficulty and pauses on settings or hidden tab.
 ## Full ecosystem (10)
 1. Village creative sandbox — planning, creativity (Garden expands into it).
 2. Dash — coordination/patterns, optional more complex paths.
@@ -23,3 +23,6 @@ These are intentionally small games; Dash is a lane-selection prototype, not a f
 Each activity defines specific objectives, observation prompt, error-friendly feedback, optional parent-guided reflection. Older group has longer sequence/puzzle alternatives. No claim of validated curriculum yet.
 ## Progression
 Stars are earned through play, spent on reversible decoration. No expiring rewards, streak punishment, cash value or pay-to-win. Play may stop any time. No child-facing monetization.
+
+## V0.3
+The three existing activities remain unchanged in core rules and rewards. Rigged GLB characters appear in hub/garden and Dash; optional character studio enables a close-up, pose selection, face controls and model rotation. Reduced motion stops animation; illustrated devices show real stills and original game fallbacks.

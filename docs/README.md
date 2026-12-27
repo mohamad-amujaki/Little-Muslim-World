@@ -1,6 +1,6 @@
 # Founder documentation — integrated into the application repository
 
-All previous founder kit subjects are retained. This is the v0.2 Bun Edition; prototype gameplay remains v0.1. The active instructions all use Bun.
+All previous founder kit subjects are retained. This is the v0.3 Bun Edition; prototype gameplay is now v0.3. The active instructions all use Bun.
 
 ## Reading order
 1. [Product Vision](01-PRODUCT/PRODUCT_VISION.md), [Product Requirements](01-PRODUCT/PRODUCT_REQUIREMENTS.md), [Business Model](01-PRODUCT/BUSINESS_MODEL.md)
@@ -8,8 +8,8 @@ All previous founder kit subjects are retained. This is the v0.2 Bun Edition; pr
 3. [Art Direction](03-CREATIVE/ART_DIRECTION.md)
 4. [Architecture](04-ENGINEERING/ARCHITECTURE.md), [Agent Setup](04-ENGINEERING/AGENT_SETUP.md), [Bun Workflow](04-ENGINEERING/BUN_WORKFLOW.md)
 5. [Start Here](05-PROMPTS/START_HERE.md), [Master Prompt](05-PROMPTS/MASTER_PROMPT.md), [Development Prompts](05-PROMPTS/DEVELOPMENT_PROMPTS.md), [QA Prompts](05-PROMPTS/QA_PROMPTS.md)
-6. [Tasks](06-OPERATIONS/TASKS.md), [Roadmap](06-OPERATIONS/ROADMAP.md), [Budget](06-OPERATIONS/BUDGET.md), [Child Safety](06-OPERATIONS/CHILD_SAFETY.md), [Playtest](06-OPERATIONS/PLAYTEST.md)
-7. [Asset Pipeline](07-ASSETS/ASSET_PIPELINE.md)
+6. [Tasks](06-OPERATIONS/TASKS.md), [Roadmap](06-OPERATIONS/ROADMAP.md), [Budget](06-OPERATIONS/BUDGET.md), [Child Safety](06-OPERATIONS/CHILD_SAFETY.md), [Playtest](06-OPERATIONS/PLAYTEST.md), [V0.3 Device Playtest](06-OPERATIONS/DEVICE_PLAYTEST_V03.md)
+7. [Asset Pipeline](07-ASSETS/ASSET_PIPELINE.md), [Premium GLB V0.3](07-ASSETS/PREMIUM_ASSETS_V03.md), [Asset Metrics](ASSET_METRICS_V03.json)
 8. [Bun Edition QA](QA_REPORT.md), [Unified Kit Validation](UNIFIED_KIT_VALIDATION.md)
 
 Canonical agent instructions: [root AGENTS.md](../AGENTS.md), [root CLAUDE.md](../CLAUDE.md). The original duplicate copies contained identical text, so only one canonical pair is retained at root.

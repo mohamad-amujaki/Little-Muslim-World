@@ -10,3 +10,18 @@
 ## Unified Starter Kit v0.1
 - Combined founder material, prototype source, prebuilt production distribution and standalone HTML in one repository.
 - Validated using npm-based tooling; retained historical evidence in docs/history/.
+
+## Prototype v0.2 — Bun Edition — 27 Dec 2026
+- App advances from 0.1 to 0.2; dependency ranges and bun.lock preserved.
+- Layered village geometry, cozy detailed buildings, arches, fountain, lanterns, garden and original Zayd/Maryam/Noor procedural characters.
+- Avatar choice, idle/wave/stride/water/cloud/ingredient animations and optional reduced motion.
+- Auto/Eco/Detail/Illustrated graphics, camera fit, shared material/geometry cache, offscreen/inactive/hidden demand rendering and scene-local WebGL fallback.
+- Direct lane buttons, pointer filtering, keyboard 1–3, settings pause, frozen difficulty, guarded rewards and atomic garden changes.
+- Responsive layouts, generated illustrated fallback, updated docs, dist and reproducible standalone HTML.
+- WebGL rendering, real-device FPS and full accessibility require verification; no public deployment.
+
+## Prototype v0.3 — 27 Dec 2026
+- Original Zayd/Maryam/Noor GLB models with editable Blender source + generator, Eco and Detail geometry.
+- Real armature skin weights, Idle/Walk/Wave clips, Blink/Smile/Surprise morphs. GLTFLoader and independent runtime skeletal clones, crossfade, automatic blink and optional studio expression/rotation controls.
+- Vertex-color batching: two primitives per model excluding extra shadow render pass. Eco LOD, 24Hz approximate mixer update, fewer environment flowers, no AA in Eco, per-actor failure fallback. Local performance HUD via ?perf=1.
+- No dependency changes, no backend or new game rules. Local guest saves kept. Standalone asset embedding + CPU asset QA.

@@ -1,20 +1,22 @@
-# QA report — Unified Development Starter Kit v0.2 (Bun Edition)
-Application gameplay remains prototype v0.1. This report records actual migration checks; it does not assert a new gameplay release or public hosting.
+# QA report — Prototype V0.3 Bun Edition
+Date: 27 December 2026. This increment adds original rigged GLB actors, facial morphs, LOD, a studio and performance instrumentation; existing three game rules, privacy and local save remain unchanged.
+## Actual checks completed
+- Blender 4.3.2 generated 6 GLB files and 3 editable .blend files, plus original detail model Cycles render portraits. Visual review of all 3 portraits performed. Material colors batched into vertex palette: exactly 2 primitives, body + face, per asset. No external models/textures.
+- Clean Bun 1.5.0 frozen install: 77 applicable packages, no changes to bun.lock. Node 24.24.0 for tools. bun.lock SHA-256 unchanged from V0.2.
+- bun run test: 18/18 PASS (13 previous + 5 rig-control logic tests).
+- bun run assets:verify: 6/6 PASS actual Three.js GLTFLoader.parseAsync: binary header, no external asset URIs, color/skin attributes, weights normalized/blended, joint count, clip names, real vertex deformation, morph deltas, independent skeleton/morph instances, ground pivot, budget, Eco reduction. Wave hand rises 0.69 scene units for both avatars; Noor Star rises 0.078. Not a GPU render or FPS test. Exact metrics in ASSET_METRICS_V03.json.
+- bun run build: PASS (strict TypeScript + Vite 6.4.6). Known Vite warning for Three.js chunk >500KB; non-blocking.
+- bun run preview:html: PASS, inline embedded 6 GLB + 3 render WebP + village illustration; no separate asset URLs.
+## Asset metrics
+| Actor | Detail triangles | Eco triangles | Reduction | Bones | Primitive count |
+|---|---:|---:|---:|---:|---:|
+| Zayd | 20,808 | 11,396 | 45.2% | 17 | 2 |
+| Maryam | 18,938 | 10,838 | 42.8% | 17 | 2 |
+| Noor | 2,668 | 1,588 | 40.5% | 2 | 2 |
+GLB Detail total 1,824,576 bytes; Eco total 1,100,444 bytes. Triangle counts are model-only, not full village or measured FPS. Two model primitives exclude additional shadow passes. Real render memory not measured.
+## Actual browser smoke
+Cloud Chrome 1363×936: existing local V0.2 progress (39 stars, three explored, Indonesian, Maryam) remained present. Hub loaded, Studio opened; Zayd, Noor, and Maryam renders visible, all <img> loaded; selecting Maryam returned to hub with correct selection. No horizontal overflow. Browser did not initialize WebGL2: illustrated village and studio rendered actual-model stills, live controls disabled with explanation. Observed crop in portrait view, CSS changed to contain full image; final CSS rebuilt; mobile and final visual confirmation pending. Previous V0.2 gameplay smoke archived; V0.3 full three-game end-to-end completion not repeated. Unit logic preserved.
+## Verification gaps
+No actual GPU WebGL animation visual/playtest or physical-device FPS, memory, battery, mobile/landscape viewport test. CPU loader checks and Blender still render are not substitute. No fully retopologized artist-certified mesh, IK facial rig, lip-sync, cloth simulation or commercial production qualification. V0.2 village remains procedural; actual GLB Premier assets focused on characters. No paid service, public deployment, data collection or payments. Run DEVICE_PLAYTEST_V03.md on devices, ?perf=1 debug HUD; education/religious, privacy/legal and accessibility review remain pending.
 
-## Executed in Bun Edition
-- `bun --version`: 1.5.0 (build revision 9749a871a); Node.js v24.24.0.
-- `bun pm migrate`: successfully generated bun.lock from the original package-lock.json. Verified 128 exact package identities (name@version) and integrity hashes: no missing, extra, or changed identities/hashes.
-- Clean `bun install --frozen-lockfile`: PASS, 77 applicable packages installed for Linux x86_64. Original lockfile removed from the distribution after successful migration; one canonical lockfile remains.
-- `bun install`: PASS; 77 installs checked, no changes. Lockfile SHA-256 unchanged before/after.
-- `bun run build`: PASS, strict TypeScript check and Vite 6.4.6 build with 52 transformed modules. Output assets identical to previous unified package.
-- `bun run test`: PASS, Vitest 3.2.7, 1 test file, 6/6 tests, including storage validation, lane and reward logic, age-specific recipe.
-- `node --check serve.mjs`: PASS.
-- `bun run dev --port 4185 --strictPort`: starting the Vite dev server and requesting the HTML, transformed main source, seven module imports and local village illustration all returned HTTP 200. A first smoke check interrupted the esbuild service during forced shutdown; repeated check verified resources and clean console before deliberate SIGINT shutdown. This is HTTP smoke, not gameplay testing.
-- Production `node serve.mjs`: HTML, four linked assets, and fallback WebP returned HTTP 200; local server then stopped.
-- Vite still warns about a large Three.js chunk: ~703 KB minified (~181 KB gzip). This known non-blocking warning is recorded for future mobile profiling.
-
-## Historical gameplay verification
-The earlier npm-based prototype completed browser smoke checks using 2D fallback for hub, Chef, Dash, Garden, reward, pause/resume, age settings, localization and persistence. See [archived original QA](history/QA_REPORT_V0.1_NPM.md). The game source, bundled fallback graphic and production output are unchanged. The standalone HTML demo is unchanged as well.
-
-## Not executed in this migration
-No new WebGL2 gameplay render, physical iPhone/iPad/Android/Windows/macOS test, full accessibility audit, religious/education review, privacy/legal audit, or hosting deployment. Device performance remains unmeasured. The product is still prototype v0.1: no new PWA, audio, share card, account, payment, cloud sync or 10-game expansion. Not ready for unrestricted public release. Use private local testing.
+Final production HTTP smoke: local index, 4 bundled JS/CSS assets, all six GLBs (correct glTF MIME), 3 portraits and original village WebP returned HTTP 200. Final standalone inline JS passed node --check and embedded six GLB and four WebP data URLs matched exact source bytes. Standalone file:// browser execution not separately tested. Final CSS/build, 18 unit tests and 6 GLB integration validations completed again. No device FPS claim.

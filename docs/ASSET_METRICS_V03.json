@@ -1,0 +1,122 @@
+[
+  {
+    "actor": "zayd",
+    "lod": "detail",
+    "bytes": 876616,
+    "triangles": 20808,
+    "drawCalls": 2,
+    "bones": 17,
+    "blendedVertices": 240,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave"
+    ],
+    "morphs": [
+      "Blink",
+      "Smile",
+      "Surprise"
+    ],
+    "waveRaise": 0.69
+  },
+  {
+    "actor": "zayd",
+    "lod": "eco",
+    "bytes": 517184,
+    "triangles": 11396,
+    "drawCalls": 2,
+    "bones": 17,
+    "blendedVertices": 140,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave"
+    ],
+    "morphs": [
+      "Blink",
+      "Smile",
+      "Surprise"
+    ],
+    "waveRaise": 0.69
+  },
+  {
+    "actor": "maryam",
+    "lod": "detail",
+    "bytes": 810812,
+    "triangles": 18938,
+    "drawCalls": 2,
+    "bones": 17,
+    "blendedVertices": 240,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave"
+    ],
+    "morphs": [
+      "Blink",
+      "Smile",
+      "Surprise"
+    ],
+    "waveRaise": 0.69
+  },
+  {
+    "actor": "maryam",
+    "lod": "eco",
+    "bytes": 497668,
+    "triangles": 10838,
+    "drawCalls": 2,
+    "bones": 17,
+    "blendedVertices": 140,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave"
+    ],
+    "morphs": [
+      "Blink",
+      "Smile",
+      "Surprise"
+    ],
+    "waveRaise": 0.69
+  },
+  {
+    "actor": "noor",
+    "lod": "detail",
+    "bytes": 137148,
+    "triangles": 2668,
+    "drawCalls": 2,
+    "bones": 2,
+    "blendedVertices": 0,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave"
+    ],
+    "morphs": [
+      "Blink",
+      "Smile",
+      "Surprise"
+    ],
+    "waveRaise": 0.078
+  },
+  {
+    "actor": "noor",
+    "lod": "eco",
+    "bytes": 85592,
+    "triangles": 1588,
+    "drawCalls": 2,
+    "bones": 2,
+    "blendedVertices": 0,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave"
+    ],
+    "morphs": [
+      "Blink",
+      "Smile",
+      "Surprise"
+    ],
+    "waveRaise": 0.078
+  }
+]

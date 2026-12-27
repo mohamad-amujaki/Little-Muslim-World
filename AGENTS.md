@@ -1,6 +1,6 @@
 # AGENTS.md — canonical repository instructions
 
-This is Little Muslim World: Ramadan Adventures, original educational browser game prototype v0.1 for ages 5–12. Work on existing code, do not create a separate app. Scope: play, learning and social impact; solo founder with AI; budget IDR 1–5 million; EN/ID; browser-first and privacy-first.
+This is Little Muslim World: Ramadan Adventures, original educational browser game prototype v0.3 for ages 5–12. Work on existing code, do not create a separate app. Scope: play, learning and social impact; solo founder with AI; budget IDR 1–5 million; EN/ID; browser-first and privacy-first.
 
 ## Read before changes
 - `README.md` and `docs/README.md` (entry points)
@@ -12,20 +12,23 @@ This is Little Muslim World: Ramadan Adventures, original educational browser ga
 - `docs/06-OPERATIONS/TASKS.md`
 - `docs/QA_REPORT.md` and `docs/UNIFIED_KIT_VALIDATION.md` (baseline and verification boundaries)
 
-## Development contract — Bun Edition v0.2
+## Development contract — Bun Edition v0.3
 - Work in small reversible increments. Build only accepted scope. Propose acceptance criteria, dependencies and risks before implementation.
 - Use the existing React/TypeScript/Vite/Three.js/R3F/Zustand stack with the single canonical `bun.lock` and the Bun version declared in package.json. Bun is the package manager. Keep Node.js available for project tooling; do not force the Bun runtime or swap the Vitest test runner. TypeScript strict; functional components, typed state, small reusable modules. Avoid new dependencies unless justified.
 - Preserve guest-first local save/schema, both locales, keyboard/pointer/touch alternatives, WebGL fallback, no tracking.
 - No personal data, chat, purchases, religious ranking, forced devotional tasks, loot boxes, streak punishment or child-directed advertising.
 - Do not introduce paid services, move access to public, or deploy publicly without founder authorization.
 - Original assets only. Document source and licenses; mark educational/religious text for qualified human review.
-- Do not edit generated `dist/` or `preview/` as source. Build from `src/` and `public/`. If code changes, regenerate dist with bun run build.
+- Do not edit generated `dist/` or `preview/` as source. Build from `src/` and `public/`. If code changes, regenerate dist with bun run build and standalone with bun run preview:html. Preserve avatar/quality, v1 saves and scene-local fallback.
 - Use `bun install --frozen-lockfile`, `bun run build`, and `bun run test` as appropriate. Never use `bun test` for this Vitest suite. Use `bun add` / `bun remove` only for approved dependency changes and commit the lockfile. Do not introduce an additional lockfile or switch package managers. Run real checks. Distinguish unrun from passed. Inspect visual layout on small and large viewports if available. Never claim physical-device tests without devices.
 - Update `docs/06-OPERATIONS/TASKS.md` and the QA log. Report verified findings, limitations, migration impact and next step.
 - Do not rewrite the codebase or build all ten games at once. Do not delete existing functionality without justification.
 
 ## Verification boundary
-- The application remains v0.1; this kit is v0.2 due to toolchain migration. `docs/history/` contains historical npm-based evidence, not active engineering commands. Do not replay old setup steps.
+- The application is now v0.3; V0.2 remains separately archived and the earlier Bun migration kit retained v0.1 gameplay. `docs/history/` contains historical npm-based evidence, not active engineering commands. Do not replay old setup steps.
 
 ## First assignment
-Use `docs/05-PROMPTS/START_HERE.md`. Baseline evaluation first, one accepted bounded task next. Prefer P01–P04 as appropriate, and record device testing limitations transparently.
+Use `docs/05-PROMPTS/START_HERE.md`. Baseline evaluation first, one accepted bounded task next. Prefer actual-device P01/P04 and remaining WebGL performance verification of P05, and record device testing limitations transparently.
+
+## V0.3 asset contract
+Read docs/07-ASSETS/PREMIUM_ASSETS_V03.md and docs/ASSET_METRICS_V03.json. Preserve GLB actor/LOD URLs, shared clip names Idle/Walk/Wave, morphs Blink/Smile/Surprise, skeleton instance independence and per-model fallback. Do not add external model/texture fetches or decoder dependencies without approval. Check bun run assets:verify after any asset edit; regenerate standalone with bun run preview:html. Use ?perf=1 on real devices and report measured results rather than infer FPS from triangles. Models are prototype-grade original assets, not final commercial assets.
