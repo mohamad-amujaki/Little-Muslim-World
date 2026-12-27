@@ -1,0 +1,18 @@
+# Roadmap
+Dates are target windows, not commitments. Ramadan 2027 date subject to official confirmation.
+| Day/week | Outcome | Exit gate |
+|---|---|---|
+| Day 1 | Read kit, play private prototype, inspect source | List 3 defects/observations |
+| Day 2–3 | Mobile/3D polish | Actual phone and laptop checks |
+| Day 4–5 | Chef and Dash playability improvements | Complete both without assistance |
+| Day 6–7 | 2–3 supervised family tests | Notes, no names; fix top blockers |
+| Week 2 | Expanded decoration/game content | Repeatable reward and local save |
+| Week 3 | Parent share card, accessibility, content review | No personal information, reviewed material |
+| Week 4 | Optional offline PWA, device performance and QA | Real devices, robust fallbacks |
+| Week 5 | Private 20–50 family beta / school pilot | Parent consent, feedback, no release blockers |
+| Week 6 | Founder release decision, organic parent distribution | Signed checklist; public only with approval |
+If schedule slips, reduce scope to hub + best single game with reviewed content. Do not ship all ten games at once.
+After Ramadan: Eid Studio and Kindness Heroes; later Buddy and Market; then Arabic, Lost Lantern and Bedug Beat. Expand language, institution, and monetization only after validation.
+
+## V0.4 release gate
+Interactive world baseline implemented; P14 actual-device testing and P03 content review before private family beta. Next scope after results: polish collision/camera, NPC guidance or performance as evidence indicates; defer additional games, monetization and public launch.
