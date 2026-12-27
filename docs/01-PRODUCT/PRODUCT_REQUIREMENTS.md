@@ -12,3 +12,6 @@ Open hub; select each activity with keyboard and touch targets; complete Dash an
 Improve 3D fidelity and scene contrast, touch/keyboard controls, target actual phones; privacy-safe downloadable art card via parent zone; optional PWA/offline; independent content review; exact viewport tests; automated E2E test suite.
 ## V1.0
 Private beta with consented families; release only after founder signs off on tests, content, accessibility and privacy. All core educational content free. Remaining games after validation. No child accounts or public leaderboard.
+
+## V0.5 acceptance
+Seven location-linked bilingual story chapters; two scenes each; subjective safe choices, optional visit and direct reading; local progress after Continue; exact one stamp/keepsake upon completion; free reversible display in exploration; no loss through missed dates or repeat; old stars/lanterns/preferences survive migration. Human content review and real-device QA before release.

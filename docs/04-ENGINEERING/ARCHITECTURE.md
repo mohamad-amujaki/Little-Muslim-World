@@ -1,5 +1,5 @@
 # Technical architecture
-Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in `bun.lock`. Prototype v0.4 extends the prior Bun Edition without changing dependency ranges or lockfile. Node.js remains the runtime for Node-oriented tooling and the local demo server.
+Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in `bun.lock`. Prototype v0.5 extends the prior Bun Edition without changing dependency ranges or lockfile. Node.js remains the runtime for Node-oriented tooling and the local demo server.
 Current files:
 - src/main.tsx: application shell, navigation, settings, parent information, garden
 - src/world.tsx: shared rounded geometry/materials, diorama and procedural characters
@@ -32,3 +32,10 @@ Local-first preview via node serve.mjs or bun run dev. Earlier private Site regi
 - explore.tsx uses session position ref + bounded RAF; inputs keyboard (arrows/WASD/E), touch pointer capture and map tap; route and manual input are mutually exclusive. Scene uses actual GLB from Model, orthographic follow camera and three reusable PremiumActors. Error/context fallback is interactive map with same simulation.
 - Scene active=false when modal open; motion preference reduces camera easing and character decorative animation without disabling movement. Visibility/blur clear input/routes. Navigation not persisted; activity progress remains schema v1.
 - No new dependencies, physics backend, or network calls. Node checks GLBs with world:verify. Standalone embeds eight GLBs, four WebPs.
+
+## V0.5 quest architecture
+- src/quests.ts: fixed catalogue, typed identifiers, locale objects, pure state validation, daily suggestion, expected-scene/choice reducer, earned/displayed separation. The seven IDs match village landmarks.
+- src/state.ts: backward-readable lmw-save-v1, additive quests {steps, displayed}; atomic progress/decoration grant through Zustand then localStorage; no server. Story completion derives stamp from completed checkpoint, so there is no second reward ledger to duplicate. Invalid IDs/locked displays filtered; no timestamps or choices persisted.
+- src/story.tsx: journal, passport, storybook. Read from journal or visit via A*; open from NPC dialog; story from explore returns to exact session position. Replay uses in-memory index, never writes quest state.
+- src/story-decor.tsx: seven original small runtime Three meshes and 2D markers at fixed nonblocking slots, free show/hide through Passport/Garden shelf. These are separate from old five purchasable (in-game stars only) lanterns. No added assets in GLB or new deps.
+- src/quests.test.ts: validation, story completion/replay guards, both options, migration/local persistence, cosmetics/rewards separation, slot geometry coordinates. See QA.

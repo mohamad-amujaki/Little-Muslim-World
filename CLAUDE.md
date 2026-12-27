@@ -8,8 +8,10 @@ Run `bun install --frozen-lockfile`, `bun run build` and `bun run test` (Vitest)
 
 Start with `docs/05-PROMPTS/START_HERE.md`. Never claim deployment or passing tests without executed evidence. Do not enable paid services or publish.
 
-Current gameplay version: prototype 0.4. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V04.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
+Current gameplay version: prototype 0.5. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V05.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
 
 For any rig, GLB or runtime change, run bun run assets:verify and use the current asset contract in docs/07-ASSETS/PREMIUM_ASSETS_V03.md. Read docs/QA_REPORT.md before making performance claims.
 
 For exploration, inspect src/explore.tsx, src/navigation.ts, src/village-layout.json, navigation.test.ts and docs/07-ASSETS/ENVIRONMENT_V04.md. Run bun run world:verify as well as the existing checks.
+
+For quest changes inspect src/quests.ts, quests.test.ts, story.tsx, story-decor.tsx, state.ts and main/explore integration; read QUEST_SYSTEM_V05.md. Keep the same v1 key and never duplicate stamps or alter old star-based decorations.

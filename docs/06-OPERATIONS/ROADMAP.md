@@ -16,3 +16,6 @@ After Ramadan: Eid Studio and Kindness Heroes; later Buddy and Market; then Arab
 
 ## V0.4 release gate
 Interactive world baseline implemented; P14 actual-device testing and P03 content review before private family beta. Next scope after results: polish collision/camera, NPC guidance or performance as evidence indicates; defer additional games, monetization and public launch.
+
+## V0.5 release gate
+Seven story chapters and passport implemented. P16 (story UX, qualified content/translation review, actual devices) and P14 (3D/navigation) remain open. V0.6 progression/personalization only after the gate; preserve no timer/streak/leaderboard. No launch or monetization without founder approval.

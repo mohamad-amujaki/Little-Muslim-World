@@ -1,4 +1,4 @@
-# GDD 0.2
+# GDD 0.5 — cumulative prototype
 ## Game overview
 Cozy single-player browser village. Explore → Play → Learn → Collect → Create. Orthographic diorama and perspective runner. Touch, mouse, keyboard. V0.2 adds avatar choice, direct lane buttons, swipe filtering, keyboard 1–3, settings pause, responsive controls, quality presets and scene-local fallback. Gentle feedback and no competitive devotion metric. Reward stars are non-monetary, not a measure of moral worth.
 ## MVP games
@@ -29,3 +29,6 @@ The three existing activities remain unchanged in core rules and rewards. Rigged
 
 ## V0.4 village exploration
 Loop: choose Zayd or Maryam → explore with arrows, D-pad or tap → approach a place → interact → learn or enter activity → return to same place. No timed challenge or score for ordinary exploration. Noor and a companion model kindness; fixed dialogue, never free-text chat. The mosque has respectful descriptive information only, not a game/religious score. Three active mini-games kept; future seven remain backlog. All dialogue needs qualified review.
+
+## V0.5 story loop
+Choose a chapter → optional village travel → NPC dialogue → two story scenes with two safe choices and contextual feedback → per-scene checkpoint → discover one stamp plus one keepsake → free display/hide in exploration. Direct journal reading is an accessible alternative. Each story is an original fictional scenario, never a verified real-world charitable action or religious accomplishment. Replays do not issue rewards. Daily suggestion changes by local date but never expires a chapter. See QUEST_SYSTEM_V05.md.

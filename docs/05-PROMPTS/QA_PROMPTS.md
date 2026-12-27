@@ -6,3 +6,6 @@ Test viewports 360x800, 390x844, 768x1024, 1366x768, 1920x1080 and actual iOS Sa
 
 ## V0.4 exploration QA
 Run the DEVICE_PLAYTEST_V04.md checklist; test route accessibility to all landmarks, actual controls, collision, blocked input, NPC dialogue and back/finish position continuity. Record actual device coverage rather than generalizing CPU tests. Run bun run world:verify in addition to assets:verify, build and test.
+
+## V0.5 quest QA
+Use DEVICE_PLAYTEST_V05.md. Reproduce checkpoint reload and replay without duplicate reward; compare old v1 save values, hidden earned state, language switch, quest→NPC→story→return and 3D/2D decoration visibility. Run actual build/tests plus both GLB validators. Mark device and qualified-review gaps.

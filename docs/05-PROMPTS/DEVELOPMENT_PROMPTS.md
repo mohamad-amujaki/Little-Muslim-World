@@ -17,3 +17,6 @@ Move UI copy to typed en/id catalogs, check text wrapping, keyboard navigation, 
 
 ## V0.4 follow-up developer task
 Review P14 actual-device evidence before proposing one improvement. Preserve shared layout, collision/navigation engine, map fallback, camera follow and bilingual NPC scripts. No new dependencies or public deployment without approval. Run bun run world:verify, bun run assets:verify, bun run build, bun run test and bun run preview:html.
+
+## V0.5 follow-up
+Before V0.6, complete P16/P14 actual-device and educational review. Preserve quest IDs, both locale texts, the atomic reducer, old save and one-time reward. Improve only the approved issue; no generative child chat, account, paid APIs, or public launch. 

@@ -1,0 +1,25 @@
+import React from 'react';
+import {QUESTS,questById,type QuestId,type QuestSave} from './quests';
+import type {Lang} from './state';
+export const DECOR_SLOTS:Record<QuestId,{x:number;z:number}>={
+ noor:{x:1.8,z:5.8},friend:{x:-7.75,z:-.8},chef:{x:-7.75,z:-3.2},dash:{x:7.75,z:-3.2},garden:{x:-7.75,z:3.2},mosque:{x:3.5,z:-5.95},cottage:{x:7.75,z:3.2}
+};
+const gold='#efca72',leaf='#5c966b',clay='#c49174';
+function Flower({color='#cf8ab4'}:{color?:string}){return <group><mesh position={[0,.20,0]}><cylinderGeometry args={[.15,.18,.26,10]}/><meshStandardMaterial color={clay}/></mesh><mesh position={[0,.43,0]}><cylinderGeometry args={[.025,.03,.36,6]}/><meshStandardMaterial color={leaf}/></mesh>{Array.from({length:5},(_,i)=><mesh key={i} position={[Math.cos(i*2*Math.PI/5)*.092,.64+Math.sin(i*2*Math.PI/5)*.09,0]}><sphereGeometry args={[.076,7,5]}/><meshStandardMaterial color={color}/></mesh>)}<mesh position={[0,.64,.04]}><sphereGeometry args={[.057,8,6]}/><meshStandardMaterial color={gold}/></mesh></group>}
+function Ornament({id}:{id:QuestId}){
+ switch(id){
+ case 'noor':return <><mesh position={[0,.25,0]}><cylinderGeometry args={[.04,.055,.48,8]}/><meshStandardMaterial color="#a1815f"/></mesh><mesh position={[0,.57,0]}><cylinderGeometry args={[.13,.14,.23,6]}/><meshStandardMaterial color={gold} emissive="#d89825" emissiveIntensity={.35}/></mesh><mesh position={[0,.735,0]}><coneGeometry args={[.16,.12,6]}/><meshStandardMaterial color="#8da99a"/></mesh></>;
+ case 'friend':return <><Flower/><group position={[.17,0,.08]} scale={.76}><Flower color="#f1c388"/></group></>;
+ case 'chef':return <><mesh position={[0,.14,0]}><cylinderGeometry args={[.23,.16,.17,10]}/><meshStandardMaterial color="#b68754"/></mesh><mesh position={[0,.27,0]} rotation={[0,0,0]}><torusGeometry args={[.18,.024,6,12,Math.PI]}/><meshStandardMaterial color="#a57c50"/></mesh>{['#d76e5e','#e1b04e','#7ba55c'].map((color,i)=><mesh key={i} position={[-.1+i*.1,.27,(i%2)*.07]}><sphereGeometry args={[.076,8,6]}/><meshStandardMaterial color={color}/></mesh>)}</>;
+ case 'dash':return <><mesh position={[0,.25,0]}><cylinderGeometry args={[.04,.055,.48,8]}/><meshStandardMaterial color="#98794d"/></mesh><mesh position={[0,.56,0]} rotation={[0,0,-.4]}><torusGeometry args={[.15,.058,7,16,Math.PI*1.4]}/><meshStandardMaterial color={gold} emissive="#d89825" emissiveIntensity={.3}/></mesh></>;
+ case 'garden':return <Flower color="#f0c75e"/>;
+ case 'mosque':return <><mesh position={[0,.12,0]}><boxGeometry args={[.46,.18,.23]}/><meshStandardMaterial color="#acbda8"/></mesh>{[-.18,.18].map(x=><mesh key={x} position={[x,.33,0]}><boxGeometry args={[.09,.36,.14]}/><meshStandardMaterial color="#80b4b3"/></mesh>)}<mesh position={[0,.51,0]}><torusGeometry args={[.18,.046,6,12,Math.PI]}/><meshStandardMaterial color="#80b4b3"/></mesh></>;
+ case 'cottage':return <><mesh position={[0,.22,0]}><cylinderGeometry args={[.035,.05,.43,8]}/><meshStandardMaterial color="#a27956"/></mesh>{[-.075,.075].map(x=><mesh key={x} position={[x,.56,0]}><sphereGeometry args={[.10,9,7]}/><meshStandardMaterial color="#e1a182"/></mesh>)}<mesh position={[0,.46,0]} rotation={[0,0,Math.PI]}><coneGeometry args={[.145,.19,4]}/><meshStandardMaterial color="#e1a182"/></mesh></>;
+ }
+}
+export function VillageStoryDecor({ids}:{ids:QuestId[]}){return <>{ids.map(id=>{const p=DECOR_SLOTS[id];return <group key={id} position={[p.x,.065,p.z]}><Ornament id={id}/></group>})}</>}
+export function MapStoryDecor({ids,lang}:{ids:QuestId[];lang:Lang}){return <>{ids.map(id=>{const p=DECOR_SLOTS[id],q=questById(id);return <span className="map-story-decoration" key={id} title={q.reward[lang]} role="img" aria-label={q.reward[lang]} style={{left:(p.x+8.2)/16.4*100+'%',top:(p.z+6.5)/13*100+'%'}}>{q.icon}</span>})}</>}
+export function DecorationShelf({save,lang,onToggle}:{save:QuestSave;lang:Lang;onToggle:(id:QuestId)=>void}){
+ const t=(a:string,b:string)=>lang==='id'?b:a;
+ return <section className="souvenir-shelf"><div className="shelf-head"><div><h2>{t('Village keepsakes','Koleksi hiasan desa')}</h2><p>{t('Read stories to unlock keepsakes. Show or hide them in Explore village, for free.','Baca cerita untuk membuka hiasan. Tampilkan atau sembunyikan di Jelajahi desa, tanpa biaya.')}</p></div><span className="chapter-pill">{save.displayed.length}/{QUESTS.length} {t('shown','tampil')}</span></div><div className="souvenir-grid">{QUESTS.map(q=>{const earned=(save.steps[q.id]??0)>=q.scenes.length,shown=save.displayed.includes(q.id);return <div key={q.id} className={'souvenir '+(earned?'earned':'unearned')}><span className="souvenir-icon" aria-hidden="true" style={{background:earned?q.color:'#e8e6dc'}}>{q.icon}</span><strong>{q.reward[lang]}</strong>{earned?<button type="button" className="outline" aria-pressed={shown} onClick={()=>onToggle(q.id)}>{shown?t('✓ Shown · Hide','✓ Tampil · Sembunyikan'):t('Show in village','Tampilkan di desa')}</button>:<span className="souvenir-status">{t('Discover in story','Temukan dalam cerita')}</span>}</div>})}</div></section>
+}

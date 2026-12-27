@@ -7,3 +7,6 @@ Prototype v0.2 models Zayd (teal tunic, cream cap), Maryam (lavender hijab, rose
 
 ## V0.3 characters
 Zayd and Maryam now have sculpted-style chibi silhouettes, tapered clothing with seams and collar trims, eyes with iris/highlights, cheek patches, headwear, and blended limb weights. Noor is a softened star with animated face. Art is original and generated in Blender with documented source; no third-party models or texture downloads. Vertex palette, matte stylized material, detail/eco LOD; individual original editable blend files plus model renders. These are prototype assets, not final artist-certified topology. Blender render portraits are distinct from the separate V0.2 illustrated village.
+
+## V0.5 storybook
+Cream paper, soft moss/gold and emerald binding, chapter-specific pastel icons, actual local V0.3 portrait renders in story panels. Story props are simple original runtime geometry; 2D map uses symbolic icons. No new GLB/texture or external font. Illustration is a still portrait, not a cinematic or voiced animation.

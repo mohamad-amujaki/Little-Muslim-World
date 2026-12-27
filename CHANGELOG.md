@@ -1,3 +1,10 @@
+# V0.5 (Bun Edition) — Quest System & Interactive Storytelling
+- Seven original EN/ID chapters, 14 story scenes, two thoughtful choices per scene, contextual feedback.
+- Quest journal with optional local-date suggestion, direct access or A* visit, location-linked NPC entry and exact session return.
+- Kindness Passport with seven one-time stamps, seven unlockable cosmetic motifs; free reversible display in 3D exploration and 2D fallback.
+- Additive v1 guest save migration preserves old data; 21 new tests total 52. Replay never grants additional rewards.
+- No new dependency, backend, external share or public deployment. Actual-device and human content review pending.
+
 # V0.4 (Bun Edition) — Interactive World & Exploration
 - Added original environment GLB Detail and Eco, editable Blender scene, deterministic generator and world metric checks.
 - Added player-controlled exploration, 2D interactive fallback, follow camera, shared collision/A* navigation, seven destinations and localized NPC dialogue.
