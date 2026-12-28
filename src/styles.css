@@ -260,3 +260,22 @@ footer button,.studio-link{min-height:44px}.motion-option{min-height:48px}.motio
 .guide-response{display:flex;align-items:flex-start;gap:10px}
 .guide-response img{width:60px;height:60px;flex:0 0 60px;object-fit:cover;border-radius:15px;border:1px solid #e1d6a6;background:#fff4d3}
 .guide-response div{min-width:0}
+
+/* V0.9.7: comfortable touch targets and accessible, optional world controls. */
+.village-life{padding:14px 16px 16px;border-top:1px solid #e4e5d7;background:#f8f9f1;color:#315e54}
+.village-life h2{font-size:1.05rem;margin:0}.village-life h3{font-size:.83rem;margin:12px 0 6px}
+.village-life-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.village-life-head button,.village-phase button,.village-actions button{min-height:44px;font-size:.84rem;line-height:1.18}
+.village-phase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:9px}
+.village-phase button{padding:6px 4px;border:1px solid #d4e2d8;border-radius:11px;background:#fffdf3;color:#36665c;font-weight:650}
+.village-phase button[aria-pressed=true]{color:#fff;background:#216c60;border-color:#216c60}
+.village-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.village-actions button{padding:7px 4px}
+.explore-map.map-night{background:#8795ac}.explore-map.map-night .map-lane,.explore-map.map-night .map-plaza{background:#bcc0b7}.explore-map.map-night .map-building{filter:saturate(.62) brightness(.84)}
+.explore-map.map-golden{background:#cfbe85}
+.map-fountain-state,.map-watered,.map-friend{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:2;font-weight:bold}
+.map-fountain-state{color:#335d68;background:#a8cbce;border-radius:100%;padding:3px 6px}.map-fountain-state.flowing{background:#8edbd9}
+.map-friend{width:25px;height:25px;border-radius:50%;overflow:hidden;border:2px solid #fff8df;z-index:4}.map-friend img{width:100%;height:100%;object-fit:cover}
+@media(max-width:380px){.village-life{padding:10px}.village-actions{grid-template-columns:1fr}.village-phase button{font-size:.76rem}}
+
+.map-lamp{position:absolute;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:3px;background:#785a42;border:1px solid #754b35;z-index:2;pointer-events:none}.map-lamp.lit{background:#ffe2a2;box-shadow:0 0 7px 3px #f9c76c}

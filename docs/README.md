@@ -1,3 +1,5 @@
+[V0.9.7 • Immersive Living Village](../art/village/README.md) · [Playtest](06-OPERATIONS/VILLAGE_PLAYTEST_V097.md)
+
 [V0.9.6 • Character ecosystem dan Noor companion](../art/ecosystem/README.md)
 
 [Maryam v0.9.5 • premium human model and character consistency](../art/maryam/README.md)

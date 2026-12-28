@@ -3,6 +3,7 @@ import {Canvas,useFrame,useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {renderProfile,type Quality} from './visual';
 import {lightProfile,type StudioLighting} from './lighting';
+import type {Mood} from './village-mood';
 const RenderContext=createContext({detail:true,active:true});
 export const useRenderSettings=()=>useContext(RenderContext);
 
@@ -34,13 +35,13 @@ function PerfSampler({onStats}:{onStats:(stats:Stats)=>void}){
  useFrame(({gl},dt)=>{if(dt<=0||dt>1){tally.current={frames:0,seconds:0};return}const a=tally.current;a.frames++;a.seconds+=dt;if(a.seconds>=1){onStats({fps:Math.round(a.frames/a.seconds),calls:gl.info.render.calls,triangles:gl.info.render.triangles,dpr:gl.getPixelRatio()});tally.current={frames:0,seconds:0}}});
  return null;
 }
-function LiveScene({children,runner=false,motion=false,active=true,quality='auto',framing=[12.5,10],fallback=null,studio=false,lighting='cinematic'}:{children:ReactNode;runner?:boolean;motion?:boolean;active?:boolean;quality?:Quality;framing?:[number,number];fallback?:ReactNode;studio?:boolean;lighting?:StudioLighting}){
+function LiveScene({children,runner=false,motion=false,active=true,quality='auto',framing=[12.5,10],fallback=null,studio=false,lighting='cinematic',environment}:{children:ReactNode;runner?:boolean;motion?:boolean;active?:boolean;quality?:Quality;framing?:[number,number];fallback?:ReactNode;studio?:boolean;lighting?:StudioLighting;environment?:Mood}){
   const [width,setWidth]=useState(()=>window.innerWidth),[visible,setVisible]=useState(()=>!document.hidden),[lost,setLost]=useState(false),[inView,setInView]=useState(true);const host=useRef<HTMLDivElement>(null);const debug=useRef(new URLSearchParams(window.location.search).has("perf"));const [stats,setStats]=useState<Stats|null>(null);
   useEffect(()=>{if(!host.current||!window.IntersectionObserver)return;const observer=new IntersectionObserver(entries=>setInView(entries[0]?.isIntersecting??true),{threshold:0.01});observer.observe(host.current);return()=>observer.disconnect()},[]);
   useEffect(()=>{const resize=()=>setWidth(window.innerWidth);const visibility=()=>setVisible(!document.hidden);window.addEventListener('resize',resize);document.addEventListener('visibilitychange',visibility);return()=>{window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility)}},[]);
-  const p=renderProfile(quality,width);const l=lightProfile(studio,lighting);const running=active&&visible&&inView&&!motion;
+  const p=renderProfile(quality,width);const l={...lightProfile(studio,lighting),...environment};const running=active&&visible&&inView&&!motion;
   if(lost||p.illustrated)return <>{fallback}</>;
-  return <div ref={host} className="scene-host"><Canvas shadows={p.shadows} dpr={[1,p.dpr]} frameloop={running?'always':'demand'} orthographic={!runner}
+  return <div ref={host} className="scene-host" style={environment?{background:environment.backdrop}:undefined}><Canvas shadows={p.shadows} dpr={[1,p.dpr]} frameloop={running?'always':'demand'} orthographic={!runner}
     camera={runner?{position:[0,5.1,9.6],fov:52,near:.1,far:70}:{position:studio?[3,2.0,9]:[9,10.5,13],zoom:45,near:.1,far:100}}
     gl={{antialias:p.detail,alpha:true,powerPreference:p.detail?'default':'low-power'}}>
     <ambientLight intensity={l.ambient}/><hemisphereLight args={[l.sky,l.ground,l.hemisphere]}/>

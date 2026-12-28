@@ -80,3 +80,13 @@ for(const [,ref] of ecosystem.matchAll(/(?:src|href|poster)="([^"]+)"/g)) assert
 assert.ok(!read('art/noor/front.png').equals(read('art/noor/before/front.png')));
 for(const label of ['Pendamping Noor','Sapa sahabat','Semua sahabat bersama','Kenali huruf Arab'])assert.ok(html.includes(label),label);
 console.log('PASS | Noor companion and new expressions | motion library | all three actor gallery');
+for(const lod of ['detail','eco']){
+ const name='models/village-'+lod+'.glb',bytes=read('public/'+name);
+ assert.deepEqual(bytes,read('dist/'+name));assert.ok(html.includes('data:model/gltf-binary;base64,'+bytes.toString('base64')));
+}
+const fallback=read('public/village-fallback.webp');assert.deepEqual(fallback,read('dist/village-fallback.webp'));assert.ok(html.includes('data:image/webp;base64,'+fallback.toString('base64')));
+assert.equal(read('models/village.blend').toString('ascii',0,7),'BLENDER');
+for(const image of ['day','night','golden','mosque','market','garden','fountain','eco-day'])assert.equal(read('art/village/'+image+'.png').toString('ascii',1,4),'PNG');
+for(const [,ref] of read('art/village/index.html','utf8').matchAll(/(?:src|href)="([^"]+)"/g))assert.ok(existsSync('art/village/'+ref),ref);
+for(const label of ['Suasana desa','Siram bunga','Alirkan air','Nyalakan lentera'])assert.ok(html.includes(label),label);
+console.log('PASS | Living Village source + actual GLBs + render gallery + embedded fallback and environment controls');

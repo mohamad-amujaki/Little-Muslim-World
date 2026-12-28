@@ -1,6 +1,6 @@
 {
   "name": "little-muslim-world",
-  "version": "0.9.6",
+  "version": "0.9.7",
   "private": true,
   "type": "module",
   "scripts": {
@@ -19,7 +19,9 @@
     "friends:render": "blender -b --python-exit-code 1 -P tools/render_pair.py",
     "noor:build": "blender -b --python-exit-code 1 -P tools/noor.py",
     "noor:render": "blender -b --python-exit-code 1 -P tools/render_noor.py -- portrait hero front side back laugh blink surprise look curious cheer eco-wave reaction-happy reaction-curious",
-    "ecosystem:render": "blender -b --python-exit-code 1 -P tools/render_ecosystem.py"
+    "ecosystem:render": "blender -b --python-exit-code 1 -P tools/render_ecosystem.py",
+    "village:build": "blender -b --python-exit-code 1 -P tools/generate_village.py",
+    "village:render": "blender -b --python-exit-code 1 -P tools/render_village.py -- fallback day night golden mosque market garden fountain eco-day"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

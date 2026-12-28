@@ -1,3 +1,7 @@
+# v0.9.7 • 28 December 2026
+
+Shared premium village GLBs and editable Blender master, new soft clay environment, layered roofs, pavers, mosque, market, pergola, cottage, fountain and lanterns. Optional day/sunset/night/cycle, distance-aware fountain and watering interactions, lantern override, local friend patrol and opt-in procedural environmental audio. 2D control parity, reduced-motion handling, normalized byte vertex colors, two LODs and one shadow light. No new dependency or save schema. See art/village/index.html and docs/QA_REPORT.md.
+
 # v0.9.6 • 28 December 2026
 
 Noor is a rounded original star companion with seven joints and seven expressions. Kamil and Maryam retain the same meshes, rig and core locomotion; Run, Hop, Cheer, Share and Read are added. Studio offers a three-friend scene and preview props. The optional guide follows safe routes, can rest, greet and talk, and suggests curated stories/Arabic Adventure. The same controller works in the illustrated map. No new dependency or save fields. See art/ecosystem/index.html and docs/QA_REPORT.md.
