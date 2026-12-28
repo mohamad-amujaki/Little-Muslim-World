@@ -1,6 +1,6 @@
 {
   "name": "little-muslim-world",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,7 +13,7 @@
     "pwa:verify": "node scripts/verify-pwa.mjs",
     "art:verify": "node scripts/verify-art.mjs",
     "kamil:build": "blender -b --python-exit-code 1 -P tools/kamil.py",
-    "kamil:render": "blender -b --python-exit-code 1 -P tools/render_kamil.py -- portrait hero palm face-three front side back eco-wave walk-1"
+    "kamil:render": "blender -b --python-exit-code 1 -P tools/render_kamil.py -- portrait bust-wave hero face-three face-laugh face-left face-brow face-blink front side back eco-wave palm walk-1"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

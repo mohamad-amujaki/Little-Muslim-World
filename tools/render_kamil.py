@@ -16,8 +16,10 @@ for mode in args:
     frame=next((int(c) for c in mode.split('-') if c.isdigit()),31 if clip=='Wave' else 1)
     sc.frame_set(frame)
     expr='Blink' if 'blink' in mode else 'Surprise' if 'wow' in mode else 'Smile'
+    for label,key in [('laugh','Laugh'),('left','LookLeft'),('right','LookRight'),('brow','BrowLift')]:
+        if label in mode:expr=key
     face.data.shape_keys.key_blocks[expr].value=0 if 'neutral' in mode else 1
-    sc.render.engine='CYCLES';sc.cycles.samples=6 if 'test' in mode else 48 if 'hero' in mode else 30
+    sc.render.engine='CYCLES';sc.cycles.samples=6 if 'test' in mode else 46 if 'hero' in mode else 19
     sc.cycles.max_bounces=4;sc.cycles.use_denoising=False
     sc.render.resolution_x=640;sc.render.resolution_y=800
     sc.world=bpy.data.worlds.new('Studio');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.45,.41,.4,1)
@@ -35,11 +37,20 @@ for mode in args:
     angle=math.radians(90 if 'side' in mode else 180 if 'back' in mode else 29 if 'three' in mode else 10 if clip=='Wave' else 0)
     target=Vector((-.064 if clip=='Wave' else 0,0,.851));scale=1.925
     if 'face' in mode:target=Vector((0,0,1.455));scale=.565;sc.render.resolution_y=640
+    if 'bust' in mode:
+        target=Vector((-.064,-.02,1.28));scale=1.07;sc.render.resolution_x=1080;sc.render.resolution_y=1080
+        sc.cycles.samples=46
     if 'palm' in mode:
         target=rig.matrix_world@rig.pose.bones['Hand.R'].tail;scale=.33;sc.render.resolution_y=640
     if 'hero' in mode:sc.render.resolution_x=1040;sc.render.resolution_y=1300
+    if 'face' in mode:sc.cycles.samples=25
+    if 'test' in mode:sc.cycles.samples=6
     cam.location=target+Vector((6*math.sin(angle),-6*math.cos(angle),.34 if scale>1 else .025))
     point(cam,target);cam.data.type='ORTHO';cam.data.ortho_scale=scale
+    # Let the studio backdrop fill portrait close-ups.
+    if 'face' in mode or 'bust' in mode:
+        bpy.ops.mesh.primitive_plane_add(size=20,location=(-2*math.sin(angle),2*math.cos(angle),1),rotation=(math.pi/2,0,angle))
+        bpy.context.object.data.materials.append(m)
     sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG'
     if 'portrait' in mode:sc.render.image_settings.file_format='WEBP';sc.render.image_settings.quality=92
     sc.render.filepath=str(root/'public/portraits/zayd.webp' if 'portrait' in mode else root/'art/kamil'/(mode+'.png'))

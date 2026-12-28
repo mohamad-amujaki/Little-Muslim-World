@@ -1,13 +1,20 @@
-# Kamil • V0.9.2
+# Kamil • V0.9.3
 
 Kamil sekarang memakai proporsi sekitar 4,7 kepala dari telapak sepatu sampai peci. Bentuk pipi, hidung dan dagu dibangun pada satu permukaan kepala. Kelopak, iris, garis alis dan senyum memiliki deformasi terpisah. Peci gading bermotif wajik, rambut bergelombang, tunik zamrud, celana cokelat dan sepatu krem mengikuti arah konsep terbaru. Maryam dan Noor tetap menggunakan aset sebelumnya.
+
+## Wajah, rambut dan tunik
+
+Buka [galeri interaktif](index.html) setelah mengekstrak seluruh proyek. Gunakan tiga tombol untuk membandingkan versi 0.9.2 dan 0.9.3. [Video 10,8 detik](Kamil-v0.9.3.mp4) memakai rig, model Detail dan pengendali ekspresi Three.js yang sama dengan game. Pencahayaan video dihitung secara terpisah di CPU.
+
+Pipi terangkat dan rahang bergerak saat Kamil tertawa. Gradasi warna kulit memberi rona di pipi, telinga, dan bawah mata. Poni dibuat berlapis dengan ujung meruncing. Lengan dan badan tunik berbagi titik di bahu agar bergerak bersama. Lipatan siku, pinggang dan kelim mengikuti tulang karakter tanpa simulasi kain.
 
 ## Cara menilai model
 
 1. Buka **Kenali semua sahabat → Kamil** di halaman awal. Gunakan mode grafis Detail atau Eco di browser dengan WebGL2.
-2. Pilih **Lihat salam dari dekat** untuk menahan pose pada frame 31. Geser **Putar model** untuk memeriksa telapak dan profil. Coba Netral, Senyum, Kedip dan Terkejut. Pose ini tetap dapat dipilih saat gerak dikurangi.
-3. Pilih **Lihat seluruh tubuh**, lalu coba Diam, Jalan dan Sapa bila animasi aktif. Dalam mode ilustrasi dan saat WebGL2 tidak tersedia, Studio menampilkan potret diam.
-4. Bandingkan tangan dan wajah di bawah cahaya netral. Coba badge, tas dan kantong. Periksa tepi manset, siku, kaki dan tunik sepanjang gerakan. Saat menguji perangkat fisik, catat versi browser, jenis perangkat, preset, orientasi dan gejala yang terlihat.
+2. Pilih **Wajah → Auto** dengan gerak aktif. Tunggu 11 detik untuk mengamati lirikan ke dua arah, alis terangkat, kedip ganda dan tawa. Coba juga Penasaran, Lirik ←, Lirik → dan Tertawa secara manual. Saat gerak dikurangi, Auto mempertahankan senyum diam.
+3. Pilih **Lihat salam dari dekat** untuk menahan pose pada frame 31. Geser **Putar model** untuk memeriksa telapak dan profil. Coba Netral, Senyum, Kedip dan Terkejut. Pose ini tetap dapat dipilih saat gerak dikurangi.
+4. Pilih **Seluruh tubuh**, lalu coba Diam, Jalan dan Sapa bila animasi aktif. Dalam mode ilustrasi dan saat WebGL2 tidak tersedia, Studio menampilkan potret diam.
+5. Bandingkan tangan dan wajah di bawah cahaya netral. Coba badge, tas dan kantong. Periksa tepi manset, siku, kaki dan tunik sepanjang gerakan. Saat menguji perangkat fisik, catat versi browser, jenis perangkat, preset, orientasi dan gejala yang terlihat.
 
 ## Galeri lokal
 
@@ -18,16 +25,16 @@ Kamil sekarang memakai proporsi sekitar 4,7 kepala dari telapak sepatu sampai pe
 | [Wajah ¾](face-three.png) • [Depan](front.png) • [Samping](side.png) • [Belakang](back.png) | Proporsi, pipi, poni dan penutup kepala |
 | [Langkah](walk-1.png) • [Salam Eco](eco-wave.png) | Ujung baju, pijakan dan keterbacaan saat detail dikurangi |
 
-Render di atas dibuat dengan mengimpor GLB ke Blender Cycles. Game memakai pencahayaan Three.js yang berbeda. Warna berasal dari vertex untuk menjaga dua primitive per karakter. Serat kain, helai rambut, genggaman benda dan lipatan dinamis belum setara dengan ilustrasi. Ada sambungan geometri di bahu dan pangkal ibu jari yang lebih terlihat pada jarak dekat.
+Render di atas dibuat dengan mengimpor GLB ke Blender Cycles. Game memakai pencahayaan Three.js yang berbeda. Warna berasal dari vertex untuk menjaga dua primitive per karakter. Serat kain, helai rambut, genggaman benda dan lipatan dinamis belum setara dengan ilustrasi. Amati pangkal ibu jari dan pertemuan tas dengan bahu saat lengan terangkat. Pemeriksaan perangkat fisik masih terbuka.
 
 ## Rig dan batas ukuran
 
-ID simpan dan nama aset tetap `zayd`. Sumber edit ada di [models/zayd.blend](../../models/zayd.blend). Gunakan Material Preview lalu pilih rig di Outliner. Di Nonlinear Animation Editor, aktifkan satu track saja. Semua track sengaja disenyapkan pada file sumber supaya pose dasar mudah diedit. Pilih Kamil Face di Object Data Properties untuk mengatur shape key. Tiga aksi bernama Idle, Walk, Wave. Tiga ekspresi bernama Blink, Smile, Surprise.
+ID simpan dan nama aset tetap `zayd`. Sumber edit ada di [models/zayd.blend](../../models/zayd.blend). Gunakan Material Preview lalu pilih rig di Outliner. Di Nonlinear Animation Editor, aktifkan satu track saja. Semua track sengaja disenyapkan pada file sumber supaya pose dasar mudah diedit. Pilih Kamil Face di Object Data Properties untuk mengatur shape key. Tiga aksi bernama Idle, Walk, Wave. Tujuh kontrol ekspresi bernama Blink, Smile, Surprise, LookLeft, LookRight, BrowLift dan Laugh. Pengendali ada di src/kamil-face.ts.
 
 | Model | Segitiga | Byte | Tulang | Primitive |
 |---|---:|---:|---:|---:|
-| [Detail](../../public/models/zayd-detail.glb) | 26.922 | 1.149.108 | 37 | 2 |
-| [Eco](../../public/models/zayd-eco.glb) | 17.542 | 797.376 | 37 | 2 |
+| [Detail](../../public/models/zayd-detail.glb) | 27.296 | 1.114.100 | 37 | 2 |
+| [Eco](../../public/models/zayd-eco.glb) | 17.170 | 764.808 | 37 | 2 |
 
 Rig Kamil mempertahankan 17 tulang awal dan menambahkan Base serta Tip pada Thumb, Index, Middle, Ring dan Little di kedua tangan. Tangan kiri dan kanan punya geometri terpisah untuk setiap jari. Animasi salam mengangkat lengan kanan dan membuka kelima jari. Saat berjalan, ketinggian Root dihitung dari titik terendah kedua sol. Ini tidak menyimulasikan kontak fisik di tanah miring.
 
@@ -48,6 +55,13 @@ bun run preview:html
 bun run art:verify
 ```
 
+Pemeriksaan aset mencakup konektivitas bahu, bobot setiap jari, tujuh ekspresi serta 48 sampel langkah per model. Untuk memeriksa ulang sumber Blender dan merender video lokal secara opsional, gunakan perintah berikut dari root. Pembuatan video memerlukan Bash, g++ dengan C++17 dan FFmpeg dengan libx264.
+
+```sh
+blender -b models/zayd.blend --python-exit-code 1 -P tools/verify_kamil.py
+bash tools/review/preview.sh
+```
+
 Untuk melanjutkan di Codex atau Claude Code, gunakan prompt ini.
 
-> Periksa V0.9.2 pada salinan kerja. Baca AGENTS.md, art/kamil/README.md, scripts/verify-kamil.mjs dan docs/QA_REPORT.md. Gunakan konsep di art/kamil/concept.png sebagai acuan. Tinjau profil bahu, arah ibu jari, kontak manset, tatapan dan kliping aksesori di kedua LOD. Bandingkan hasil dalam kamera game. Jaga ID zayd, animasi, kedua bahasa, simpanan lama dan batas ukuran. Laporkan bukti yang bisa direproduksi. Pisahkan pemeriksaan CPU dari sesi WebGL dan pengukuran perangkat nyata. Jangan deploy.
+> Periksa V0.9.3 pada salinan kerja. Baca AGENTS.md, art/kamil/README.md, scripts/verify-kamil.mjs dan docs/QA_REPORT.md. Gunakan konsep di art/kamil/concept.png sebagai acuan. Tinjau profil bahu, arah ibu jari, kontak manset, tatapan dan kliping aksesori di kedua LOD. Bandingkan hasil dalam kamera game. Jaga ID zayd, animasi, kedua bahasa, simpanan lama dan batas ukuran. Laporkan bukti yang bisa direproduksi. Pisahkan pemeriksaan CPU dari sesi WebGL dan pengukuran perangkat nyata. Jangan deploy.

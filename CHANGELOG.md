@@ -1,3 +1,7 @@
+# v0.9.3 • 28 December 2026
+
+Kamil has four new facial controls, a timed gaze and blink cycle, a close-up studio camera and a still smile with reduced motion. The GLBs use tinted skin, tapered curls, continuous shoulder geometry and sculpted tunic folds. The original zayd save ID, asset paths, 37 joints and three body clips remain. Open art/kamil/index.html after extraction for the comparison and video.
+
 # V0.9.2 — 2026-12-28
 
 - New Kamil model, ten digits, 37-joint skeleton, face shape keys and animated poses. Both LODs and the illustration fallback updated.

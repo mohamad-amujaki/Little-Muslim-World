@@ -46,3 +46,8 @@ for(const image of ['concept','front','side','back','hero','palm','face-three','
  assert.equal(read('art/kamil/'+image+'.png').toString('ascii',1,4),'PNG');
 }
 console.log('PASS | Kamil in game and offline HTML | character study renders');
+const gallery=read('art/kamil/index.html','utf8');
+for(const [,ref] of gallery.matchAll(/(?:src|href|poster)="([^"]+)"/g))assert.ok(existsSync('art/kamil/'+ref),ref);
+for(const pose of ['front','face-three','hero'])assert.ok(!read('art/kamil/'+pose+'.png').equals(read('art/kamil/before/'+pose+'.png')));
+for(const label of ['Tertawa','Penasaran','Wajah','Lirik'])assert.ok(html.includes(label));
+console.log('PASS | comparison gallery, motion review and Kamil expression controls');

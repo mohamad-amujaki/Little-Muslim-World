@@ -1,3 +1,4 @@
+import {kamilPose} from './kamil-face';
 import React,{Suspense,useEffect,useMemo,useRef,type ReactNode} from 'react';
 import {useFrame,useLoader,useThree,createPortal} from '@react-three/fiber';
 import {AnimationMixer,Mesh,SkinnedMesh,type Object3D,type AnimationAction} from 'three';
@@ -23,10 +24,16 @@ function Rigged({actor,url,clip,expression,motion=false,look,holdWave=false}:{ac
  const settings=useRenderSettings();const invalidate=useThree(s=>s.invalidate);
  const faceMeshes=useMemo(()=>{const meshes:Mesh[]=[];model.traverse(o=>{if(o instanceof Mesh&&o.morphTargetDictionary&&o.morphTargetInfluences)meshes.push(o)});return meshes},[model]);
  const phase=actor==='maryam'?1.35:actor==='noor'?2.1:.15;
- function updateFace(t:number){
-  const w=faceWeights(t,holdWave&&expression==='Auto'?'Smile':expression,motion,phase);
+ function updateFace(t:number,step=0){
+  const form=holdWave&&expression==='Auto'?'Smile':expression;
+  const w=actor==='zayd'?kamilPose(t,form,clip,motion):faceWeights(t,form,motion,phase);
+  // Manual selections settle in about 150 ms. Directly sample blink timing.
+  const blend=actor==='zayd'&&step>0&&form!=='Auto'?1-Math.exp(-22*step):1;
   for(const m of faceMeshes)for(const [name,value] of Object.entries(w)){
-   const i=m.morphTargetDictionary?.[name];if(i!==undefined&&m.morphTargetInfluences)m.morphTargetInfluences[i]=value;
+   const i=m.morphTargetDictionary?.[name];if(i!==undefined&&m.morphTargetInfluences){
+    const previous=m.morphTargetInfluences[i];
+    m.morphTargetInfluences[i]=previous+(value-previous)*blend;
+   }
   }
  }
  useEffect(()=>{
@@ -48,14 +55,15 @@ function Rigged({actor,url,clip,expression,motion=false,look,holdWave=false}:{ac
    }}
    mixer.update(0);
   }
-  updateFace(time.current);invalidate();
- },[holdWave,clip,motion,mixer,gltf.animations,expression,invalidate]);
+  if(actor!=='zayd'||holdWave||motion||expression==='Auto')updateFace(time.current);
+  invalidate();
+ },[actor,holdWave,clip,motion,mixer,gltf.animations,expression,invalidate]);
  useEffect(()=>()=>{mixer.stopAllAction();mixer.uncacheRoot(model);const skeletons=new Set(model.getObjectsByProperty('isSkinnedMesh',true).map(n=>(n as SkinnedMesh).skeleton));skeletons.forEach(s=>s.dispose())},[mixer,model]);
  useFrame((_,delta)=>{
   if(motion||holdWave||!settings.active)return;
   const {step,remaining}=animationStep(accumulator.current,delta,settings.detail);accumulator.current=remaining;
   if(!step)return;
-  mixer.update(step);time.current+=step;updateFace(time.current);
+  mixer.update(step);time.current+=step;updateFace(time.current,step);
  });
  const chest=model.getObjectByName('Chest');
  return <><primitive object={model} dispose={null}/>{look&&chest&&createPortal(actor==='zayd'?<group scale={.76} position={look.accessory==='badge'?[-.012,.028,-.044]:[.01,-.008,.004]}><Wearable look={look}/></group>:<Wearable look={look}/>,chest)}</>;

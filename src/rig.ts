@@ -7,7 +7,7 @@ export const ACTOR_NAMES:Readonly<Record<Actor,string>>=Object.freeze({
 });
 export type Lod = 'eco'|'detail';
 export type Clip = 'Idle'|'Walk'|'Wave';
-export type Expression = 'Auto'|'Neutral'|'Smile'|'Blink'|'Surprise';
+export type Expression = 'Auto'|'Neutral'|'Smile'|'Blink'|'Surprise'|'LookLeft'|'LookRight'|'BrowLift'|'Laugh';
 export const ASSETS:Record<Actor,Record<Lod,string>>={
  zayd:{eco:'/models/zayd-eco.glb',detail:'/models/zayd-detail.glb'},
  maryam:{eco:'/models/maryam-eco.glb',detail:'/models/maryam-detail.glb'},
@@ -31,7 +31,8 @@ export function animationStep(accumulator:number,delta:number,detail:boolean){
 
 // 24 fps. Frame 31 has a stable, fully open palm in the Kamil Wave clip.
 export const KAMIL_WAVE_TIME = 31/24;
-export function studioView(actor:Actor,inspect:boolean):{framing:[number,number];offset:[number,number,number];still:boolean}{
+export function studioView(actor:Actor,inspect:boolean,portrait=false):{framing:[number,number];offset:[number,number,number];still:boolean}{
+ if(actor==='zayd'&&portrait)return {framing:[.61,.60],offset:[0,-.625,0],still:false};
  if(actor==='zayd'&&inspect)return {framing:[1.36,1.04],offset:[.035,-.47,0],still:true};
  return {framing:actor==='zayd'?[1.76,2.05]:[2.5,2.22],offset:[0,0,0],still:false};
 }

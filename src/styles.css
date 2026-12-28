@@ -232,5 +232,8 @@ footer button,.studio-link{min-height:44px}.motion-option{min-height:48px}.motio
 @media (max-width:480px){.app{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.parent-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.parent-tabs button:last-child{grid-column:1/-1}.runner-controls{gap:6px;flex-wrap:wrap}.runner-controls button{padding:7px 6px;font-size:.9rem;flex:1 1 21%}.dash-modes button{flex:1 1 100%}.game-popup{padding:13px}.game-popup p{font-size:.9rem}.modal-backdrop{padding:10px}.modal{padding:20px 16px;max-height:calc(100dvh - 20px)}.header-actions{gap:5px}.parent-sheet .primary,.parent-sheet .outline{white-space:normal}.offline-card{padding:14px}}
 @media (max-height:500px) and (orientation:landscape){.runner-view,.chef-scene,.garden-scene{height:280px}.game-popup{padding:10px}.game-popup .big-emoji{font-size:30px}.game-popup p{margin:7px 0}.modal{max-height:calc(100dvh - 20px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.game-tile:hover,button:active:not(:disabled){transform:none}}
-.studio-controls .kamil-focus{min-height:46px;border-radius:14px;border:1px solid #b7d2bf;color:#16554b;background:#e5f2e5;font-weight:800;padding:8px 12px}
-.studio-controls .kamil-focus[aria-pressed=true]{color:#fff;background:#206557}
+
+.kamil-views{display:flex;align-items:stretch;gap:5px;flex-wrap:wrap}
+.kamil-views button{flex:1 1 auto;min-height:46px;border-radius:14px;border:1px solid #b7d2bf;color:#16554b;background:#e5f2e5;font-weight:800;padding:7px 9px}
+.kamil-views button[aria-pressed=true]{color:white;background:#206557}
+@media(min-width:651px) and (min-height:640px){.character-studio .studio-stage{position:sticky;top:12px}}

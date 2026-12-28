@@ -2,11 +2,11 @@
   {
     "actor": "zayd",
     "lod": "detail",
-    "bytes": 1149108,
-    "triangles": 26922,
+    "bytes": 1114100,
+    "triangles": 27296,
     "drawCalls": 2,
     "bones": 37,
-    "blendedVertices": 856,
+    "blendedVertices": 1112,
     "clips": [
       "Idle",
       "Walk",
@@ -15,10 +15,15 @@
     "morphs": [
       "Blink",
       "Smile",
-      "Surprise"
+      "Surprise",
+      "LookLeft",
+      "LookRight",
+      "BrowLift",
+      "Laugh"
     ],
     "waveRaise": 0.45,
     "anatomy": {
+      "shoulderEdges": 541,
       "digits": 10,
       "walkSamples": 48,
       "groundRange": [
@@ -30,11 +35,11 @@
   {
     "actor": "zayd",
     "lod": "eco",
-    "bytes": 797376,
-    "triangles": 17542,
+    "bytes": 764808,
+    "triangles": 17170,
     "drawCalls": 2,
     "bones": 37,
-    "blendedVertices": 678,
+    "blendedVertices": 848,
     "clips": [
       "Idle",
       "Walk",
@@ -43,10 +48,15 @@
     "morphs": [
       "Blink",
       "Smile",
-      "Surprise"
+      "Surprise",
+      "LookLeft",
+      "LookRight",
+      "BrowLift",
+      "Laugh"
     ],
     "waveRaise": 0.45,
     "anatomy": {
+      "shoulderEdges": 354,
       "digits": 10,
       "walkSamples": 48,
       "groundRange": [

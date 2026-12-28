@@ -1,4 +1,4 @@
-"""Little Muslim World • Kamil 0.9.2. Blender 4.3, -Y front, +Z up."""
+"""Little Muslim World • Kamil 0.9.3. Blender 4.3, -Y front, +Z up."""
 from math import sin,cos,exp,pi,sqrt,radians
 from mathutils import Vector as V,Quaternion
 import bpy,sys
@@ -26,7 +26,7 @@ def sample(seq,x):
     return seq[-1][1:]
 class Surface:
     def __init__(self,name):
-        self.name=name;self.vertices=[];self.faces=[];self.colors=[];self.w=[];self.keys={k:[] for k in ('Blink','Smile','Surprise')} if name=='Face' else {}
+        self.name=name;self.vertices=[];self.faces=[];self.colors=[];self.w=[];self.keys={k:[] for k in ('Blink','Smile','Surprise','LookLeft','LookRight','BrowLift','Laugh')} if name=='Face' else {}
     def grid(self,rows,col,bone,cycle=False,cap=False,flip=False,morph=None):
         start=len(self.vertices);n=len(rows[0])
         for j,row in enumerate(rows):
@@ -67,7 +67,7 @@ class Surface:
         for i,c in enumerate(self.colors):vc.data[i].color_srgb=(*c,1.)
         for f in m.polygons:f.use_smooth=True
         material=bpy.data.materials.new(m.name);material.use_nodes=True
-        nt=material.node_tree;bs=nt.nodes.get('Principled BSDF');bs.inputs['Roughness'].default_value=.64 if self.keys else .78
+        nt=material.node_tree;bs=nt.nodes.get('Principled BSDF');bs.inputs['Roughness'].default_value=.53 if self.keys else .82
         node=nt.nodes.new('ShaderNodeVertexColor');node.layer_name='Palette';nt.links.new(node.outputs['Color'],bs.inputs['Base Color'])
         m.materials.append(material)
         groups={b.name:obj.vertex_groups.new(name=b.name) for b in rig.data.bones}
@@ -81,67 +81,82 @@ class Surface:
                 for v,p in zip(key.data,points):v.co=p
         obj.parent=rig;obj.modifiers.new('Skin','ARMATURE').object=rig
         return obj
-skin='DF956C';rosy='D97B5B';hair='39211B';gold='DCAB59';teal='116052'
-profile=[(1.314,.018,.109,-.089),(1.319,.04,.126,-.057),(1.332,.068,.141,.03),(1.35,.092,.146,.072),(1.38,.12,.147,.112),(1.408,.14,.148,.142),(1.43,.147,.149,.16),(1.46,.148,.151,.174),(1.485,.15,.157,.178),(1.522,.151,.155,.175),(1.56,.146,.144,.167),(1.59,.131,.125,.149),(1.62,.1,.094,.121),(1.64,.054,.042,.07),(1.648,.004,-.008,.017)]
+skin='CD8458';rosy='D97B5B';hair='39211B';gold='DCAB59';teal='116052'
+profile=[(1.312,.018,.109,-.089),(1.319,.04,.126,-.057),(1.332,.070,.141,.03),(1.35,.096,.146,.072),(1.38,.124,.147,.112),(1.408,.14,.148,.142),(1.43,.147,.149,.16),(1.46,.148,.151,.174),(1.485,.15,.157,.178),(1.522,.151,.155,.175),(1.56,.146,.144,.167),(1.59,.131,.125,.149),(1.62,.1,.094,.121),(1.64,.054,.042,.07),(1.648,.004,-.008,.017)]
 def g(x,z,w,h):return exp(-((x/w)**2+(z/h)**2))
 def depth(x,z):
     u,d,rear=sample(profile,z);a=abs(x);t=min(1,a/u)
     base=(d+rear)*.5*sqrt(max(0,1-t*t))+(d-rear)*.5
-    return base+(.009*g(a-.086,z-1.412,.044,.031)-.005*g(a-.061,z-1.462,.041,.019)+.008*g(x,z-1.37,.067,.023)+.014*g(x,z-1.448,.016,.047)+.027*g(x,z-1.416,.020,.014)+.011*g(a-.019,z-1.412,.009,.008)+.004*g(x,z-1.333,.042,.011))*(1-t**8)
+    return base+(.012*g(a-.080,z-1.413,.044,.028)-.005*g(a-.061,z-1.462,.041,.019)+.008*g(x,z-1.37,.067,.023)+.014*g(x,z-1.448,.016,.047)+.024*g(x,z-1.416,.022,.017)+.010*g(a-.019,z-1.412,.009,.008)+.004*g(x,z-1.333,.042,.011))*(1-t**8)
 def portrait():
-    n=34 if eco else 50
+    n=32 if eco else 46
     zs=[1.314,1.319,1.325,1.332,1.34,1.35,1.36,1.37,1.38,1.393,1.4,1.405,1.41,1.415,1.42,1.426,1.433,1.445,1.46,1.473,1.485,1.504,1.522,1.56,1.59,1.62,1.64,1.648]
     def headrow(z):
         u,d,rear=sample(profile,z);row=[]
         for i in range(n+1):
             q=i*2/n-1;x=u*sin(q*pi*.5)*(.55+.45*abs(q))
             row.append((x,-depth(x,z),z))
-        for i in range(1,n//2):
-            a=2*pi*i/n;row.append((u*cos(a),.5*(rear-d+(d+rear)*sin(a)),z))
+        for i in range(1,14):
+            a=pi*i/14;row.append((u*cos(a),.5*(rear-d+(d+rear)*sin(a)),z))
         return row
     def complexion(p,i,j):
-        x,y,z=p;a=abs(x);c=tint('C78057','EB9F71',.5-y*3)
+        x,y,z=p;a=abs(x);c=tint('AB5A3D','DF9462',.5-y*3)
         if y<0:
-            c=tint(c,'E17860',.75*g(a-.094,z-1.418,.04,.024)+.45*g(x,z-1.417,.025,.017))
+            c=tint(c,'DB6A4C',.65*g(a-.094,z-1.418,.04,.024)+.45*g(x,z-1.417,.025,.017))
             c=tint(c,'B45743',.45*g(x,z-1.403,.024,.006)+.5*g(a-.06,z-1.48,.046,.022))
             c=tint(c,'B54C39',.38*g(x,z-1.369,.045,.012))
-        return tint(c,'9A5039',.52*limit((z-1.50)*15))
-    B.grid([headrow(z) for z in zs],complexion,'Head',True,True)
+            c=tint(c,'FFBF88',.44*g(x,z-1.421,.012,.009)+.25*g(a-.082,z-1.429,.032,.014)+.21*g(x,z-1.337,.029,.01))
+            c=tint(c,'A14D3B',.24*g(a-.058,z-1.452,.033,.02))
+        return tint(c,'7D3929',.48*limit((z-1.505)*18))
+    def cheeks(p,i,j,k):
+        # Smile lifts cheek pads. Laugh also lowers the chin without moving the eyes.
+        if p.y>-.035 or k not in ('Smile','Laugh','Surprise'):return p
+        x,y,z=p
+        lift=g(abs(x)-.078,z-1.410,.032,.019)*(1 if k=='Smile' else 1.5 if k=='Laugh' else 0)
+        jaw=g(x,z-1.320,.067,.022)*(.011 if k=='Laugh' else .006 if k=='Surprise' else 0)
+        return V((x,y-.003*lift,z+.0045*lift-jaw))
+    F.grid([headrow(z) for z in zs],complexion,'Head',True,True,morph=cheeks)
+    if not eco:
+        # Tiny, softly toned cheek freckles follow the same deform as the skin.
+        for x,z,r in [(-.068,1.429,.0014),(-.088,1.425,.001),(-.078,1.421,.0015),(.074,1.425,.0016),(.088,1.429,.0012),(.083,1.420,.0013)]:
+            F.ball((x,-depth(x,z)-.00045,z),(r,.001,r),'BD694B','Head',6,3,cheeks)
     for s in [-1,1]:
-        B.ball((s*.149,-.007,1.426),(.025,.021,.039),'D88967','Head',12,8)
+        B.ball((s*.149,-.007,1.426),(.025,.021,.039),'CA7754','Head',12,8)
         B.ball((s*.155,-.023,1.427),(.013,.007,.024),'BC664F','Head',10,6)
-        B.ball((s*.152,-.029,1.418),(.007,.004,.012),'EA9972','Head',8,5)
+        B.ball((s*.152,-.029,1.418),(.007,.004,.012),'DF845C','Head',8,5)
         B.ball((s*.012,-depth(.012,1.408),1.408),(.0047,.002,.0023),'884132','Head',8,4,rotate=ry(s*16))
         eye(s)
     mouth()
 def panel(fn,n,m,co,flip=False):
     F.grid([[fn(2*i/n-1,j/m,'') for i in range(n+1)] for j in range(m+1)],co,'Head',flip=flip,morph=lambda p,i,j,k:fn(2*i/n-1,j/m,k))
 def eye(s):
-    cx=.058;cz=1.457;w=.035
+    cx=.058;cz=1.458;w=.0335
     def eyept(t,f,k='',push=0):
         x=s*(cx+w*t);a=max(.002,1-t*t)**.72
-        line=cz+.004*t;lo=line-.012*a;hi=line+.020*a*(1-.14*t)
+        line=cz+.004*t;lo=line-.012*a;hi=line+.0185*a*(1-.14*t)
         if k=='Blink':lo=hi=line-.004*a
-        if k=='Smile':lo+=.002*a;hi-=.001*a
+        if k=='Smile':lo+=.0045*a;hi-=.0015*a
+        if k=='Laugh':lo=line+.005*a;hi=line+.009*a
         if k=='Surprise':lo-=.005*a;hi+=.007*a
         z=mix(lo,hi,f)
-        return V((x,-depth(x,z)-.002-.008*a*4*f*(1-f)-push,z))
-    n=14 if eco else 22
+        return V((x,-depth(x,z)-.002-(.0002 if k=="Blink" else .0068)*a*4*f*(1-f)-push,z))
+    n=12 if eco else 16
     panel(eyept,n,6,lambda p,i,j:tint('FFF4E5','B48D76',.65*(j/6)**5),s<0)
+    def glance(k):return s*{'LookLeft':-.23,'LookRight':.23}.get(k,0)
     def iris(t,f,k):
-        t=t*.469-.055
+        u=t;t=t*.49-.04+glance(k)
         a=eyept(t,0,k).z;h=eyept(t,1,k).z-a
-        dz=sqrt(max(.000001,.0164**2-((t+.055)*w)**2))
+        dz=sqrt(max(.000001,.0164**2-(u*.0164)**2))
         z=mix(max(a,cz+.003-dz),min(a+h,cz+.003+dz),f)
-        return eyept(t,limit((z-a)/max(.00001,h)),k,.00095)
+        return eyept(t,limit((z-a)/max(.00001,h)),k,-.001 if k=='Blink' else .00155)
     def iriscolor(p,i,j):
-        r=sqrt((abs(p.x)-cx+.055*w)**2+(p.z-cz-.003)**2)/.0164
+        r=sqrt((abs(p.x)-cx+.037*w)**2+(p.z-cz-.003)**2)/.0164
         c=tint('AB602D','422319',limit((p.z-cz+.01)*44))
         return tint(c,'221519',max(limit((.68-r)*12),limit((r-.84)*10)))
-    panel(iris,14 if eco else 20,10,iriscolor,s<0)
-    for u,f,r in [(-.055-s*.15,.73,.00375),(-.055+s*.14,.28,.00165)]:
+    panel(iris,12 if eco else 16,9,iriscolor,s<0)
+    for u,f,r in [(-.037-s*.15,.745,.0032),(-.037+s*.14,.28,.0014)]:
         center=eyept(u,f,'',.0019)
-        def flash(p,i,j,k):return eyept(u,f,k,.0019)+(p-center)*(.01 if k=='Blink' else 1)
+        def flash(p,i,j,k):return eyept(u+glance(k),f,k,.0019)+(p-center)*(.01 if k=='Blink' else .3 if k=='Laugh' else 1)
         F.ball(center,(r,.0017,r),'FFFEF4','Head',8,4,flash)
     for upper in [True,False]:
         def edge(t,f,k):
@@ -149,65 +164,75 @@ def eye(s):
             p.z+=a*((f if upper else 1-f)-.24)*(.0053 if upper else -.0028)
             return p
         panel(edge,n,1,'351B17' if upper else '9B513D',s<0)
+    def crease(t,f,k):
+        q=eyept(.9*t,1,k)
+        q.z+=(.008+.0016*f)*max(.01,1-t*t)**.5
+        q.y=-depth(q.x,q.z)-.0014
+        return q
+    panel(crease,n,1,lambda p,i,j:tint('9D543D','D9885C',.25+.65*j),s<0)
     def brow(t,f,k):
         x=s*(.063+t*.041);a=max(.002,1-t*t)**.42
-        z=1.493+.009*(1-t*t)-.003*t+.001*s+a*(f-.5)*.011*(1-.37*t)
-        z+={'Smile':.003,'Surprise':.013,'Blink':-.002}.get(k,0)
+        z=1.490+.009*(1-t*t)-.005*t+.002*s+a*(f-.5)*.012*(1-.37*t)
+        z+={'Smile':.003,'Surprise':.010,'Laugh':.004,'BrowLift':(.011 if s==1 else -.0015)*(1-.45*t),'Blink':-.002}.get(k,0)
         return V((x,-depth(x,z)-.003-.002*a*sin(f*pi),z))
     panel(brow,12,3,lambda p,i,j:tint('321D19','613624',j*.18),s<0)
 def mouth():
-    n=20 if eco else 32
+    n=18 if eco else 28
     def pt(t,f,k,push):
-        width,high,curve,z0={'Smile':(.050,.021,.014,1.371),'Surprise':(.024,.033,.003,1.366)}.get(k,(.043,.004,.009,1.374))
-        x=width*t;a=max(.001,1-t*t)**.85;z=z0+curve*t*t+(f-.5)*high*a+t*.0016
+        width,high,curve,z0={'Smile':(.049,.019,.014,1.372),'Laugh':(.054,.036,.016,1.369),'Surprise':(.024,.033,.003,1.366)}.get(k,(.038,.002,.006,1.374))
+        x=width*t;a=max(.001,1-t*t)**.85;z=z0+curve*t*t+(f-.5)*high*a+t*.0025
         return V((x,-depth(x,z)-.0024-push,z))
     panel(lambda t,f,k:pt(t,f,k,0),n,3,'632623')
-    panel(lambda t,f,k:pt(.84*t,.46+f*.54+.047*(1-f)*cos(6*pi*t),k,.001 if k=='Smile' else (-.007 if k=='Surprise' else .00045)),n,2,lambda p,i,j:tint('FFF4DF','E4B697',.5*j))
+    panel(lambda t,f,k:pt(.84*t,.47+f*.53+.035*(1-f)*cos(6*pi*t),k,.001 if k in ('Smile','Laugh') else (-.007 if k=='Surprise' else .0001)),n,2,lambda p,i,j:tint('FFFAE7','C48768',.18*j+.17*max(0,cos(6*pi*(2*i/n-1)))**6))
     panel(lambda t,f,k:pt(t*.69,.26*f*(1-t*t),k,.0008),n,2,'D6655D')
     for up in (True,False):
         def lip(t,f,k):
             a=max(.001,1-t*t)**.66;p=pt(t,int(up),k,.0008)
             p.z+=a*((f if up else f-1)*(.0037 if up else .006));p.y-=a*.002*sin(f*pi)
             return p
-        panel(lip,n,3,lambda p,i,j:tint('B95844' if up else 'EA8366',skin,(j/3 if up else 1-j/3)**2))
+        panel(lip,n,3,lambda p,i,j:tint('A74A38' if up else 'ED8861',skin,(j/3 if up else 1-j/3)**2))
 def haircap():
     B.stack([(1.396,0,.098,.087,.06),(1.434,0,.084,.138,.1),(1.48,0,.063,.163,.13),(1.524,0,.025,.161,.166),(1.56,0,.009,.161,.169),(1.62,0,.009,.116,.125)],'311D1A')
     def lock(points,r,guide,c):
         pts=path(points,2 if eco else 3);N=len(pts)-1
-        radii=[r*(.045+.955*sin(pi*(.1+.9*i/N))**.67)*(1-.25*i/N) for i in range(N+1)]
-        n=7 if eco else 8
+        radii=[r*(.023+.977*sin(pi*(.17+.83*i/N))**.78)*(1-.25*i/N) for i in range(N+1)]
+        n=6 if eco else (12 if guide==(0,-1,0) else 7)
         def color(v,i,j):
             a=2*pi*i/n
-            return tint(c,'945532',(.08+.32*max(0,sin(a))**2)*(.4+.6*sin(pi*j/N))*(1 if i%2==0 else .46))
+            return tint(c,'975935',(.05+.38*max(0,sin(a))**1.4)*(.32+.68*sin(pi*j/N))*(1 if i%2==0 else .4))
         B.sweep(pts,radii,color,n=n,guide=guide,flat=.74)
         if not eco and guide==(0,-1,0):
-            for delta in [-.32,.17]:
+            for delta in [-.45,.06,.47]:
                 line=[]
                 for j in range(1,len(pts)-1):
                     d=(pts[j+1]-pts[j-1]).normalized();out=(V(guide)-d*d.dot(V(guide))).normalized()
-                    line.append(pts[j]+radii[j]*(out*(.718-delta**2*.36)+d.cross(out)*delta))
-                B.sweep(line,[.0015*sin((j+.1)*pi/len(line)) for j in range(len(line))],'71432B',n=4)
-    for i in range(11 if not eco else 8):
-        a=pi*i/(10 if not eco else 7);u=cos(a);v=sin(a)
-        lock([(u*.128,.025+v*.125,1.575),(u*.146,.028+v*.143,1.51),(u*.148-.011,.045+v*.137,1.46),(u*.13-.022,.058+v*.113,1.399+.013*cos(i*1.8)),(u*.11-.019,.065+v*.09,1.414)],.052 if eco else .043,(u,v,0),'37201A')
+                    line.append(pts[j]+radii[j]*(out*(.732-delta**2*.36)+d.cross(out)*delta))
+                B.sweep(line,[.00122*sin((j+.1)*pi/len(line)) for j in range(len(line))],'774B35',n=4)
+    for i in range(9 if not eco else 8):
+        a=pi*i/(8 if not eco else 7);u=cos(a);v=sin(a)
+        lock([(u*.128,.025+v*.125,1.575),(u*.146,.028+v*.143,1.51),(u*.148-.011,.045+v*.137,1.46),(u*.125-.022,.053+v*.110,1.406+.015*cos(i*1.8)),(u*.102-.019,.054+v*.098,1.406)],.052 if eco else .050,(u,v,0),'37201A')
     for s in [-1,1]:
         for i in range(3):
             y=-.068+.049*i;z=1.548+.015*i
-            lock([(s*.128,y,z+.015),(s*.151,y-.011,z-.026),(s*.162,y+.021,z-.057),(s*.189,y+.032,z-.044)],.037,(s,0,0),'42251C')
+            lock([(s*.128,y,z+.015),(s*.151,y-.011,z-.026),(s*.163,y+.021,z-.061),(s*.175,y+.052,z-.037)],.037,(s,0,0),'42251C')
         lock([(s*.11,-.087,1.56),(s*.139,-.08,1.515),(s*.146,-.061,1.47),(s*.151,-.042,1.443)],.028,(s,-.7,0),hair)
-    for i,(x,z,a,w) in enumerate([(-.073,1.504,-.08,.03),(-.028,1.517,-.095,.028),(.029,1.525,-.106,.035),(.055,1.538,-.095,.028),(.069,1.514,.076,.031),(.105,1.519,.073,.027)]):
+    for i,(x,z,a,w) in enumerate([(-.065,1.501,-.085,.030),(-.026,1.522,-.108,.028),(.020,1.520,-.122,.033),(.043,1.534,-.092,.027),(.042,1.521,.099,.029),(.088,1.512,.074,.028)]):
         def p(f,h):return (x+a*f,-.172+.085*((x+a*f)/.16)**2,h)
-        lock([p(0,1.584),p(.18,1.56),p(.64,z+.011),p(1,z+.01),p(1.16,z+.023)],w,(0,-1,0),'39201A' if i%2 else '47271D')
+        lock([(x,p(0,0)[1]+.039,1.573),p(.21,1.55),p(.56,z+.008),p(.90,z+.006),p(1.13,z+.021)],w,(0,-1,0),'39201A' if i%2 else '47271D')
+    for s in [-1,1]:
+        lock([(s*.102,-.092,1.545),(s*.133,-.11,1.511),(s*.152,-.083,1.475),(s*.16,-.061,1.485),(s*.167,-.061,1.499)],.022,(s,-1,0),'38211B')
+        lock([(s*.072,-.121,1.547),(s*.097,-.14,1.532),(s*.132,-.118,1.503),(s*.16,-.107,1.506),(s*.17,-.102,1.521)],.022,(s,-1,0),'4D2B1D')
     def cap(p,a,i):
-        p.z+=.113*p.x-.114*(p.y-.01)
+        p.z+=.076*p.x-.136*(p.y-.01)
+        p.y-=.009*max(0,-sin(a))**2*limit((1.613-p.z)*20)
         return p
-    rings=[(1.536,.164),(1.539,.171),(1.546,.173),(1.595,.169),(1.607,.164),(1.625,.147),(1.645,.119),(1.662,.081),(1.67,.04),(1.672,.002)]
+    rings=[(1.537,.164),(1.539,.171),(1.546,.173),(1.595,.169),(1.607,.164),(1.625,.147),(1.645,.119),(1.662,.081),(1.67,.04),(1.672,.002)]
     B.stack([(z,0,.01,r,r*1.055) for z,r in rings],lambda p,i,j:tint('FFECCD','CBA578',.65 if j==0 else .1),'Head',32 if eco else 56,cap)
     def point(a,z,off=.002):
         r=sample(rings,z)[0]+off
         return cap(V((r*cos(a),.01+1.055*r*sin(a),z)),a,0)
     for z,r,c in [(1.547,.0023,'CA914D'),(1.593,.0023,'CB9147'),(1.6,.003,'FFEDCE')]:
-        B.sweep([point(2*pi*i/48,z) for i in range(49)],r,c,n=5,guide=Z)
+        B.sweep([point(2*pi*i/40,z) for i in range(41)],r,c,n=5,guide=Z)
     for i in range(24):
         a=2*pi*i/24
         def diamond(scale):return [point(a+scale*t,1.57+scale*z,.0028) for t,z in [(-.121,0),(0,-.018),(.121,0),(0,.018)]]
@@ -216,20 +241,66 @@ def haircap():
 def clothes():
     chest=lambda p,i,j:lerp('Pelvis','Chest',(p.z-.796)/.24)
     B.stack([(1.18,0,0,.069,.063),(1.268,0,0,.053,.056),(1.36,0,0,.061,.064),(1.395,0,0,.072,.08)],lambda p,i,j:tint(skin,'995436',.22+.6*j/3),'Neck')
-    sections=[(.608,.202,.154),(.614,.204,.155),(.632,.203,.154),(.69,.194,.15),(.77,.181,.14),(.85,.173,.129),(.908,.161,.117),(.965,.154,.114),(.99,.157,.116),(1.023,.157,.115),(1.115,.17,.12),(1.173,.187,.116),(1.197,.177,.106),(1.218,.12,.087),(1.231,.077,.07)]
+    lower=[(.609,.198,.151),(.616,.2,.153),(.63,.198,.152),(.69,.19,.15),(.76,.179,.14),(.823,.173,.13),(.856,.169,.125),(.871,.169,.126),(.891,.164,.121),(.913,.163,.117),(.93,.161,.116),(.953,.158,.114),(.97,.157,.116),(.993,.156,.114),(1.020,.155,.115)]
+    armhole=[(1.046,.156,.117),(1.12,.165,.120),(1.197,.147,.103)]
+    if not eco:armhole=[armhole[0],(1.069,.161,.118),armhole[1],(1.17,.159,.112),armhole[2]]
+    sections=lower+armhole+[(1.218,.117,.087),(1.231,.077,.07)]
     def hem(p,a,i):
-        d=1+.023*sin(9*a+p.z*6)*limit((1-p.z)*4)+.018*cos(6*a-p.z*6)
-        p.x*=d*(1+.095*limit((.956-p.z)*6));p.y*=d*(1+(.10+.12*abs(cos(a)))*limit((.965-p.z)*7))
-        p.z+=.021*cos(a*2)*limit((.79-p.z)*7)+.006*sin(3*a)*limit((.84-p.z)*6)
+        z=p.z
+        d=1+.028*sin(9*a+z*6)*limit((1-z)*4)+.02*cos(6*a-z*6)
+        # Bias-cut folds across the abdomen, side drape and a double hem.
+        fold=.076*sin(85*(z+.25*p.x)+.55)*exp(-((z-.912)/.081)**2)
+        d+=fold*(.25+.75*abs(sin(a)))+.016*sin(13*a+5*z)*limit((.89-z)*9)
+        p.x*=d*(1+.09*limit((.956-z)*6));p.y*=d*(1+(.10+.12*abs(cos(a)))*limit((.965-z)*7))
+        p.z+=.021*cos(a*2)*limit((.79-z)*7)+.006*sin(3*a)*limit((.84-z)*6)
+        p.z+=.019*sin(a+.8)*exp(-((z-.91)/.126)**2)
         return p
     def cloth(p,i,j):
-        c=tint('0B4B40','1B7160',.52+.21*cos(i*2*pi/Ns*9+p.z*6)+.06*sin(i*17+j*7))
-        return tint(c,'062D2C',.34 if j in (0,7) else .04)
+        a=i*2*pi/Ns
+        strength=.49+.21*cos(9*a+p.z*6)+.17*sin(79*(p.z+.22*p.x))*exp(-((p.z-.912)/.115)**2)
+        return tint('063D34','196755',strength if j else .06)
     def bodyweights(p,i,j):
         if p.z>.80:return chest(p,i,j)
         t=limit((.80-p.z)*4.3);f=limit(.5+p.x*6)
         return {'Pelvis':1-t,'UpperLeg.L':t*f,'UpperLeg.R':t*(1-f)}
+    first=len(B.vertices);faceStart=len(B.faces)
     B.stack([(z,0,0,x,y) for z,x,y in sections],cloth,bodyweights,warp=hem)
+    low=len(lower);high=low+len(armhole)-1
+    def remove_armhole(face):
+        j,i=divmod(face[0]-first,Ns);i%=Ns//2
+        return len(face)==4 and low<=j<high and (i<2 or i>=Ns//2-2)
+    B.faces[faceStart:]=[f for f in B.faces[faceStart:] if not remove_armhole(f)]
+    def connect(s,upper):
+        # Traverse each torso opening from crown toward the back.
+        def index(j,i):return first+j*Ns+((0 if s==1 else Ns//2)+i)%Ns
+        loop=[index(high,i) for i in range(2)]+[index(j,2) for j in range(high,low,-1)]+[index(low,i) for i in range(2,-2,-1)]+[index(j,-2) for j in range(low,high)]+[index(high,i) for i in (-2,-1)]
+        assert len(loop)==Nl
+        last=len(B.vertices)-Nl
+        B.faces.pop() # replace the sleeve cap with shared vertices
+        for k,v in enumerate(loop):
+            a=2*pi*k/Nl;u=cos(a);v0=sin(a);q=B.vertices[v]
+            q.x=s*(.146+.003*u-.023*v0*v0)
+            q.y=s*.082*v0
+            q.z=1.121+.079*u
+            B.w[v]=lerp('Chest',upper,.16-.095*u)
+            B.colors[v]=tint('093D34','165A4B',.53+.23*u)
+        # A rounded shoulder crown and tighter inside radius through the armpit.
+        rows=[]
+        for j in range(3):
+            row=[]
+            for i in range(Nl):
+                a=2*pi*i/Nl;u=s*cos(a)
+                if j==0: x,z,r=.195+.060*u,1.084+.054*u,.079
+                elif j==1: x,z,r=.188+.049*u,1.102+.071*u,.081
+                else: x,z,r=.170+.024*u,1.118+.078*u,.082
+                row.append((s*x,r*sin(a),z))
+            rows.append(row)
+        B.grid(rows,lambda p,i,j:tint('083F36','196452',.56+.13*cos(i*6)),lambda p,i,j:lerp('Chest',upper,[.87,.68,.44][j]-.075*s*cos(2*pi*i/Nl)),True)
+        for i in range(Nl):
+            h=(i+1)%Nl
+            B.faces.append((last+i,last+h,last+Nl+h,last+Nl+i))
+            k=(i if s==1 else i-Nl//2)%Nl
+            B.faces.append((last+3*Nl+i,last+3*Nl+h,loop[(k+1)%Nl],loop[k]))
     B.stack([(1.217,0,0,.085,.079),(1.235,0,0,.081,.077),(1.257,0,0,.077,.073),(1.261,0,0,.069,.067)],teal,'Chest')
     for z,r in [(1.253,.0775),(1.227,.083)]:
         B.sweep([(r*cos(a),.95*r*sin(a),z) for a in [j*2*pi/32 for j in range(33)]],.0025,gold,'Chest',5,Z)
@@ -248,11 +319,14 @@ def clothes():
         def sleeve(p,i,j):
             if p.z>1.154:return lerp(upper,'Chest',min((p.z-1.154)*10,limit((.224-abs(p.x))/.085)))
             return lerp(fore,upper,(p.z-.90)/.118)
-        cuff=[(.765,.279,-.033,.053),(.775,.279,-.033,.055),(.804,.275,-.029,.056),(.815,.273,-.027,.061),(.846,.269,-.025,.064),(.895,.257,-.014,.066),(.931,.251,-.006,.069),(.945,.25,-.004,.065),(.962,.248,0,.069),(.982,.242,0,.070),(1.04,.224,.001,.068),(1.13,.198,0,.074),(1.167,.177,0,.074),(1.188,.165,0,.064),(1.198,.155,0,.042)]
+        cuff=[(.765,.279,-.033,.053),(.775,.279,-.033,.055),(.804,.275,-.029,.056),(.815,.273,-.027,.061),(.839,.269,-.025,.063),(.857,.265,-.020,.059),(.883,.261,-.015,.065),(.899,.257,-.01,.064),(.917,.254,-.009,.06),(.934,.25,-.006,.068),(.949,.248,-.004,.062),(.965,.245,0,.069),(.989,.239,0,.067),(1.030,.219,.001,.068)]
         def fold(p,a,j):
-            p.z+=.006*cos(a*2+j)*(.1 if j<3 or j>10 else 1)
+            t=limit((p.z-.800)*24)*limit((1.05-p.z)*14)
+            p.z+=t*(.009*sin(a*2+j*.6)+.008*cos(a))+.02*s*cos(a)*limit((p.z-.985)*24)
+            p.y+=t*.004*sin(3*a+.6*j)
             return p
-        B.stack([(z,s*x,y,r*.96,r*1.06) for z,x,y,r in cuff],lambda p,i,j:tint('0E4A41','1C7260',.57+.14*cos(i*2+j)-(.32 if j in [0,2,7] else 0)),sleeve,Nl,fold)
+        B.stack([(z,s*x,y,r*.96,r*1.06) for z,x,y,r in cuff],lambda p,i,j:tint('073A32','196958',.57+.12*cos(i*2+j)-(.31 if j in [0,2,5,8,10] else 0)),sleeve,Nl,fold)
+        connect(s,upper)
         for z,r in [(.774,.055),(.796,.056)]:
             B.sweep([(s*(.279-(z-.775)*.13)+r*cos(a),-.032+r*1.09*sin(a),z) for a in [j*2*pi/24 for j in range(25)]],.0024,gold,fore,5,Z)
         if not eco:
@@ -361,9 +435,37 @@ def animate(rig):
         track=rig.animation_data.nla_tracks.new();track.name=name;strip=track.strips.new(name,1,action);strip.name=name
         rig.animation_data.action=None;track.mute=True
     pose(rig,'Rest');bpy.context.scene.frame_set(1)
+def pack_weights(file):
+    """glTF 2.0 normalized UNSIGNED_SHORT weights. Preserve each vertex sum exactly."""
+    import json,struct
+    src=file.read_bytes()
+    jlen=struct.unpack_from('<I',src,12)[0]
+    doc=json.loads(src[20:20+jlen])
+    blob=src[28+jlen:];packed=bytearray();skinViews=set()
+    for mesh in doc['meshes']:
+        for prim in mesh['primitives']:
+            acc=doc['accessors'][prim['attributes']['WEIGHTS_0']]
+            assert acc['componentType']==5126 and not acc.get('byteOffset',0)
+            acc.update(componentType=5123,normalized=True)
+            skinViews.add(acc['bufferView'])
+    for i,v in enumerate(doc['bufferViews']):
+        offset=v.get('byteOffset',0);buf=blob[offset:offset+v['byteLength']]
+        if i in skinViews:
+            assert not v.get('byteStride')
+            new=bytearray()
+            for vec in struct.iter_unpack('<4f',buf):
+                w=[round(x*65535) for x in vec]
+                w[w.index(max(w))]+=65535-sum(w)
+                new.extend(struct.pack('<4H',*w))
+            buf=new
+        v.update(byteOffset=len(packed),byteLength=len(buf))
+        packed.extend(buf);packed.extend(bytes(-len(packed)%4))
+    doc['buffers'][0]['byteLength']=len(packed)
+    js=json.dumps(doc,separators=(',',':')).encode();js+=b' '*(-len(js)%4)
+    file.write_bytes(struct.pack('<4sIII4s',b'glTF',2,28+len(js)+len(packed),len(js),b'JSON')+js+struct.pack('<II',len(packed),0x004E4942)+packed)
 for eco in [False,True]:
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    Ns=20 if eco else 26;Nl=12 if eco else 16
+    Ns=20 if eco else 28;Nl=12 if eco else 16
     B=Surface('Body');F=Surface('Face')
     rig=armature();portrait();haircap();clothes()
     body=B.make(rig);face=F.make(rig)
@@ -374,5 +476,6 @@ for eco in [False,True]:
     if not eco:bpy.ops.wm.save_as_mainfile(filepath=str(root/'models/zayd.blend'))
     for tr in rig.animation_data.nla_tracks:tr.mute=False
     out=root/'public/models'/('zayd-'+('eco' if eco else 'detail')+'.glb')
-    bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',use_selection=True,export_yup=True,export_animations=True,export_animation_mode='NLA_TRACKS',export_frame_range=False,export_force_sampling=True,export_skins=True,export_morph=True,export_morph_normal=False,export_morph_tangent=False,export_materials='EXPORT',export_vertex_color='MATERIAL',export_texcoords=False,export_normals=True)
+    bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',use_selection=True,export_yup=True,export_animations=True,export_animation_mode='NLA_TRACKS',export_frame_range=False,export_force_sampling=True,export_skins=True,export_morph=True,export_try_sparse_sk=True,export_morph_normal=False,export_morph_tangent=False,export_materials='EXPORT',export_vertex_color='MATERIAL',export_texcoords=False,export_normals=True)
+    pack_weights(out)
     print(out,out.stat().st_size,sum(len(p.vertices)-2 for o in (body,face) for p in o.data.polygons))

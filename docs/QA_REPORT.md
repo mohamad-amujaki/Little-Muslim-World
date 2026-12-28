@@ -1,3 +1,11 @@
+# v0.9.3 • 28 December 2026
+
+Kamil has four new facial controls, a timed gaze and blink cycle, a close-up studio camera and a still smile with reduced motion. The GLBs use tinted skin, tapered curls, continuous shoulder geometry and sculpted tunic folds. The original zayd save ID, asset paths, 37 joints and three body clips remain. Open art/kamil/index.html after extraction for the comparison and video.
+
+Bun 1.5.0 with frozen dependencies. Vitest passed 157 tests across 10 files including animation logic and bilingual Studio controls with a mocked 3D canvas. TypeScript and Vite built successfully. Three.js remains above Vite’s 500 kB chunk warning threshold. PWA shell integrity passed for 23 files (9,727,363 bytes), revision 19ccbdbc8a93b91048b5. Standalone HTML was rebuilt. Art references and gallery links passed validation.
+
+CPU checks passed for six actor and two environment GLBs. Kamil Detail and Eco have seven facial morphs, ten digits and two primitives each. Shoulder checks covered 541 and 354 edges respectively. Both Walk clips were sampled 48 times. See docs/ASSET_METRICS_V03.json. Blender reopened the editable source. Still images use reimported models and the movie uses CPU rendering. Live WebGL, accessory clearance, physical hardware, offline cold launch and frame rates remain unverified.
+
 # v0.9.2 • 28 December 2026
 
 Bun 1.5.0 installed frozen dependencies. 150 Vitest tests passed across 9 files. TypeScript and Vite built the app. Vite still warns about the Three.js chunk over 500 kB. The offline shell passed integrity checks with 23 files and 9,783,429 bytes. Revision 233344ec9cf418a930c6. Standalone HTML rebuilt, JS syntax checked and embedded Kamil GLBs plus portrait compared to source. Art validation passed.

@@ -27,6 +27,7 @@
 | A01 | Done | Art bible v0.9.1 and Kamil identity | Ten plates, PDF, Blender board, palette, bilingual display and save compatibility |
 | A02 | Done (prototype) | Kamil anatomy | Two GLBs, editable rig, portrait, pose inspection and ten-digit checks. See art/kamil/README.md |
 | A03 | Open | Kamil device review | Check garments, hands, satchel, Eco versus Detail, 64/128 px readability and motion on touch devices |
+| A04 | Done (prototype) | Kamil v0.9.3 | Seven facial controls, close-up camera, hair, skin, joined shoulders, tunic folds and offline comparison gallery |
 
 ## 20 hours
 0–2 read and test; 2–5 setup/architecture; 5–8 scene and camera; 8–11 game logic; 11–14 UX and accessibility; 14–17 data/rewards and localization; 17–20 QA/deployment. Timebox, learn only what blocks the next increment.

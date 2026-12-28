@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamil • Studi karakter 0.9.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf5ea;color:#193c33;font:16px/1.55 system-ui,sans-serif}
+main,header{max-width:1080px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b7c6b5}
+header b{font-family:Georgia,serif}small,summary,b.label{letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;font-weight:750}
+a{color:#126254}h1,h2{font:normal 2.5rem/1.05 Georgia,serif;margin:.35em 0}h1{font-size:clamp(3.4rem,8vw,6rem)}
+p{max-width:68ch}section{padding:22px 0 36px}section+section{border-top:1px solid #c6cbbb}
+.hero,.duo,.grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+video,img{display:block;max-width:100%;width:100%;border-radius:20px}video{background:#e4d7be;aspect-ratio:1}figure{margin:0}
+.left small{color:#a25228}.pill{display:inline-block;border-radius:24px;background:#184e43;color:#fff;padding:12px 22px;text-decoration:none}
+figcaption{padding:10px 0;font-size:.91rem}figcaption b{color:#15584c}
+button{padding:12px 16px;min-height:44px;border-radius:22px;border:1px solid #9cafa2;font:inherit;cursor:pointer;background:transparent;color:inherit}
+button[aria-pressed=true]{background:#184e43;color:white}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.grid{grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:680px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.duo{gap:8px}main,header{padding:16px}h2{font-size:1.9rem}header{font-size:.9rem}button{padding:9px 12px}img{border-radius:12px}}
+</style></head>
+<body><header><b>✦ &nbsp; Little Muslim World</b><small>Studio &nbsp; 0.9.3</small></header>
+<main>
+<section class="hero"><div class="left"><small>01 &nbsp; / &nbsp; Sahabat desa</small><h1>Kamil</h1>
+<p>Perhatikan bagaimana Kamil melirik, menaikkan alis, lalu tersenyum saat menyapa. Putar video untuk melihat perubahan wajahnya.</p>
+<p><a class="pill" href="../../preview/Little-Muslim-World-Playable-v0.9.3.html">Buka game &nbsp; →</a></p>
+<p>Di game, pilih <b>Kenali semua sahabat → Kamil → Wajah</b>. Biarkan ekspresi pada Auto untuk melihat rangkaian gerak.</p></div>
+<video controls playsinline muted loop preload="none" aria-label="Uji ekspresi Kamil" poster="bust-wave.png" src="Kamil-v0.9.3.mp4"></video></section>
+<section><small>02 &nbsp; / &nbsp; Studi model</small><h2>Bandingkan dua versi</h2>
+<p>Periksa sambungan bahu saat lengan naik, lengkung pipi saat tersenyum, dan lipatan tunik di siku dan pinggang.</p>
+<div class="bar"><button aria-pressed="true" data-pose="hero">Melambai</button><button aria-pressed="false" data-pose="face-three">Wajah ¾</button><button aria-pressed="false" data-pose="front">Berdiri</button></div>
+<div class="duo"><figure><img id="old" src="before/hero.png" alt="Kamil versi awal"><figcaption>Versi 0.9.2</figcaption></figure><figure><img id="fresh" src="hero.png" alt="Kamil versi baru"><figcaption><b>Versi 0.9.3</b></figcaption></figure></div></section>
+<section><small>03 &nbsp; / &nbsp; Ekspresi</small><h2>Gerak mata dan pipi</h2>
+<div class="grid">
+<figure><img src="face-brow.png" alt="Alis kanan dan kiri berbeda tinggi"><figcaption>Penasaran</figcaption></figure>
+<figure><img src="face-left.png" alt="Kedua mata melirik"><figcaption>Melirik</figcaption></figure>
+<figure><img src="face-blink.png" alt="Kelopak menutup"><figcaption>Berkedip</figcaption></figure>
+<figure><img src="face-laugh.png" alt="Pipi naik dan dagu turun"><figcaption>Tertawa</figcaption></figure></div>
+<p>Gambar berasal dari GLB yang dirender dengan Blender. Video menggunakan mesh dan pengendali ekspresi game dengan pencahayaan terpisah. Tampilan di browser dapat berbeda.</p>
+<a href="concept.png">Lihat gambar konsep</a> &nbsp; · &nbsp; <a href="eco-wave.png">Periksa model Eco</a> &nbsp; · &nbsp; <a href="walk-1.png">Periksa langkah</a></section></main>
+<script>
+const buttons=document.querySelectorAll('button[data-pose]');
+for(const b of buttons)b.onclick=()=>{
+ const name=b.dataset.pose+'.png';
+ document.getElementById('old').src='before/'+name;
+ document.getElementById('fresh').src=name;
+ for(const a of buttons)a.setAttribute('aria-pressed',String(a===b));
+};
+</script></body></html>

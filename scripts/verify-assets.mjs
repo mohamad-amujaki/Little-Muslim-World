@@ -31,7 +31,7 @@ for(const actor of ['zayd','maryam','noor']){
   const face=motion.getObjectsByProperty('isSkinnedMesh',true).find(x=>x.morphTargetDictionary);
   const siblingFace=sibling.getObjectsByProperty('isSkinnedMesh',true).find(x=>x.morphTargetDictionary);
   assert.ok(face&&siblingFace);
-  for(const name of ['Blink','Smile','Surprise']){
+  for(const name of (actor==='zayd'?['Blink','Smile','Surprise','LookLeft','LookRight','BrowLift','Laugh']:['Blink','Smile','Surprise'])){
    const k=face.morphTargetDictionary[name];assert.ok(Number.isInteger(k));
    const attr=face.geometry.morphAttributes.position[k];let i=-1;for(let ix=0;ix<attr.count;ix++){if(Math.abs(attr.getX(ix))+Math.abs(attr.getY(ix))+Math.abs(attr.getZ(ix))>.002){i=ix;break}}
    assert.ok(i>=0,`${name} actually changes vertices`);

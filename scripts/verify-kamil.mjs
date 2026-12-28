@@ -53,5 +53,35 @@ export function verifyKamil(scene,animations){
  const min=Math.min(...ground),max=Math.max(...ground);
  console.log('Kamil ground envelope',min,max);
  assert.ok(min>-.008&&max<.012,'Foot contact during Walk');
- return {digits:fingers.length,walkSamples:ground.length,groundRange:[min,max].map(v=>+v.toFixed(5))};
+ return {shoulderEdges:tunicGeometry(body),digits:fingers.length,walkSamples:ground.length,groundRange:[min,max].map(v=>+v.toFixed(5))};
+}
+
+// A single garment island must connect each cuff to the torso. The sleeve seam
+// must have exactly two incident faces with opposite edge directions.
+function tunicGeometry(mesh){
+ const {index,attributes:{position:p}}=mesh.geometry;
+ const parent=Array.from({length:p.count},(_,i)=>i);
+ function find(i){while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
+ const edges=new Map();
+ for(let j=0;j<index.count;j+=3){
+  for(let k=0;k<3;k++){
+   const a=index.getX(j+k),b=index.getX(j+(k+1)%3);
+   parent[find(a)]=find(b);
+   const x=Math.abs((p.getX(a)+p.getX(b))*0.5),y=(p.getY(a)+p.getY(b))*0.5;
+   if(x<.094||x>.285||y<1.027||y>1.207)continue;
+   const key=[Math.min(a,b),Math.max(a,b)].join(':');
+   const directed=edges.get(key)||[0,0];
+   directed[+(a<b)]++;edges.set(key,directed);
+  }
+ }
+ const spans=new Map();
+ for(let i=0;i<p.count;i++){
+  const key=find(i),a=spans.get(key)||[0,0,0];
+  a[0]=Math.min(a[0],p.getX(i));a[1]=Math.max(a[1],p.getX(i));a[2]=Math.max(a[2],p.getY(i));
+  spans.set(key,a);
+ }
+ assert.ok([...spans.values()].some(([l,r,h])=>l<-.31&&r>.31&&h>1.21),'Both sleeves must join the trunk');
+ assert.ok(edges.size>100);
+ for(const [key,[a,b]] of edges)assert.ok(a===1&&b===1,'Open or reversed shoulder edge '+key);
+ return edges.size;
 }
