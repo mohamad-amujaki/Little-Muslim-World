@@ -1,13 +1,15 @@
 import {readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {workerSource} from './pwa-worker.mjs';
+// Hosting configuration read by Cloudflare; never served, so it must not be precached.
+const HOST_CONFIG=new Set(['_headers','_redirects']);
 export async function buildShell(base='dist'){
  const files=[];
  async function walk(dir=''){
   for(const f of await readdir(base+'/'+dir,{withFileTypes:true})){
    const p=dir+f.name;
    if(f.isDirectory())await walk(p+'/');
-   else if(p!=='sw.js'&&p!=='pwa-meta.json')files.push('/'+p);
+   else if(p!=='sw.js'&&p!=='pwa-meta.json'&&!HOST_CONFIG.has(p))files.push('/'+p);
   }
  }
  await walk();files.sort();
