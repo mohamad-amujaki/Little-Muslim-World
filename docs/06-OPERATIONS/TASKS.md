@@ -36,7 +36,7 @@
 
 | A09 | Done (prototype) / P0 device QA | V0.9.8 cinematic onboarding & local analytics | 3-step optional Noor tour, adaptive Auto, 42-counter local schema, reviewed export/snapshot, isolated sample; real practice/storage tests pending |
 | P24 | P0 | Creator Studio privacy and real-device review | Actual iPhone/Android/iPad/laptop supervised playtest, consent/privacy review, verify zero normal counts, stop, export JSON/CSV, IndexedDB denied storage, no upload |
-| D01 | P0 | Hosting Cloudflare di game-edukatif-anak.my.id | Konfigurasi siap dan lolos uji lokal; deploy dan smoke test situs live belum dilakukan. Lihat DEPLOY_CLOUDFLARE.md |
+| D01 | P0 | Hosting Cloudflare di game-edukatif-anak.my.id | Live sejak 28 Desember 2026 dan lolos smoke test. Masih terbuka: Always Use HTTPS, uji perangkat fisik dan review P23/P24. Lihat DEPLOY_CLOUDFLARE.md |
 
 ## 20 hours
 0–2 read and test; 2–5 setup/architecture; 5–8 scene and camera; 8–11 game logic; 11–14 UX and accessibility; 14–17 data/rewards and localization; 17–20 QA/deployment. Timebox, learn only what blocks the next increment.
