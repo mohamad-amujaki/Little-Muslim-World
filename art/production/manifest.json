@@ -1,0 +1,92 @@
+{
+  "version": "0.9.1",
+  "actors": [
+    {
+      "name": "Kamil",
+      "actorId": "zayd",
+      "frame": 2
+    },
+    {
+      "name": "Maryam",
+      "actorId": "maryam",
+      "frame": 3
+    },
+    {
+      "name": "Noor",
+      "actorId": "noor",
+      "frame": 4
+    }
+  ],
+  "plates": [
+    {
+      "frame": 1,
+      "file": "plates/00-master.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "40d177299825690208a8b4c1c7d2903d3b897579517b1fdd6e957fab8a59f64b"
+    },
+    {
+      "frame": 2,
+      "file": "plates/01-kamil.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2b297958a6ec09f5140f0942b330d72b37c0de28cc5162dbdc1d937152191665"
+    },
+    {
+      "frame": 3,
+      "file": "plates/02-maryam.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ea9341dadac5648bc71f861a420f4a179d7119b90707d78d8e1ab2a4472324b5"
+    },
+    {
+      "frame": 4,
+      "file": "plates/03-noor.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ca666006e05263b38630f0c55dd7e8cba5a6d91e11abea81443a11e390e63ef7"
+    },
+    {
+      "frame": 5,
+      "file": "plates/04-faces.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "fbf0450c8ecda2b645372d7e33040269b9a97d8ecb314527b059416395a317df"
+    },
+    {
+      "frame": 6,
+      "file": "plates/05-motion.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "fef550331efdc60dbb099960d3d079831bdd064e268220b43d8a0cd305ffa7bf"
+    },
+    {
+      "frame": 7,
+      "file": "plates/06-props.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "12a77773a4682a860c13892628680b75b80701694c8ab28d9daa575fe4aec37e"
+    },
+    {
+      "frame": 8,
+      "file": "plates/07-landmarks.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "36f1437ddc3879560de9266c01a938965ed81a5a39636074abc430768652bfe0"
+    },
+    {
+      "frame": 9,
+      "file": "plates/08-village-day.webp",
+      "width": 1440,
+      "height": 810,
+      "sha256": "da7a4d29713071236c4e58d1d46c23b1e1374b0336f2d1b4753b2cd71043313c"
+    },
+    {
+      "frame": 10,
+      "file": "plates/09-village-night.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4c697854c194d7590c7827efd29b3827307f305876b91528702bbfe7e1dda13f"
+    }
+  ]
+}

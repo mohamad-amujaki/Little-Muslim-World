@@ -261,5 +261,8 @@ def export(name,eco):
         for t in rig.animation_data.nla_tracks:t.mute=True
         pose(rig,{})
         render(name,rig,body,face)
-for name in (['zayd','maryam','noor'] if not args.only else [args.only]):
+# Keep the historic generator available, but never overwrite Kamil with the old rig.
+if args.only=='zayd':
+    raise SystemExit('For Kamil run blender -b --python-exit-code 1 -P tools/kamil.py from the project root.')
+for name in (['maryam','noor'] if not args.only else [args.only]):
     for eco in [False,True]:export(name,eco)

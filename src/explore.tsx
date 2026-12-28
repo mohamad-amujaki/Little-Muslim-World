@@ -4,7 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {Mesh,Vector3} from 'three';
 import {SceneCanvas,useRenderSettings} from './scene';
 import {PremiumActor} from './premium';
-import {PORTRAITS,type Actor} from './rig';
+import {ACTOR_NAMES,PORTRAITS,type Actor} from './rig';
 import {bounds,spawn,places,obstacles,move,follow,nearestPlace,findRoute,distance,type Point,type Place} from './navigation';
 import {useGame,type Game,type Lang} from './state';
 import {VillagePersonalDecor,MapPersonalDecor,PortraitLook} from './personalization-art';
@@ -89,7 +89,7 @@ export function Explore({lang,avatar,motion,webgl,quality,blocked,position,onPla
  function routeTo(p:Point){if(!active)return;input.current.clear();touch.current.clear();const r=findRoute(state.current.point,p);state.current={...state.current,route:r};publish();setStatus(r.length?'route':'blocked')}
  function choose(p:Place){routeTo(p)}
  function reset(){cancelInput();state.current={point:{...spawn},route:[],moving:false,facing:Math.PI};publish();setStatus('')}
- const near=nearestPlace(s.point);const speaker=dialog?.id==='friend'?(avatar==='zayd'?'Maryam':'Zayd'):dialog?.id==='noor'?'Noor':dialog?(lang==='id'?dialog.idn:dialog.en):'';
+ const near=nearestPlace(s.point);const speaker=dialog?.id==='friend'?ACTOR_NAMES[avatar==='zayd'?'maryam':'zayd']:dialog?.id==='noor'?'Noor':dialog?(lang==='id'?dialog.idn:dialog.en):'';
  const map=<MapView s={s} avatar={avatar} lang={lang} route={routeTo} choose={choose} displayed={quests.displayed} personalization={personalization}/>;
  const dialogQuest=dialog&&isQuest(dialog.id)?questById(dialog.id):null;
  const pad=(k:string,label:string,symbol:string)=><button type="button" aria-label={label} className={'pad-key '+k} onPointerDown={e=>{if(!active)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);touch.current.set(e.pointerId,keys[k]);state.current.route=[];setStatus('')}} onPointerUp={e=>touch.current.delete(e.pointerId)} onPointerCancel={e=>touch.current.delete(e.pointerId)} onLostPointerCapture={e=>touch.current.delete(e.pointerId)} onClick={e=>{if(e.detail===0&&active){state.current={...state.current,point:move(state.current.point,keys[k],.12),route:[],facing:Math.atan2(keys[k].x,keys[k].z)};publish()}}}>{symbol}</button>;

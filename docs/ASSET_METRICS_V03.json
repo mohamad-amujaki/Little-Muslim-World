@@ -2,11 +2,11 @@
   {
     "actor": "zayd",
     "lod": "detail",
-    "bytes": 876616,
-    "triangles": 20808,
+    "bytes": 1149108,
+    "triangles": 26922,
     "drawCalls": 2,
-    "bones": 17,
-    "blendedVertices": 240,
+    "bones": 37,
+    "blendedVertices": 856,
     "clips": [
       "Idle",
       "Walk",
@@ -17,16 +17,24 @@
       "Smile",
       "Surprise"
     ],
-    "waveRaise": 0.69
+    "waveRaise": 0.45,
+    "anatomy": {
+      "digits": 10,
+      "walkSamples": 48,
+      "groundRange": [
+        0.00222,
+        0.00322
+      ]
+    }
   },
   {
     "actor": "zayd",
     "lod": "eco",
-    "bytes": 517184,
-    "triangles": 11396,
+    "bytes": 797376,
+    "triangles": 17542,
     "drawCalls": 2,
-    "bones": 17,
-    "blendedVertices": 140,
+    "bones": 37,
+    "blendedVertices": 678,
     "clips": [
       "Idle",
       "Walk",
@@ -37,7 +45,15 @@
       "Smile",
       "Surprise"
     ],
-    "waveRaise": 0.69
+    "waveRaise": 0.45,
+    "anatomy": {
+      "digits": 10,
+      "walkSamples": 48,
+      "groundRange": [
+        0.00222,
+        0.00322
+      ]
+    }
   },
   {
     "actor": "maryam",

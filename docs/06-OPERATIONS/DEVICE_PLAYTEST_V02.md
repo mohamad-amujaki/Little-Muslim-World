@@ -10,7 +10,7 @@ On laptop open root, bun install --frozen-lockfile, bun run dev. For private Wi-
 | iPad Safari | Portrait, landscape | Auto/Detail | | |
 | Laptop Chrome/Edge/Safari | Windowed/full | Auto/Detail | | |
 ## Acceptance sequence (each device)
-1. Hub: architecture/characters within frame, readable labels; swap Zayd/Maryam, check Noor and wave. Reload keeps choice. If illustrated view, record it (illustration differs from procedural geometry).
+1. Hub: architecture/characters within frame, readable labels; swap Kamil/Maryam, check Noor and wave. Reload keeps choice. If illustrated view, record it (illustration differs from procedural geometry).
 2. Dash: start, left/middle/right, swipe horizontally; vertical scroll must not change lane. Laptop: arrows and 1–3. Open settings and background the tab; confirm pause. Resume, finish 12 rounds, collect once. Test both age groups.
 3. Chef: wrong ingredient gives gentle retry; step unchanged. Complete 4-step and 7-step recipes, reward once. Check fruit positions, animation, visible controls.
 4. Garden: add and undo, 5-star charge/refund, max five, reload save, insufficient-star behavior.

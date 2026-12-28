@@ -1,4 +1,9 @@
-# Sprint prompts — Bun Edition v0.9
+# Sprint prompts — Bun Edition v0.9.2
+
+## Kamil • v0.9.2
+
+A02 is implemented in the prototype. Start with `art/kamil/README.md` and `art/kamil/concept.png` from the root. The updated Kamil uses 37 joints, including two per digit. Maryam retains 17, Noor 2. Retain the zayd ID, save compatibility and both GLB URLs. Use tools/kamil.py and tools/render_kamil.py for Kamil. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 real-device validation remains open. Earlier instructions for A02 or the 17-joint Kamil rig are historical.
+
 For every implementation prompt: use the existing Bun-managed dependencies, bun.lock and Node-compatible tooling; run `bun run build` and `bun run test` (Vitest) when relevant. Do not use the native Bun test runner.
 ## P01 — mobile and 3D polish
 Act as technical artist. Improve orthographic diorama framing at 360–430px, soft shadow performance and pointer hit targets. Preserve accessible HTML tiles and 2D fallback. Test both rendering modes, not just screenshots. Only touch scene, related CSS and tests. Keep bundled assets local.

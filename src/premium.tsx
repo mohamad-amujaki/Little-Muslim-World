@@ -3,7 +3,7 @@ import {useFrame,useLoader,useThree,createPortal} from '@react-three/fiber';
 import {AnimationMixer,Mesh,SkinnedMesh,type Object3D,type AnimationAction} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {ASSETS,animationStep,faceWeights,lodFor,type Actor,type Clip,type Expression} from './rig';
+import {KAMIL_WAVE_TIME,ASSETS,animationStep,faceWeights,lodFor,type Actor,type Clip,type Expression} from './rig';
 import {useRenderSettings} from './scene';
 import {Wearable} from './personalization-art';
 import type {Look} from './progression';
@@ -14,7 +14,7 @@ class AssetBoundary extends React.Component<{children:ReactNode;fallback:ReactNo
  static getDerivedStateFromError(){return {failed:true}}
  render(){return this.state.failed?this.props.fallback:this.props.children}
 }
-function Rigged({actor,url,clip,expression,motion=false,look}:{actor:Actor;url:string;clip:Clip;expression:Expression;motion?:boolean;look?:Look}){
+function Rigged({actor,url,clip,expression,motion=false,look,holdWave=false}:{actor:Actor;url:string;clip:Clip;expression:Expression;motion?:boolean;holdWave?:boolean;look?:Look}){
  const gltf=useLoader(GLTFLoader,url);
  // Share immutable geometry + material. Clone skeleton, pose and morph state per actor.
  const model=useMemo(()=>clone(gltf.scene),[gltf.scene]);
@@ -24,7 +24,7 @@ function Rigged({actor,url,clip,expression,motion=false,look}:{actor:Actor;url:s
  const faceMeshes=useMemo(()=>{const meshes:Mesh[]=[];model.traverse(o=>{if(o instanceof Mesh&&o.morphTargetDictionary&&o.morphTargetInfluences)meshes.push(o)});return meshes},[model]);
  const phase=actor==='maryam'?1.35:actor==='noor'?2.1:.15;
  function updateFace(t:number){
-  const w=faceWeights(t,expression,motion,phase);
+  const w=faceWeights(t,holdWave&&expression==='Auto'?'Smile':expression,motion,phase);
   for(const m of faceMeshes)for(const [name,value] of Object.entries(w)){
    const i=m.morphTargetDictionary?.[name];if(i!==undefined&&m.morphTargetInfluences)m.morphTargetInfluences[i]=value;
   }
@@ -34,8 +34,14 @@ function Rigged({actor,url,clip,expression,motion=false,look}:{actor:Actor;url:s
   invalidate();
  },[model,settings.detail,invalidate]);
  useEffect(()=>{
-  if(motion){mixer.stopAllAction();current.current=null;mixer.setTime(0);model.traverse(n=>{if(n instanceof SkinnedMesh)n.pose()});}
+  if(holdWave){
+   mixer.stopAllAction();current.current=null;
+   const wave=gltf.animations.find(a=>a.name==='Wave');
+   if(wave){mixer.clipAction(wave).reset().play();mixer.setTime(KAMIL_WAVE_TIME)}
+  }
+  else if(motion){mixer.stopAllAction();current.current=null;mixer.setTime(0);model.traverse(n=>{if(n instanceof SkinnedMesh)n.pose()});}
   else{
+   if(!current.current)mixer.stopAllAction();
    const nextClip=gltf.animations.find(a=>a.name===clip)||gltf.animations.find(a=>a.name==='Idle');
    if(nextClip){const next=mixer.clipAction(nextClip);if(current.current!==next){
     const prior=current.current;prior?.fadeOut(.16);next.reset().setEffectiveWeight(1).play();if(prior)next.fadeIn(.16);current.current=next;
@@ -43,18 +49,18 @@ function Rigged({actor,url,clip,expression,motion=false,look}:{actor:Actor;url:s
    mixer.update(0);
   }
   updateFace(time.current);invalidate();
- },[clip,motion,mixer,gltf.animations,expression,invalidate]);
+ },[holdWave,clip,motion,mixer,gltf.animations,expression,invalidate]);
  useEffect(()=>()=>{mixer.stopAllAction();mixer.uncacheRoot(model);const skeletons=new Set(model.getObjectsByProperty('isSkinnedMesh',true).map(n=>(n as SkinnedMesh).skeleton));skeletons.forEach(s=>s.dispose())},[mixer,model]);
  useFrame((_,delta)=>{
-  if(motion||!settings.active)return;
+  if(motion||holdWave||!settings.active)return;
   const {step,remaining}=animationStep(accumulator.current,delta,settings.detail);accumulator.current=remaining;
   if(!step)return;
   mixer.update(step);time.current+=step;updateFace(time.current);
  });
  const chest=model.getObjectByName('Chest');
- return <><primitive object={model} dispose={null}/>{look&&chest&&createPortal(<Wearable look={look}/>,chest)}</>;
+ return <><primitive object={model} dispose={null}/>{look&&chest&&createPortal(actor==='zayd'?<group scale={.76} position={look.accessory==='badge'?[-.012,.028,-.044]:[.01,-.008,.004]}><Wearable look={look}/></group>:<Wearable look={look}/>,chest)}</>;
 }
-export function PremiumActor({actor,clip='Idle',expression='Auto',motion=false,p=[0,0,0],scale=1,rotation=0,fallback=null,loadingFallback,look}:{actor:Actor;clip?:Clip;expression?:Expression;motion?:boolean;p?:P;scale?:number;rotation?:number;fallback?:ReactNode;loadingFallback?:ReactNode;look?:Look}){
+export function PremiumActor({actor,clip='Idle',expression='Auto',motion=false,p=[0,0,0],scale=1,rotation=0,holdWave=false,fallback=null,loadingFallback,look}:{actor:Actor;clip?:Clip;expression?:Expression;motion?:boolean;holdWave?:boolean;p?:P;scale?:number;rotation?:number;fallback?:ReactNode;loadingFallback?:ReactNode;look?:Look}){
  const {detail}=useRenderSettings();const url=ASSETS[actor][lodFor(detail)];
- return <AssetBoundary key={actor+url.length+lodFor(detail)} fallback={fallback}><Suspense fallback={loadingFallback??fallback}><group position={p} rotation={[0,rotation,0]} scale={scale}><Rigged actor={actor} url={url} clip={clip} expression={expression} motion={motion} look={look}/></group></Suspense></AssetBoundary>
+ return <AssetBoundary key={actor+url.length+lodFor(detail)} fallback={fallback}><Suspense fallback={loadingFallback??fallback}><group position={p} rotation={[0,rotation,0]} scale={scale}><Rigged actor={actor} url={url} clip={clip} expression={expression} motion={motion} holdWave={holdWave} look={look}/></group></Suspense></AssetBoundary>
 }

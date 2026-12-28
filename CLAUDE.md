@@ -1,5 +1,9 @@
 # CLAUDE.md — Claude Code entry point
 
+## Kamil • v0.9.2
+
+A02 is implemented in the prototype. Start with `art/kamil/README.md` and `art/kamil/concept.png` from the root. The updated Kamil uses 37 joints, including two per digit. Maryam retains 17, Noor 2. Retain the zayd ID, save compatibility and both GLB URLs. Use tools/kamil.py and tools/render_kamil.py for Kamil. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 real-device validation remains open. Earlier instructions for A02 or the 17-joint Kamil rig are historical.
+
 Read root `AGENTS.md` for canonical engineering and safety rules. Read the documentation listed there using exact relative paths. Use the existing source and `bun.lock` (Bun 1.5.0 validated, declared in package.json); do not create a separate application.
 
 As builder, execute only one accepted bounded task from `docs/06-OPERATIONS/TASKS.md`, run actual checks, and report changed files and limitations. As independent reviewer, inspect actual source and reproduce defects; avoid rewriting working features.
@@ -8,7 +12,7 @@ Run `bun install --frozen-lockfile`, `bun run build` and `bun run test` (Vitest)
 
 Start with `docs/05-PROMPTS/START_HERE.md`. Never claim deployment or passing tests without executed evidence. Do not enable paid services or publish.
 
-Current gameplay version: prototype 0.9. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
+Current gameplay version: prototype 0.9.2. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
 
 For any rig, GLB or runtime change, run bun run assets:verify and use the current asset contract in docs/07-ASSETS/PREMIUM_ASSETS_V03.md. Read docs/QA_REPORT.md before making performance claims.
 

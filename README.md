@@ -1,8 +1,12 @@
-# Little Muslim World — Prototype v0.9 (Bun Edition)
-**Little Hearts. Big Kindness. Endless Adventures.**
+# Little Muslim World — v0.9.2 Bun Edition
 
-**Prototype aplikasi v0.9 (Bun Edition)** | Kelanjutan V0.8: MVP readiness — mode santai Dash, aksesibilitas layar kecil, PWA offline khusus orang tua, dokumentasi private beta Ramadan 2027. Parent Dashboard dan seluruh fitur sebelumnya tetap tersedia. Empat mini-game, 11 lencana dan 28 koleksi; semua fitur lama dipertahankan. Source code, dokumentasi founder, dan demo dalam satu folder.
-Target: anak Muslim 5–12 tahun; global, English + Bahasa Indonesia; browser-first, privacy-first.
+**Premium Human Character Modeling & Anatomy Redesign • Kamil**
+
+Buka [panduan Kamil](art/kamil/README.md) untuk melihat perbandingan, instruksi Blender dan kontrak rig. Coba **Kenali semua sahabat → Kamil → Lihat salam dari dekat** di browser WebGL2. Mode ilustrasi memakai render diam terbaru.
+
+Kamil menggunakan dua GLB baru dengan sepuluh jari, 37 tulang, tiga animasi dan tiga ekspresi. Nama file serta ID simpan tetap `zayd`. Maryam, Noor, desa dan mini-game tetap menggunakan aset yang ada. [Art Bible 0.9.1](art/Little-Muslim-World-Art-Bible-v0.9.1.pdf) memuat arah visual sebelumnya. [Konsep terbaru](art/kamil/concept.png) menjadi acuan khusus Kamil.
+
+Little Muslim World dikembangkan untuk anak Muslim usia 5–12 tahun dalam bahasa Indonesia dan Inggris. Data pemain disimpan lokal.
 
 ## 1. Mulai di sini
 
@@ -10,7 +14,7 @@ Ekstrak ZIP, lalu buka folder **Little-Muslim-World** (folder yang mengandung `p
 
 ### Pilihan A — mainkan demo tanpa setup project
 
-Buka `preview/Little-Muslim-World-Playable-v0.9.html` menggunakan browser laptop. Ini adalah build HTML mandiri dari prototype V0.9 yang disertakan untuk review cepat; bukan source utama. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
+Buka `preview/Little-Muslim-World-Playable-v0.9.2.html` menggunakan browser laptop. Demo v0.9.2 ini bisa dibuka langsung untuk meninjau tampilan. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
 
 ### Pilihan B — jalankan production build yang sudah tersedia
 
@@ -56,7 +60,8 @@ Gunakan alamat Network yang ditampilkan terminal. Hentikan server setelah penguj
 | `src/` | Aplikasi React, scene Three.js/R3F, game, state, CSS, unit tests |
 | `public/` | Aset lokal (gambar desa fallback) |
 | `dist/` | Production build untuk demo lokal |
-| `preview/` | Demo mandiri HTML V0.9, untuk review tanpa project |
+| `art/` | PDF, 10 lembar acuan, Blender, palet, brief dan prompt |
+| `preview/` | Demo mandiri HTML V0.9.2, untuk review tanpa project |
 | `docs/01-PRODUCT/` | Vision, PRD, business model |
 | `docs/02-GAME-DESIGN/` | Game Design Document dan learning framework |
 | `docs/03-CREATIVE/` | Art direction dan karakter |
@@ -85,7 +90,7 @@ Jika menggunakan Git, inisialisasi secara opsional dengan `git init`, periksa `g
 
 ## 5. Status prototype dan batasan
 
-Saat ini: dashboard orang tua dan laporan belajar, aktivitas keluarga, kartu pos lokal, Arabic Adventure (28 huruf Hijaiyah, 7 kelompok, kartu, latihan mencocokkan, progres lokal), Village Builder, Kindness Journey, pencapaian, wardrobe, koleksi hadiah, tujuh cerita interaktif, jurnal misi, Paspor Kebaikan, hadiah hiasan, mode eksplorasi desa V0.4 + village hub prosedural 3D dengan fallback ilustrasi; Ramadan Dash, Little Iftar Chef, Kindness Garden (dekorasi lentera sederhana); Kindness Stars; kelompok usia; dua bahasa; pengaturan motion; pilihan Zayd/Maryam; Auto/Eco/Detail/Ilustrasi; progress lokal. Tidak ada akun anak, iklan, chat, tracking SDK, transaksi, cloud sync, soundtrack, unggahan/berbagi langsung atau seluruh 10 game.
+Saat ini: dashboard orang tua dan laporan belajar, aktivitas keluarga, kartu pos lokal, Arabic Adventure (28 huruf Hijaiyah, 7 kelompok, kartu, latihan mencocokkan, progres lokal), Village Builder, Kindness Journey, pencapaian, wardrobe, koleksi hadiah, tujuh cerita interaktif, jurnal misi, Paspor Kebaikan, hadiah hiasan, mode eksplorasi desa V0.4 + village hub prosedural 3D dengan fallback ilustrasi; Ramadan Dash, Little Iftar Chef, Kindness Garden (dekorasi lentera sederhana); Kindness Stars; kelompok usia; dua bahasa; pengaturan motion; pilihan Kamil/Maryam; Auto/Eco/Detail/Ilustrasi; progress lokal. Tidak ada akun anak, iklan, chat, tracking SDK, transaksi, cloud sync, soundtrack, unggahan/berbagi langsung atau seluruh 10 game.
 
 Real-device WebGL2, layar Android/iOS/iPad, performa, aksesibilitas lengkap, buku kurikulum dan review qualified human masih perlu diuji/ditinjau. Prototype belum siap rilis publik. Hosting privat sebelumnya belum berhasil karena kegagalan sinkronisasi sertifikat Git; gunakan demo lokal dahulu. Target revenue/viralitas adalah hipotesis, bukan jaminan.
 
@@ -102,7 +107,7 @@ Baca [Panduan playtest V0.9](docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md), lalu [S
 - Verifikasi tambahan: bun run assets:verify (GLTFLoader dan AnimationMixer CPU, bukan benchmark GPU). Baca docs/07-ASSETS/PREMIUM_ASSETS_V03.md dan docs/QA_REPORT.md.
 
 ## V0.4 Interactive World & Exploration
-- Dari hub pilih **Explore village / Jelajahi desa**. Jalankan Zayd/Maryam dengan tombol panah, WASD, atau D-pad. Tap/click permukaan peta atau pilih tujuan; A* memilih rute aman. Interaksi aktif jika dekat tujuan, dengan E atau tombol Interaksi.
+- Dari hub pilih **Explore village / Jelajahi desa**. Jalankan Kamil/Maryam dengan tombol panah, WASD, atau D-pad. Tap/click permukaan peta atau pilih tujuan; A* memilih rute aman. Interaksi aktif jika dekat tujuan, dengan E atau tombol Interaksi.
 - Tujuh tempat interaktif, termasuk dua NPC (Noor dan sahabat); tiga aktivitas lama dapat dibuka dari tempatnya. Setelah selesai/kembali, posisi di desa dipertahankan selama sesi. Tombol Pulang mengembalikan ke spawn. Save bintang/dekorasi tetap schema v1.
 - GLB lingkungan Detail/Eco dan sumber Blender editable tersedia. Scene 3D memakai kamera follow; jika WebGL2 tidak tersedia atau scene gagal, peta 2D interaktif menggunakan simulation engine yang sama. Eco mengurangi triangles; bukan jaminan FPS.
 - Verifikasi: bun run world:verify, bun run assets:verify, bun run build, bun run test, bun run preview:html. Baca [Environment V0.4](docs/07-ASSETS/ENVIRONMENT_V04.md) dan [QA](docs/QA_REPORT.md).
@@ -118,7 +123,7 @@ Baca [Panduan playtest V0.9](docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md), lalu [S
 ## V0.6 Gamification, Progression & Village Personalization
 - Empat bab perjalanan, 10 penemuan unik (7 cerita + 3 aktivitas), delapan lencana; progres bukan penilaian kualitas ibadah atau kebaikan.
 - Village Builder: 8 slot tetap, 6 dekorasi koleksi unik, gratis pasang/pindah/lepas/ganti; terlihat di mode Explore 3D/2D.
-- Wardrobe: aksesori asli 3D mengikuti bone Chest, 3 aksesori + opsi tanpa aksesori, 4 warna aksesori, disimpan terpisah untuk Zayd dan Maryam; ilustrasi overlay sebagai fallback. Tidak mengubah mesh pakaian atau kulit.
+- Wardrobe: aksesori asli 3D mengikuti bone Chest, 3 aksesori + opsi tanpa aksesori, 4 warna aksesori, disimpan terpisah untuk Kamil dan Maryam; ilustrasi overlay sebagai fallback. Tidak mengubah mesh pakaian atau kulit.
 - Inventory: 20 reward koleksi (6 dekorasi, 7 item/warna wardrobe, 7 keepsake cerita). Lentera legacy terpisah.
 - Local save v1 additive; V0.1–V0.5 migrasi otomatis. Hindari menjalankan build lama pada origin yang sama setelah V0.6.
 - [Desain V0.6](docs/02-GAME-DESIGN/PROGRESSION_V06.md) · [Playtest V0.6](docs/06-OPERATIONS/DEVICE_PLAYTEST_V06.md).

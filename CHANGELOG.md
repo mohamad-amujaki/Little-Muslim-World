@@ -1,3 +1,15 @@
+# V0.9.2 — 2026-12-28
+
+- New Kamil model, ten digits, 37-joint skeleton, face shape keys and animated poses. Both LODs and the illustration fallback updated.
+- Close-up still pose and bilingual controls in Studio. Adjusted the wearable mount for Kamil. Old save keys and assets for other characters retained.
+- Added four unit tests plus CPU skin, finger, foot and demo embedding checks. No new runtime packages.
+
+# V0.9.1 — 2026-12-28
+
+- Kamil appears in both languages. Existing avatar saves, accessory mappings and asset paths are unchanged.
+- Added a 19-page art bible, ten reference plates, a Blender board, palettes, art validation and artist handoff. No new runtime meshes or clips.
+- Added five identity tests and rebuilt the production and standalone versions.
+
 # V0.9.0 — 2026-12-28
 - Production-only parent-controlled PWA/offline shell, manifest and icons, integrity/revision/cache status, local server headers.
 - Relaxed default Dash option and optional timed mode, touch/focus/screen responsive polish, storage warning.

@@ -1,6 +1,10 @@
-# First session — Bun Edition v0.9: copy a prompt to the chosen coding agent
+# First session — Bun Edition v0.9.2: copy a prompt to the chosen coding agent
 
-Use the Bun package manager and single `bun.lock`; use `bun run test` to execute Vitest, not `bun test`. Keep Node.js for tooling. The app is now prototype v0.9. First priority: P23 V0.9 actual-device, offline and beta gate; then P21 adult companion/export actual-device and privacy QA; retain P19 Arabic learning/qualified content, P17 personalization, P16 quest and P14 exploration verification.
+## Kamil • v0.9.2
+
+A02 is implemented in the prototype. Start with `art/kamil/README.md` and `art/kamil/concept.png` from the root. The updated Kamil uses 37 joints, including two per digit. Maryam retains 17, Noor 2. Retain the zayd ID, save compatibility and both GLB URLs. Use tools/kamil.py and tools/render_kamil.py for Kamil. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 real-device validation remains open. Earlier instructions for A02 or the 17-joint Kamil rig are historical.
+
+Use the Bun package manager and single `bun.lock`; use `bun run test` to execute Vitest, not `bun test`. Keep Node.js for tooling. The app is now prototype v0.9.2. First priority: P23 V0.9 actual-device, offline and beta gate; then P21 adult companion/export actual-device and privacy QA; retain P19 Arabic learning/qualified content, P17 personalization, P16 quest and P14 exploration verification.
 
 ## Prompt A — baseline builder (Codex or Claude Code)
 ```text

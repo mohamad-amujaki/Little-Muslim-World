@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read, existsSync, readdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const json = path => JSON.parse(read(path, 'utf8'));
+const data = json('art/production/manifest.json');
+const palette = json('art/production/palette.json');
+assert.equal(data.version,palette.version);
+assert.equal(data.plates.length,10);
+assert.equal(readdirSync('art/plates').filter(x=>/\.(png|webp)$/i.test(x)).length,10);
+for(const [i,p] of data.plates.entries()){
+  assert.equal(p.frame,i+1);
+  assert.ok(p.file.startsWith('plates/'+String(i).padStart(2,'0')+'-'));
+  const bytes=read('art/'+p.file);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),p.sha256,p.file);
+  assert.ok(p.width>=1440 && p.height>=810);
+}
+assert.equal(palette.colors.length,16);
+for(const index of [0,2]) assert.equal(new Set(palette.colors.map(c=>c[index])).size,16);
+for(const [,label,hex,r,m] of palette.colors){
+  assert.match(hex,/^#[0-9A-F]{6}$/);
+  assert.ok(r>=0 && r<=1 && m>=0 && m<=1);
+  assert.ok(read('art/production/palette.gpl','utf8').includes(label));
+}
+assert.equal(read('art/blender/LMW-Reference-v'+data.version+'.blend').toString('ascii',0,7),'BLENDER');
+assert.equal(read('art/Little-Muslim-World-Art-Bible-v'+data.version+'.pdf').toString('ascii',0,5),'%PDF-');
+const html=read('preview/Little-Muslim-World-Playable-v'+json('package.json').version+'.html','utf8');
+assert.deepEqual(data.actors.map(a=>a.name),['Kamil','Maryam','Noor']);
+for (const {name,actorId,frame} of data.actors) {
+  assert.ok(html.includes(name));
+  assert.ok(data.plates[frame-1].file.endsWith('-'+name.toLowerCase()+'.png'));
+  for(const lod of ['eco','detail']) assert.ok(existsSync('public/models/'+actorId+'-'+lod+'.glb'));
+}
+for(const file of ['main','explore','personalization','studio'])
+  assert.doesNotMatch(read('src/'+file+'.tsx','utf8'),/\bZayd\b/);
+for (const dir of ['dist/art','public/art']) assert.ok(!existsSync(dir));
+console.log('PASS | 10 plates | 16 materials | Blender + PDF headers | Kamil, Maryam, Noor | art outside web build');
+for(const lod of ['detail','eco']){
+ const name='models/zayd-'+lod+'.glb';
+ const bytes=read('public/'+name);
+ assert.deepEqual(bytes,read('dist/'+name));
+ assert.ok(html.includes('data:model/gltf-binary;base64,'+bytes.toString('base64')),name+' is out of date in the demo');
+}
+assert.ok(html.includes('data:image/webp;base64,'+read('public/portraits/zayd.webp').toString('base64')));
+assert.ok(html.includes('Lihat salam dari dekat'));
+for(const image of ['concept','front','side','back','hero','palm','face-three','walk-1','eco-wave']){
+ assert.equal(read('art/kamil/'+image+'.png').toString('ascii',1,4),'PNG');
+}
+console.log('PASS | Kamil in game and offline HTML | character study renders');

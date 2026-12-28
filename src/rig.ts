@@ -1,6 +1,10 @@
 // Model URLs are explicitly enumerated for the standalone HTML asset embedder.
 export const VILLAGE_ART='/village-fallback.webp';
 export type Actor = 'zayd'|'maryam'|'noor';
+// Stable asset and v1 save keys are independent of the localized display name.
+export const ACTOR_NAMES:Readonly<Record<Actor,string>>=Object.freeze({
+ zayd:'Kamil',maryam:'Maryam',noor:'Noor'
+});
 export type Lod = 'eco'|'detail';
 export type Clip = 'Idle'|'Walk'|'Wave';
 export type Expression = 'Auto'|'Neutral'|'Smile'|'Blink'|'Surprise';
@@ -23,4 +27,11 @@ export function animationStep(accumulator:number,delta:number,detail:boolean){
  const total=accumulator+Math.min(Math.max(delta,0),.1);
  if(detail||total>=1/24)return {step:Math.min(total,.1),remaining:0};
  return {step:0,remaining:total};
+}
+
+// 24 fps. Frame 31 has a stable, fully open palm in the Kamil Wave clip.
+export const KAMIL_WAVE_TIME = 31/24;
+export function studioView(actor:Actor,inspect:boolean):{framing:[number,number];offset:[number,number,number];still:boolean}{
+ if(actor==='zayd'&&inspect)return {framing:[1.36,1.04],offset:[.035,-.47,0],still:true};
+ return {framing:actor==='zayd'?[1.76,2.05]:[2.5,2.22],offset:[0,0,0],still:false};
 }

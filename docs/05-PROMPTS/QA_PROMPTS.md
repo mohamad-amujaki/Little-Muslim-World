@@ -1,4 +1,9 @@
-# Independent review prompt — Bun Edition v0.9
+# Independent review prompt — Bun Edition v0.9.2
+
+## Kamil • v0.9.2
+
+A02 is implemented in the prototype. Start with `art/kamil/README.md` and `art/kamil/concept.png` from the root. The updated Kamil uses 37 joints, including two per digit. Maryam retains 17, Noor 2. Retain the zayd ID, save compatibility and both GLB URLs. Use tools/kamil.py and tools/render_kamil.py for Kamil. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 real-device validation remains open. Earlier instructions for A02 or the 17-joint Kamil rig are historical.
+
 Use the canonical Bun lockfile. Never switch test runners; `bun run test` executes the project Vitest suite.
 You are a reviewer who did not write the code. Inspect actual repository. Run bun run build and bun run test. Review security, save schema, runtime errors, accessibility, responsive layouts, child privacy, manipulative patterns, asset/dependency licensing, localization and 3D resource disposal. Classify P0 safety/security, P1 blocker, P2 improvement, P3 optional. Every finding needs evidence, file/line, reproduction, impact, smallest fix and verification. Separate verified defects from risks. Do not report unexecuted tests as passed.
 # Browser QA

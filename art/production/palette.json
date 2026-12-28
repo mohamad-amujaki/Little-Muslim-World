@@ -1,0 +1,25 @@
+{
+ "version":"0.9.1",
+ "space":"sRGB",
+ "use":"Proposed base colors. Approve with neutral light before applying day or dusk lighting. No texture maps included.",
+ "colors":[
+ ["emerald","Zamrud","#176555",0.78,0],
+ ["cream","Gading","#FFF0D5",0.75,0],
+ ["thread","Sulam madu","#E6A638",0.63,0],
+ ["cocoa","Kakao","#71412B",0.80,0],
+ ["lilac","Lavender","#B48BCB",0.84,0],
+ ["peach","Persik","#FAAB83",0.77,0],
+ ["plum","Plum","#805887",0.74,0],
+ ["petal","Kelopak","#E97970",0.64,0],
+ ["noor","Sinar Noor","#FFCA38",0.60,0],
+ ["brass","Kuningan","#D38B2D",0.36,0.72],
+ ["ink","Tinta","#252B48",0.45,0],
+ ["iris","Iris cokelat","#482415",0.24,0],
+ ["leaf","Daun zaitun","#799848",0.73,0],
+ ["aqua","Air kolam","#52BEB9",0.28,0],
+ ["terracotta","Terakota","#D86F48",0.78,0],
+ ["sand","Batu pasir","#EBC79E",0.83,0]
+ ],
+ "fields":["id","name_id","hex","roughness","metallic"],
+ "wardrobe_existing":{"mint":"#66b49a","gold":"#eab15b","rose":"#d88fac","sky":"#7fa9df"}
+}
