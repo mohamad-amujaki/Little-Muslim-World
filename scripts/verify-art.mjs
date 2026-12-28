@@ -51,3 +51,17 @@ for(const [,ref] of gallery.matchAll(/(?:src|href|poster)="([^"]+)"/g))assert.ok
 for(const pose of ['front','face-three','hero'])assert.ok(!read('art/kamil/'+pose+'.png').equals(read('art/kamil/before/'+pose+'.png')));
 for(const label of ['Tertawa','Penasaran','Wajah','Lirik','Studio hangat','Cahaya siang'])assert.ok(html.includes(label));
 console.log('PASS | comparison gallery, motion review and Kamil expression controls');
+for(const lod of ['detail','eco']){
+ const name='models/maryam-'+lod+'.glb';
+ const bytes=read('public/'+name);
+ assert.deepEqual(bytes,read('dist/'+name));
+ assert.ok(html.includes('data:model/gltf-binary;base64,'+bytes.toString('base64')));
+}
+assert.ok(html.includes('data:image/webp;base64,'+read('public/portraits/maryam.webp').toString('base64')));
+for(const image of ['bust-wave','front','side','back','hero','palm','face-three','walk-7','walk-19','eco-wave','friends']){
+ assert.equal(read('art/maryam/'+image+'.png').toString('ascii',1,4),'PNG');
+}
+const maryamGallery=read('art/maryam/index.html','utf8');
+for(const [,ref] of maryamGallery.matchAll(/(?:src|href|poster)="([^"]+)"/g))assert.ok(existsSync('art/maryam/'+ref),ref);
+for(const pose of ['front','face-three','hero'])assert.ok(!read('art/maryam/'+pose+'.png').equals(read('art/maryam/before/'+pose+'.png')));
+console.log('PASS | Maryam in game and offline HTML | character consistency gallery');

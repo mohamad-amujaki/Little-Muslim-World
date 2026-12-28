@@ -1,8 +1,8 @@
 # CLAUDE.md — Claude Code entry point
 
-## Kamil • v0.9.4
+## Kamil and Maryam • v0.9.5
 
-A02, A04 and A05 are implemented in the prototype. Preserve all seven face morphs and the reduced motion setting. Review src/kamil-face.ts, src/kamil-motion.ts, src/lighting.ts, src/studio.tsx and art/kamil/index.html. Preserve studio lighting comparison, shortest-arc avatar turn and reduced motion. Start with `art/kamil/README.md` and `art/kamil/concept.png` from the root. The updated Kamil uses 37 joints, including two per digit. Maryam retains 17, Noor 2. Retain the zayd ID, save compatibility and both GLB URLs. Use tools/kamil.py and tools/render_kamil.py for Kamil. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 real-device validation remains open. Earlier instructions for A02 or the 17-joint Kamil rig are historical.
+A02, A04, A05 and A06 are implemented in the prototype. Preserve all seven face morphs and the reduced motion setting. Review src/kamil-face.ts, src/kamil-motion.ts, src/lighting.ts, src/studio.tsx and art/kamil/index.html. Preserve studio lighting comparison, shortest-arc avatar turn and reduced motion. Start with `art/kamil/README.md` and `art/kamil/concept.png` from the root. Kamil and Maryam each use 37 joints, including two per digit, and seven facial morphs. Noor retains 2 joints. Maryam uses independent facial timing, a sculpted lavender hijab, peach dress and reduced motion compatibility. Retain the zayd ID, save compatibility and both GLB URLs. Use tools/kamil.py for Kamil and tools/maryam.py for Maryam. Read art/maryam/README.md, inspect art/maryam/index.html, and run bun run maryam:render or friends:render for asset review. Legacy tools/generate_assets.py only regenerates Noor. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 real-device validation remains open. Earlier instructions for A02 or the 17-joint Kamil rig are historical.
 
 Read root `AGENTS.md` for canonical engineering and safety rules. Read the documentation listed there using exact relative paths. Use the existing source and `bun.lock` (Bun 1.5.0 validated, declared in package.json); do not create a separate application.
 
@@ -12,7 +12,7 @@ Run `bun install --frozen-lockfile`, `bun run build` and `bun run test` (Vitest)
 
 Start with `docs/05-PROMPTS/START_HERE.md`. Never claim deployment or passing tests without executed evidence. Do not enable paid services or publish.
 
-Current gameplay version: prototype 0.9.4. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
+Current gameplay version: prototype 0.9.5. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
 
 For any rig, GLB or runtime change, run bun run assets:verify and use the current asset contract in docs/07-ASSETS/PREMIUM_ASSETS_V03.md. Read docs/QA_REPORT.md before making performance claims.
 

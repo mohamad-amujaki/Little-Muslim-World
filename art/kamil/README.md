@@ -1,6 +1,6 @@
 # Kamil • V0.9.4
 
-Kamil sekarang memakai proporsi sekitar 4,7 kepala dari telapak sepatu sampai peci. Bentuk pipi, hidung dan dagu dibangun pada satu permukaan kepala. Kelopak, iris, garis alis dan senyum memiliki deformasi terpisah. Peci gading bermotif wajik, rambut bergelombang, tunik zamrud, celana cokelat dan sepatu krem mengikuti arah konsep terbaru. Maryam dan Noor tetap menggunakan aset sebelumnya.
+Kamil sekarang memakai proporsi sekitar 4,7 kepala dari telapak sepatu sampai peci. Bentuk pipi, hidung dan dagu dibangun pada satu permukaan kepala. Kelopak, iris, garis alis dan senyum memiliki deformasi terpisah. Peci gading bermotif wajik, rambut bergelombang, tunik zamrud, celana cokelat dan sepatu krem mengikuti arah konsep terbaru. Kamil tetap menggunakan aset V0.9.4. Maryam sekarang memiliki desain V0.9.5, lihat ../maryam/README.md. Noor tetap menggunakan aset sebelumnya.
 
 ## Cinematic polish
 
@@ -46,7 +46,7 @@ Rig Kamil mempertahankan 17 tulang awal dan menambahkan Base serta Tip pada Thum
 
 ## Membangun ulang dari root
 
-Bun 1.5.0 dan Node digunakan untuk proyek. Blender 4.3.2 hanya diperlukan untuk mengubah atau membuat ulang model. Salin dahulu hasil edit manual di luar folder proyek. Generator menulis ulang sumber Blender dan kedua GLB Kamil. Generator lama hanya menjalankan Maryam dan Noor.
+Bun 1.5.0 dan Node digunakan untuk proyek. Blender 4.3.2 hanya diperlukan untuk mengubah atau membuat ulang model. Salin dahulu hasil edit manual di luar folder proyek. Generator menulis ulang sumber Blender dan kedua GLB Kamil. Generator lama hanya menjalankan Noor.
 
 ```sh
 bun install --frozen-lockfile

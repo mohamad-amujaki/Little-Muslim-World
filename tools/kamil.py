@@ -4,6 +4,7 @@ from mathutils import Vector as V,Quaternion
 import bpy,sys
 from pathlib import Path
 root=Path.cwd()
+character='kamil'
 X=(1,0,0);Y=(0,1,0);Z=(0,0,1)
 def rx(a):return Quaternion(X,radians(a))
 def ry(a):return Quaternion(Y,radians(a))
@@ -61,7 +62,7 @@ class Surface:
             rows.append([p+size*(rib(i,j,n) if rib else 1)*(side*cos(2*pi*i/n)+flat*vec*sin(2*pi*i/n)) for i in range(n)])
         self.grid(rows,c,b,True,True,morph=morph)
     def make(self,rig):
-        m=bpy.data.meshes.new('Kamil '+self.name);m.from_pydata(self.vertices,[],self.faces);m.update()
+        m=bpy.data.meshes.new(character.title()+' '+self.name);m.from_pydata(self.vertices,[],self.faces);m.update()
         obj=bpy.data.objects.new(m.name,m);bpy.context.collection.objects.link(obj)
         vc=m.color_attributes.new(name='Palette',type='BYTE_COLOR',domain='POINT')
         for i,c in enumerate(self.colors):vc.data[i].color_srgb=(*c,1.)
@@ -100,7 +101,7 @@ def portrait():
             a=pi*i/14;row.append((u*cos(a),.5*(rear-d+(d+rear)*sin(a)),z))
         return row
     def complexion(p,i,j):
-        x,y,z=p;a=abs(x);c=tint('AB5A3D','DF9462',.5-y*3)
+        x,y,z=p;a=abs(x);c=tint('AD5F3E' if character=='maryam' else 'AB5A3D','E2A069' if character=='maryam' else 'DF9462',.5-y*3)
         if y<0:
             c=tint(c,'DB6A4C',.65*g(a-.094,z-1.418,.04,.024)+.45*g(x,z-1.417,.025,.017))
             c=tint(c,'B45743',.45*g(x,z-1.403,.024,.006)+.5*g(a-.06,z-1.48,.046,.022))
@@ -116,24 +117,25 @@ def portrait():
         jaw=g(x,z-1.320,.067,.022)*(.011 if k=='Laugh' else .006 if k=='Surprise' else 0)
         return V((x,y-.003*lift,z+.0045*lift-jaw))
     F.grid([headrow(z) for z in zs],complexion,'Head',True,True,morph=cheeks)
-    if not eco:
+    if not eco and character=='kamil':
         # Tiny, softly toned cheek freckles follow the same deform as the skin.
         for x,z,r in [(-.068,1.429,.0014),(-.088,1.425,.001),(-.078,1.421,.0015),(.074,1.425,.0016),(.088,1.429,.0012),(.083,1.420,.0013)]:
             F.ball((x,-depth(x,z)-.00045,z),(r,.001,r),'BD694B','Head',6,3,cheeks)
     for s in [-1,1]:
-        B.ball((s*.149,-.007,1.426),(.025,.021,.039),'CA7754','Head',12,8)
-        B.ball((s*.155,-.023,1.427),(.013,.007,.024),'BC664F','Head',10,6)
-        B.ball((s*.152,-.029,1.418),(.007,.004,.012),'DF845C','Head',8,5)
+        if character=='kamil':
+            B.ball((s*.149,-.007,1.426),(.025,.021,.039),'CA7754','Head',12,8)
+            B.ball((s*.155,-.023,1.427),(.013,.007,.024),'BC664F','Head',10,6)
+            B.ball((s*.152,-.029,1.418),(.007,.004,.012),'DF845C','Head',8,5)
         B.ball((s*.012,-depth(.012,1.408),1.408),(.0047,.002,.0023),'884132','Head',8,4,rotate=ry(s*16))
         eye(s)
     mouth()
 def panel(fn,n,m,co,flip=False):
     F.grid([[fn(2*i/n-1,j/m,'') for i in range(n+1)] for j in range(m+1)],co,'Head',flip=flip,morph=lambda p,i,j,k:fn(2*i/n-1,j/m,k))
 def eye(s):
-    cx=.058;cz=1.458;w=.036
+    cx=.058;cz=1.458;w=.0375 if character=='maryam' else .036
     def eyept(t,f,k='',push=0):
         x=s*(cx+w*t);a=max(.002,1-t*t)**.72
-        line=cz+.0022*t;lo=line-.014*a;hi=line+.0195*a*(1-.10*t)
+        line=cz+.0022*t;lo=line-(.0162 if character=='maryam' else .014)*a;hi=line+(.0225 if character=='maryam' else .0195)*a*(1-.10*t)
         if k=='Blink':lo=hi=line-.004*a
         if k=='Smile':lo+=.0045*a;hi-=.0015*a
         if k=='Laugh':lo=line+.005*a;hi=line+.009*a
@@ -173,7 +175,7 @@ def eye(s):
     panel(crease,n,1,lambda p,i,j:tint('9D543D','D9885C',.25+.65*j),s<0)
     def brow(t,f,k):
         x=s*(.063+t*.041);a=max(.002,1-t*t)**.42
-        z=1.490+.009*(1-t*t)-.005*t+.002*s+a*(f-.5)*.012*(1-.37*t)
+        z=1.490+(.012 if character=='maryam' else .009)*(1-t*t)-.005*t+.002*s+a*(f-.5)*(.009 if character=='maryam' else .012)*(1-.37*t)
         z+={'Smile':.003,'Surprise':.010,'Laugh':.004,'BrowLift':(.011 if s==1 else -.0015)*(1-.45*t),'Blink':-.002}.get(k,0)
         return V((x,-depth(x,z)-.003-.002*a*sin(f*pi),z))
     panel(brow,12,3,lambda p,i,j:tint('321D19','613624',j*.18),s<0)
@@ -181,6 +183,7 @@ def mouth():
     n=18 if eco else 28
     def pt(t,f,k,push):
         width,high,curve,z0={'Smile':(.049,.019,.014,1.372),'Laugh':(.054,.036,.016,1.369),'Surprise':(.024,.033,.003,1.366)}.get(k,(.038,.002,.006,1.374))
+        if character=='maryam':width*=.86;high*=.87;curve*=.90
         x=width*t;a=max(.001,1-t*t)**.85;z=z0+curve*t*t+(f-.5)*high*a+t*.0025
         return V((x,-depth(x,z)-.0024-push,z))
     panel(lambda t,f,k:pt(t,f,k,0),n,3,'632623')
@@ -241,14 +244,24 @@ def haircap():
         B.grid([diamond(1),diamond(.70)],'CC914F','Head',True)
         if not eco:B.grid([diamond(.36),diamond(.04)],'DCAB62','Head',True)
 def clothes():
+    maryam=character=='maryam'
+    dark,light=('B65D45','EE9976') if maryam else ('063D34','196755')
     chest=lambda p,i,j:lerp('Pelvis','Chest',(p.z-.796)/.24)
     B.stack([(1.18,0,0,.069,.063),(1.268,0,0,.053,.056),(1.36,0,0,.061,.064),(1.395,0,0,.072,.08)],lambda p,i,j:tint(skin,'995436',.22+.6*j/3),'Neck')
     lower=[(.609,.198,.151),(.616,.2,.153),(.63,.198,.152),(.69,.19,.15),(.76,.179,.14),(.823,.173,.13),(.856,.169,.125),(.871,.169,.126),(.891,.164,.121),(.913,.163,.117),(.93,.161,.116),(.953,.158,.114),(.97,.157,.116),(.993,.156,.114),(1.020,.155,.115)]
+    if maryam:
+        lower=[(.263,.307,.228),(.271,.315,.235),(.281,.315,.235),(.304,.308,.231),(.331,.300,.225),(.342,.296,.222),(.355,.291,.219),(.375,.286,.214),(.43,.273,.207),(.53,.248,.192),(.64,.227,.164),(.74,.199,.144),(.82,.181,.13),(.89,.167,.119),(.95,.158,.114),(1.02,.155,.115)]
     armhole=[(1.046,.156,.117),(1.12,.165,.120),(1.197,.147,.103)]
     if not eco:armhole=[armhole[0],(1.069,.161,.118),armhole[1],(1.17,.159,.112),armhole[2]]
     sections=lower+armhole+[(1.218,.117,.087),(1.231,.077,.07)]
     def hem(p,a,i):
         z=p.z
+        if maryam:
+            f=limit((1.01-z)/.67)
+            d=1+f*(.043*cos(10*a+.8*z)+.023*sin(6*a-2*z)+.012*cos(15*a+z))
+            p.x*=d;p.y*=d
+            p.z+=.012*f*cos(6*a+.3)+.006*f*sin(3*a)
+            return p
         d=1+.028*sin(9*a+z*6)*limit((1-z)*4)+.02*cos(6*a-z*6)
         # Bias-cut folds across the abdomen, side drape and a double hem.
         fold=.076*sin(85*(z+.25*p.x)+.55)*exp(-((z-.912)/.081)**2)
@@ -260,10 +273,16 @@ def clothes():
     def cloth(p,i,j):
         a=i*2*pi/Ns
         strength=.49+.21*cos(9*a+p.z*6)+.17*sin(79*(p.z+.22*p.x))*exp(-((p.z-.912)/.115)**2)
-        return tint('063D34','196755',strength if j else .06)
+        if maryam:
+            if j<=6:
+                palette=['92598F','AB72A6','D5A7CD','A66CA5','AD78AF','F5D5B0','E8A183']
+                return tint(palette[j],'754C79',.12+.12*cos(a*10))
+            return tint(dark,light,.64+.23*cos(10*a+p.z))
+        return tint(dark,light,strength if j else .06)
     def bodyweights(p,i,j):
         if p.z>.80:return chest(p,i,j)
         t=limit((.80-p.z)*4.3);f=limit(.5+p.x*6)
+        if maryam:t*=.55;f=limit(.5+p.x*3.3)
         return {'Pelvis':1-t,'UpperLeg.L':t*f,'UpperLeg.R':t*(1-f)}
     first=len(B.vertices);faceStart=len(B.faces)
     B.stack([(z,0,0,x,y) for z,x,y in sections],cloth,bodyweights,warp=hem)
@@ -285,7 +304,7 @@ def clothes():
             q.y=s*.082*v0
             q.z=1.121+.079*u
             B.w[v]=lerp('Chest',upper,.16-.095*u)
-            B.colors[v]=tint('093D34','165A4B',.53+.23*u)
+            B.colors[v]=tint(dark,light,.53+.23*u) if maryam else tint('093D34','165A4B',.53+.23*u)
         # A rounded shoulder crown and tighter inside radius through the armpit.
         rows=[]
         for j in range(3):
@@ -297,25 +316,26 @@ def clothes():
                 else: x,z,r=.170+.024*u,1.118+.078*u,.082
                 row.append((s*x,r*sin(a),z))
             rows.append(row)
-        B.grid(rows,lambda p,i,j:tint('083F36','196452',.56+.13*cos(i*6)),lambda p,i,j:lerp('Chest',upper,[.87,.68,.44][j]-.075*s*cos(2*pi*i/Nl)),True)
+        B.grid(rows,lambda p,i,j:tint(dark,light,.56+.13*cos(i*6)) if maryam else tint('083F36','196452',.56+.13*cos(i*6)),lambda p,i,j:lerp('Chest',upper,[.87,.68,.44][j]-.075*s*cos(2*pi*i/Nl)),True)
         for i in range(Nl):
             h=(i+1)%Nl
             B.faces.append((last+i,last+h,last+Nl+h,last+Nl+i))
             k=(i if s==1 else i-Nl//2)%Nl
             B.faces.append((last+3*Nl+i,last+3*Nl+h,loop[(k+1)%Nl],loop[k]))
-    B.stack([(1.217,0,0,.085,.079),(1.235,0,0,.081,.077),(1.257,0,0,.077,.073),(1.261,0,0,.069,.067)],teal,'Chest')
-    for z,r in [(1.253,.0775),(1.227,.083)]:
-        B.sweep([(r*cos(a),.95*r*sin(a),z) for a in [j*2*pi/32 for j in range(33)]],.0025,gold,'Chest',5,Z)
-    def placket(x,z):
-        y=sample(sections,z)[1] if z<1.226 else .078-(z-1.226)*.13
-        return (x,-y-.004,z)
-    for s in [-1,1]:
-        for dx,r in [(.006,.0018),(.025,.0026)]:
-            B.sweep([placket(dx*s,z) for z in [1.257,1.232,1.218,1.197,1.173,1.115,1.06]]+[placket(0,1.06-dx*.7)],r,gold,chest,5)
-        for j in range(9):
-            z=1.07+j*.0206
-            pts=[placket(s*.0155+x,z+dz) for x,dz in [(-.006,0),(0,-.008),(.006,0),(0,.008)]]
-            B.grid([pts,[placket(s*.0155+x,z+dz) for x,dz in [(-.002,0),(0,-.003),(.002,0),(0,.003)]]],gold,chest,True)
+    if not maryam:
+        B.stack([(1.217,0,0,.085,.079),(1.235,0,0,.081,.077),(1.257,0,0,.077,.073),(1.261,0,0,.069,.067)],teal,'Chest')
+        for z,r in [(1.253,.0775),(1.227,.083)]:
+            B.sweep([(r*cos(a),.95*r*sin(a),z) for a in [j*2*pi/32 for j in range(33)]],.0025,gold,'Chest',5,Z)
+        def placket(x,z):
+            y=sample(sections,z)[1] if z<1.226 else .078-(z-1.226)*.13
+            return (x,-y-.004,z)
+        for s in [-1,1]:
+            for dx,r in [(.006,.0018),(.025,.0026)]:
+                B.sweep([placket(dx*s,z) for z in [1.257,1.232,1.218,1.197,1.173,1.115,1.06]]+[placket(0,1.06-dx*.7)],r,gold,chest,5)
+            for j in range(9):
+                z=1.07+j*.0206
+                pts=[placket(s*.0155+x,z+dz) for x,dz in [(-.006,0),(0,-.008),(.006,0),(0,.008)]]
+                B.grid([pts,[placket(s*.0155+x,z+dz) for x,dz in [(-.002,0),(0,-.003),(.002,0),(0,.003)]]],gold,chest,True)
     for s,l in sides:
         upper='UpperArm.'+l;fore='Forearm.'+l
         def sleeve(p,i,j):
@@ -327,18 +347,18 @@ def clothes():
             p.z+=t*(.009*sin(a*2+j*.6)+.008*cos(a))+.02*s*cos(a)*limit((p.z-.985)*24)
             p.y+=t*.004*sin(3*a+.6*j)
             return p
-        B.stack([(z,s*x,y,r*.96,r*1.06) for z,x,y,r in cuff],lambda p,i,j:tint('073A32','196958',.57+.12*cos(i*2+j)-(.31 if j in [0,2,5,8,10] else 0)),sleeve,Nl,fold)
+        B.stack([(z,s*x,y,r*.96,r*1.06) for z,x,y,r in cuff],lambda p,i,j:(tint('A574AE','D8B1D5',.48+.18*cos(i)) if maryam and j<3 else tint(dark,light,.57+.12*cos(i*2+j)-(.18 if j in [2,5,8,10] else 0))) if maryam else tint('073A32','196958',.57+.12*cos(i*2+j)-(.31 if j in [0,2,5,8,10] else 0)),sleeve,Nl,fold)
         connect(s,upper)
         for z,r in [(.774,.055),(.796,.056)]:
-            B.sweep([(s*(.279-(z-.775)*.13)+r*cos(a),-.032+r*1.09*sin(a),z) for a in [j*2*pi/24 for j in range(25)]],.0024,gold,fore,5,Z)
+            B.sweep([(s*(.279-(z-.775)*.13)+r*cos(a),-.032+r*1.09*sin(a),z) for a in [j*2*pi/24 for j in range(25)]],.0024,'F6D2AA' if maryam else gold,fore,5,Z)
         if not eco:
-            B.sweep([(s*.277+.057*cos(a),-.031+.062*sin(a),.785+.007*(-1)**j) for j,a in enumerate([j*2*pi/32 for j in range(33)])],.0016,'E2AA54',fore,4,Z)
+            B.sweep([(s*.277+.057*cos(a),-.031+.062*sin(a),.785+.007*(-1)**j) for j,a in enumerate([j*2*pi/32 for j in range(33)])],.0016,'F3CDAA' if maryam else 'E2AA54',fore,4,Z)
         def pants(p,i,j):return lerp('Shin.'+l,'UpperLeg.'+l,(p.z-.378)/.115)
         tr=[(.149,.064),(.154,.071),(.184,.071),(.19,.068),(.196,.075),(.224,.078),(.25,.071),(.29,.081),(.379,.084),(.399,.078),(.414,.088),(.445,.085),(.475,.093),(.53,.087),(.65,.088),(.73,.081),(.805,.070)]
         def trouser(p,a,j):
             p.z+=.014*sin(2*a+.75*j)*limit((p.z-.185)*14)
             return p
-        B.stack([(z,s*(.11-.023*z),-.016*g(0,z-.43,.2,.15),r,r*1.08) for z,r in tr],lambda p,i,j:tint('4B2A21','946044',.33+.18*sin(3*i+j)+(.4 if j in (1,2) else -.2 if j in (3,9) else .08)),pants,Nl,trouser)
+        B.stack([(z,s*(.11-.023*z),-.016*g(0,z-.43,.2,.15),r,r*1.08) for z,r in tr],lambda p,i,j:tint('B97E54','E5AE81',.38+.12*sin(3*i+j)) if maryam else tint('4B2A21','946044',.33+.18*sin(3*i+j)+(.4 if j in (1,2) else -.2 if j in (3,9) else .08)),pants,Nl,trouser)
         foot='Foot.'+l
         B.stack([(.082,s*.107,0,.048,.048),(.16,s*.107,0,.049,.049)],'F6DDB7','Shin.'+l,12)
         center=V((s*.107,0,0));turn=rz(s*7)
@@ -346,13 +366,33 @@ def clothes():
             p.x*=1-.078*sin(a)
             return center+turn@p
         rows=[(.003,-.05,.066,.134),(.008,-.05,.072,.139),(.022,-.05,.073,.14),(.034,-.05,.073,.14),(.04,-.05,.07,.138),(.065,-.049,.069,.133),(.077,-.047,.068,.127),(.088,-.034,.064,.11),(.108,-.009,.061,.078),(.122,.001,.058,.067),(.128,.002,.053,.06)]
-        B.stack([(z,0,y,r,w) for z,y,r,w in rows],lambda p,i,j:('B47946' if j<2 else 'FFEACB' if j<4 else 'D0A982' if j==4 else teal if p.y>.042 and j>=7 else 'FCE7C5'),foot,Nl,shoe)
-        for j in range(4):
+        B.stack([(z,0,y,r,w) for z,y,r,w in rows],lambda p,i,j:('8F5838' if j<4 else 'B77B51' if j<8 else 'A26542') if maryam else ('B47946' if j<2 else 'FFEACB' if j<4 else 'D0A982' if j==4 else teal if p.y>.042 and j>=7 else 'FCE7C5'),foot,Nl,shoe)
+        if maryam:
+            B.ball(center+turn@V((0,-.039,.118)),(.046,.046,.009),'F4DBB5',foot,12,6)
+            B.sweep([center+turn@V((x,-.031,.112+.018*(1-(x/.058)**2))) for x in [-.058,-.03,0,.03,.058]],.012,'D49A66',foot,7,Z,flat=.52)
+            B.ball(center+turn@V((s*.056,-.029,.119)),(.009,.01,.009),'E7BC78',foot,8,4)
+        for j in range(0 if maryam else 4):
             pts=[center+turn@V((x,-.132+.018*j,.094+.0068*j-.003*(x/.032)**2)) for x in [-.033,0,.033]]
             B.sweep(pts,.004,'FFF9E7',foot,6,Z)
-        if not eco:
+        if not eco and not maryam:
             for side in [-1,1]:
                 B.sweep([center+turn@V((side*x,y,z)) for x,y,z in [(.069,-.078,.042),(.070,-.064,.066),(.066,-.053,.079),(.061,-.035,.095),(.054,-.031,.11)]],.0025,'C69B6B',foot,5,Z)
+    if maryam:
+        def trimpt(a,z,off=.0026):
+            x,y=sample(sections,z)
+            q=hem(V(((x+off)*cos(a),(y+off)*sin(a),z)),a,0)
+            return q
+        # Inlaid diamonds and tiny leaf motifs follow the draped skirt.
+        for i in range(16 if eco else 24):
+            a=i*2*pi/(16 if eco else 24)
+            for z,sz in ((.31,.013),(.395,.013)):
+                outer=[trimpt(a+da,z+dz) for da,dz in [(-.052,0),(0,-sz),(.052,0),(0,sz)]]
+                inner=[trimpt(a+da*.42,z+dz*.42) for da,dz in [(-.052,0),(0,-sz),(.052,0),(0,sz)]]
+                B.grid([outer,inner],'F5DBB3',bodyweights,True)
+            if not eco and i%2==0:
+                for da in (-.045,.045):
+                    B.grid([[trimpt(a,.415),trimpt(a+da,.43)],[trimpt(a+da*.40,.443),trimpt(a+da*.72,.445)]],'F4D5A9',bodyweights)
+
 sides=[(-1,'R'),(1,'L')]
 digits=['Index','Middle','Ring','Little','Thumb']
 def armature():
@@ -380,8 +420,8 @@ def armature():
                 return lerp('Hand.'+l,a,t/.19) if t<.19 else lerp(a,b,(t-.38)/.23)
             B.sweep([at(t) for t in ts],[w*sample([(0,1.20),(.21,1.24 if i==4 else .96),(.45,.9),(.5,.94),(.7,.84),(.85,.8),(.94,.65),(.984,.42),(1,.08)],t)[0] for t in ts],lambda p,k,j:tint(skin,'E08965',.1+ts[j]*.4),weight,n=7 if eco else 8,guide=turn@V(Y))
             if not eco:B.ball(at(.844)+turn@V((0,w*.77,0)),(w*.54,.0016,w*.70),'F5BC9E',b,7,4,rotate=turn@ry(-s*dx*800)@rx(-15))
-    arm=bpy.data.armatures.new('Kamil Skeleton')
-    rig=bpy.data.objects.new('Kamil Rig',arm);bpy.context.collection.objects.link(rig)
+    arm=bpy.data.armatures.new(character.title()+' Skeleton')
+    rig=bpy.data.objects.new(character.title()+' Rig',arm);bpy.context.collection.objects.link(rig)
     bpy.context.view_layer.objects.active=rig;rig.select_set(True);bpy.ops.object.mode_set(mode='EDIT')
     for name,p,q,parent in defs:
         b=arm.edit_bones.new(name);b.head=p;b.tail=q
@@ -389,18 +429,18 @@ def armature():
     bpy.ops.object.mode_set(mode='OBJECT')
     return rig
 def pose(rig,name='Idle',u=0):
-    t=u*pi*2;ang={};loc=0
+    t=u*pi*2;ang={};loc=0;maryam=character=='maryam'
     if name=='Idle':
-        ang={'Head':ry(-2+1.8*sin(t-.4))@rz(-2.4*cos(t)),'Neck':rx(-.8*sin(t)),'Chest':rx(.6+sin(t)*1.65)@ry(1.1+.75*cos(t))}
+        ang={'Head':ry((2 if maryam else -2)+1.8*sin(t-.4))@rz((-1.8 if maryam else -2.4)*cos(t)),'Neck':rx(-.8*sin(t)),'Chest':rx(.6+sin(t)*1.65)@ry(1.1+.75*cos(t))}
     elif name=='Wave':
         f=limit(min(u,1-u)*5);f=f*f*(3-2*f);d=sin((u-.25)*8*pi)
-        ang={'Chest':rz(3.8*f)@ry(-3*f)@rx(1.8*f),'Neck':ry(1.1*f),'Head':ry(6.4*f)@rz((-4+.9*d)*f),'UpperArm.R':rx(-26*f)@ry(45*f),'Forearm.R':ry((108+d*8)*f)@rx(-7*f),'Hand.R':ry((23+d*13)*f)@rz(-68*f)}
+        ang={'Chest':rz(3.8*f)@ry(-3*f)@rx(1.8*f),'Neck':ry(1.1*f),'Head':ry((4.5 if maryam else 6.4)*f)@rz(((-2.7 if maryam else -4)+.9*d)*f),'UpperArm.R':rx(-26*f)@ry(45*f),'Forearm.R':ry((108+d*8)*f)@rx(-7*f),'Hand.R':ry((23+d*13)*f)@rz(-68*f)}
     elif name=='Walk':ang={'Chest':rz(-5*cos(t))@rx(3+.7*cos(2*t))@ry(1.3*sin(t)),'Neck':rx(-.65*cos(2*t)),'Head':rx(-2.2)@rz(3.2*cos(t-.16)),'Pelvis':rz(4*cos(t))}
     for s,l in sides:
         if name=='Walk':
-            p=s*cos(t);bend=32*max(0,-s*sin(t))
-            ang['UpperLeg.'+l]=rx(-21*p-.46*bend);ang['Shin.'+l]=rx(bend);ang['Foot.'+l]=rx(12*p-.38*bend)
-            ang['UpperArm.'+l]=rx(19*s*cos(t-.15))@ry(1.2*s*sin(t));ang['Forearm.'+l]=rx(-11+6*s*cos(t-.32));ang['Hand.'+l]=rx(2.7*s*sin(t-.3))
+            p=s*cos(t);bend=(27 if maryam else 32)*max(0,-s*sin(t))
+            ang['UpperLeg.'+l]=rx(-(17 if maryam else 21)*p-.46*bend);ang['Shin.'+l]=rx(bend);ang['Foot.'+l]=rx((10 if maryam else 12)*p-.38*bend)
+            ang['UpperArm.'+l]=rx((16 if maryam else 19)*s*cos(t-.15))@ry(1.2*s*sin(t));ang['Forearm.'+l]=rx(-11+6*s*cos(t-.32));ang['Hand.'+l]=rx(2.7*s*sin(t-.3))
         if name=='Idle':
             ang['UpperArm.'+l]=rx(2*s*sin(t-.2)+2)@ry(s*(1.6+s*sin(t)))
             ang['Forearm.'+l]=rx(-2.0+1.3*s*sin(t-.5));ang['Hand.'+l]=rx(.8*s*sin(t-.8))
@@ -468,29 +508,30 @@ def pack_weights(file):
     doc['buffers'][0]['byteLength']=len(packed)
     js=json.dumps(doc,separators=(',',':')).encode();js+=b' '*(-len(js)%4)
     file.write_bytes(struct.pack('<4sIII4s',b'glTF',2,28+len(js)+len(packed),len(js),b'JSON')+js+struct.pack('<II',len(packed),0x004E4942)+packed)
-for eco in [False,True]:
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    Ns=20 if eco else 28;Nl=12 if eco else 16
-    B=Surface('Body');F=Surface('Face')
-    rig=armature();portrait();haircap();clothes()
-    # Lower cranium and jaw by 2.5 cm. Compress neck only above collar.
-    for surf in (B,F):
-        for i,p in enumerate(surf.vertices):
-            w=surf.w[i]
-            if w.get('Head',0)==1:dz=.025
-            elif w.get('Neck',0)==1:dz=.025*limit((p.z-1.255)/.105)
-            else:continue
-            for pts in surf.keys.values():
-                pts[i]=pts[i]-V((0,0,dz))
-            surf.vertices[i]=p-V((0,0,dz))
-    body=B.make(rig);face=F.make(rig)
-    sc=bpy.context.scene;sc.render.fps=24;sc.frame_start=1;sc.frame_end=73
-    animate(rig);bpy.context.preferences.filepaths.save_version=0
-    bpy.context.view_layer.objects.active=rig
-    for o in (rig,body,face):o.select_set(True)
-    if not eco:bpy.ops.wm.save_as_mainfile(filepath=str(root/'models/zayd.blend'))
-    for tr in rig.animation_data.nla_tracks:tr.mute=False
-    out=root/'public/models'/('zayd-'+('eco' if eco else 'detail')+'.glb')
-    bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',use_selection=True,export_yup=True,export_animations=True,export_animation_mode='NLA_TRACKS',export_frame_range=False,export_force_sampling=True,export_skins=True,export_morph=True,export_try_sparse_sk=True,export_morph_normal=False,export_morph_tangent=False,export_materials='EXPORT',export_vertex_color='MATERIAL',export_texcoords=False,export_normals=True)
-    pack_weights(out)
-    print(out,out.stat().st_size,sum(len(p.vertices)-2 for o in (body,face) for p in o.data.polygons))
+if __name__=='__main__':
+    for eco in [False,True]:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        Ns=20 if eco else 28;Nl=12 if eco else 16
+        B=Surface('Body');F=Surface('Face')
+        rig=armature();portrait();haircap();clothes()
+        # Lower cranium and jaw by 2.5 cm. Compress neck only above collar.
+        for surf in (B,F):
+            for i,p in enumerate(surf.vertices):
+                w=surf.w[i]
+                if w.get('Head',0)==1:dz=.025
+                elif w.get('Neck',0)==1:dz=.025*limit((p.z-1.255)/.105)
+                else:continue
+                for pts in surf.keys.values():
+                    pts[i]=pts[i]-V((0,0,dz))
+                surf.vertices[i]=p-V((0,0,dz))
+        body=B.make(rig);face=F.make(rig)
+        sc=bpy.context.scene;sc.render.fps=24;sc.frame_start=1;sc.frame_end=73
+        animate(rig);bpy.context.preferences.filepaths.save_version=0
+        bpy.context.view_layer.objects.active=rig
+        for o in (rig,body,face):o.select_set(True)
+        if not eco:bpy.ops.wm.save_as_mainfile(filepath=str(root/'models/zayd.blend'))
+        for tr in rig.animation_data.nla_tracks:tr.mute=False
+        out=root/'public/models'/('zayd-'+('eco' if eco else 'detail')+'.glb')
+        bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',use_selection=True,export_yup=True,export_animations=True,export_animation_mode='NLA_TRACKS',export_frame_range=False,export_force_sampling=True,export_skins=True,export_morph=True,export_try_sparse_sk=True,export_morph_normal=False,export_morph_tangent=False,export_materials='EXPORT',export_vertex_color='MATERIAL',export_texcoords=False,export_normals=True)
+        pack_weights(out)
+        print(out,out.stat().st_size,sum(len(p.vertices)-2 for o in (body,face) for p in o.data.polygons))

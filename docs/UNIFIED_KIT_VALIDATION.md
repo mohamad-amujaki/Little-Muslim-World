@@ -1,3 +1,11 @@
+# v0.9.5 • 28 December 2026
+
+Bun 1.5.0, frozen dependencies. All 165 Vitest tests passed across 12 files. New checks cover human avatar parity, Maryam's motion/face controls and localized Studio selection (SSR/mocked canvas, not live browser). TypeScript and Vite production build passed with the existing Three.js chunk warning (749.83 kB minified). PWA integrity passed for 23 files, 10,073,308 bytes, revision 42abbc04861396f63626. Standalone HTML regenerated.
+
+CPU checks passed for six character and two environment GLBs. Maryam Detail: 21,604 triangles, 945,568 bytes, 2 mesh primitives, 37 bones, 7 facial morphs, 10 digits and 3 body clips. Eco: 12,856 triangles (40.5% reduction), 640,892 bytes, same rig, morphs and clips. Shoulder continuity checked at 542/352 edges (Detail/Eco); each Walk sampled 48 times, ground envelope 0.00249–0.00386 scene units. 245 rear-head coverage rays per LOD, across seven sampled poses, passed; this is a selective check, not a guarantee against all clipping. Blender 4.3.2 reopened Maryam's editable source and validated skeleton, shapes and meshes. Kamil, Noor and village assets unchanged. Actual reimported GLBs were used for the paired stills and Three.js CPU-skinned mesh for silent motion video, with separate preview lighting. Cloth is sculpted and weighted, not dynamically simulated.
+
+Local Chromium executable absent, cloud browser connection to development server refused. No live WebGL, physical-device touch/layout, accessory collision, GPU speed, installation or cold offline results claimed. P23 and human review stay open. No new dependency, save-schema change, network service or publication. See docs/06-OPERATIONS/MARYAM_PLAYTEST_V095.md for manual checks. Art and packaging integrity verified during final packaging. Older reports follow.
+
 # v0.9.4 • 28 December 2026
 
 Bun 1.5.0 installed frozen dependencies. 160 Vitest tests passed across 11 files, including short-arc heading, reduced-motion snap, lighting profile and localized controls (mocked canvas). TypeScript and Vite production build passed. Three.js remains above Vite's 500 kB chunk warning threshold. The offline shell integrity check passed for 23 files (9,753,752 bytes), revision 9d4ecee37e0016e3e31a. Standalone HTML was regenerated from source.

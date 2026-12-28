@@ -1,10 +1,10 @@
-# Little Muslim World — v0.9.4 Bun Edition
+# Little Muslim World — v0.9.5 Bun Edition
 
-**Cinematic Character Polish & Natural Movement • Kamil**
+**Premium Maryam Character Redesign & Character Consistency**
 
-Setelah ekstraksi, buka [galeri perbandingan](art/kamil/index.html) untuk menonton gerak mata dan membandingkan tiga pose dengan versi 0.9.3. Buka [panduan Kamil](art/kamil/README.md) untuk melihat perbandingan, instruksi Blender dan kontrak rig. Coba **Kenali semua sahabat → Kamil → Wajah → Auto** di browser WebGL2. Bandingkan Studio hangat dan Cahaya siang, lalu coba gerakan Jalan dan Sapa. Mode ilustrasi memakai render diam terbaru.
+Setelah ekstraksi, buka [galeri Maryam dan Kamil](art/maryam/index.html) untuk membandingkan visual, gerak dan V0.9.4. Buka [panduan Maryam](art/maryam/README.md) dan [panduan Kamil](art/kamil/README.md). Coba **Kenali semua sahabat → Maryam → Wajah → Auto**, lalu bandingkan Studio hangat dan Cahaya siang. Mode ilustrasi memakai render diam terbaru.
 
-Kamil menggunakan dua GLB baru dengan sepuluh jari, 37 tulang, tiga animasi tubuh dan tujuh kontrol ekspresi. Nama file serta ID simpan tetap `zayd`. Maryam, Noor, desa dan mini-game tetap menggunakan aset yang ada. [Art Bible 0.9.1](art/Little-Muslim-World-Art-Bible-v0.9.1.pdf) memuat arah visual sebelumnya. [Konsep terbaru](art/kamil/concept.png) menjadi acuan khusus Kamil.
+Kamil dan Maryam memiliki sepuluh jari, 37 tulang, tiga animasi tubuh dan tujuh kontrol ekspresi. Maryam mendapat hijab berlipat, gaun peach, sepatu cokelat dan pengendali gerak yang sama dengan Kamil. Nama file/ID simpan tetap. [Art Bible 0.9.1](art/Little-Muslim-World-Art-Bible-v0.9.1.pdf) dan [konsep Maryam](art/plates/02-maryam.png) tetap menjadi arah visual. Noor, desa dan sistem mini-game dipertahankan.
 
 Little Muslim World dikembangkan untuk anak Muslim usia 5–12 tahun dalam bahasa Indonesia dan Inggris. Data pemain disimpan lokal.
 
@@ -14,7 +14,7 @@ Ekstrak ZIP, lalu buka folder **Little-Muslim-World** (folder yang mengandung `p
 
 ### Pilihan A — mainkan demo tanpa setup project
 
-Buka `preview/Little-Muslim-World-Playable-v0.9.4.html` menggunakan browser laptop. Demo v0.9.4 ini bisa dibuka langsung untuk meninjau tampilan. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
+Buka `preview/Little-Muslim-World-Playable-v0.9.5.html` menggunakan browser laptop. Demo v0.9.5 ini bisa dibuka langsung untuk meninjau tampilan. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
 
 ### Pilihan B — jalankan production build yang sudah tersedia
 
@@ -61,7 +61,7 @@ Gunakan alamat Network yang ditampilkan terminal. Hentikan server setelah penguj
 | `public/` | Aset lokal (gambar desa fallback) |
 | `dist/` | Production build untuk demo lokal |
 | `art/` | PDF, 10 lembar acuan, Blender, palet, brief dan prompt |
-| `preview/` | Demo mandiri HTML V0.9.4, untuk review tanpa project |
+| `preview/` | Demo mandiri HTML V0.9.5, untuk review tanpa project |
 | `docs/01-PRODUCT/` | Vision, PRD, business model |
 | `docs/02-GAME-DESIGN/` | Game Design Document dan learning framework |
 | `docs/03-CREATIVE/` | Art direction dan karakter |

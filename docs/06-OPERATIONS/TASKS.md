@@ -29,6 +29,7 @@
 | A03 | Open | Kamil device review | Check garments, hands, satchel, Eco versus Detail, 64/128 px readability and motion on touch devices |
 | A04 | Done (prototype) | Kamil v0.9.3 | Seven facial controls, close-up camera, hair, skin, joined shoulders, tunic folds and offline comparison gallery |
 | A05 | Done (prototype) | Kamil v0.9.4 | Eye and neck refinement, sculpted hair grooves, refined gait/wave/idle, smooth facing and lighting controls |
+| A06 | Done (prototype) | Maryam v0.9.5 | 37 joints, ten fingers, seven face morphs, sculpted hijab and dress, shared human Studio controls; A03/P23 device checks remain |
 
 ## 20 hours
 0–2 read and test; 2–5 setup/architecture; 5–8 scene and camera; 8–11 game logic; 11–14 UX and accessibility; 14–17 data/rewards and localization; 17–20 QA/deployment. Timebox, learn only what blocks the next increment.

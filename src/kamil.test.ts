@@ -15,8 +15,9 @@ describe('Kamil studio review',()=>{
   expect(studioView('zayd',false).offset).toEqual([0,0,0]);
   expect(studioView('zayd',false).still).toBe(false);
  });
- it('never puts Maryam or Noor in a Kamil-specific pose',()=>{
-  for(const a of ['maryam','noor'] as const)expect(studioView(a,true)).toEqual(studioView(a,false));
+ it('gives Maryam both human poses while Noor remains separate',()=>{
+  expect(studioView('maryam',true)).toEqual(studioView('zayd',true));
+  expect(studioView('noor',true)).toEqual(studioView('noor',false));
  });
 });
 
@@ -51,6 +52,7 @@ describe('Kamil v0.9.3 expression controls',()=>{
  it('frames the peci to the chin at portrait zoom, preserving the other friends',()=>{
   const view=studioView('zayd',false,true);
   for(const y of [1.31,1.68])expect(Math.abs(y+view.offset[1]-.8)).toBeLessThan(view.framing[1]/2);
-  expect(studioView('maryam',false,true)).toEqual(studioView('maryam',false));
+  expect(studioView('maryam',false,true)).toEqual(view);
+  expect(studioView('noor',false,true)).toEqual(studioView('noor',false));
  });
 });

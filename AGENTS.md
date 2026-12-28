@@ -1,10 +1,10 @@
 # AGENTS.md — canonical repository instructions
 
-## Kamil • v0.9.4
+## Kamil and Maryam • v0.9.5
 
-A02, A04 and A05 are implemented in the prototype. Preserve all seven face morphs and the reduced motion setting. Review src/kamil-face.ts, src/kamil-motion.ts, src/lighting.ts, src/studio.tsx and art/kamil/index.html. Preserve studio lighting comparison, shortest-arc avatar turn and reduced motion. Start with `art/kamil/README.md` and `art/kamil/concept.png` from the root. The updated Kamil uses 37 joints, including two per digit. Maryam retains 17, Noor 2. Retain the zayd ID, save compatibility and both GLB URLs. Use tools/kamil.py and tools/render_kamil.py for Kamil. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 real-device validation remains open. Earlier instructions for A02 or the 17-joint Kamil rig are historical.
+A02, A04, A05 and A06 are implemented in the prototype. Preserve all seven face morphs and the reduced motion setting. Review src/kamil-face.ts, src/kamil-motion.ts, src/lighting.ts, src/studio.tsx and art/kamil/index.html. Preserve studio lighting comparison, shortest-arc avatar turn and reduced motion. Start with `art/kamil/README.md` and `art/kamil/concept.png` from the root. Kamil and Maryam each use 37 joints, including two per digit, and seven facial morphs. Noor retains 2 joints. Maryam uses independent facial timing, a sculpted lavender hijab, peach dress and reduced motion compatibility. Retain the zayd ID, save compatibility and both GLB URLs. Use tools/kamil.py for Kamil and tools/maryam.py for Maryam. Read art/maryam/README.md, inspect art/maryam/index.html, and run bun run maryam:render or friends:render for asset review. Legacy tools/generate_assets.py only regenerates Noor. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 real-device validation remains open. Earlier instructions for A02 or the 17-joint Kamil rig are historical.
 
-This is Little Muslim World: Ramadan Adventures, original educational browser game prototype v0.9.4 for ages 5–12. Work on existing code, do not create a separate app. Scope: play, learning and social impact; solo founder with AI; budget IDR 1–5 million; EN/ID; browser-first and privacy-first.
+This is Little Muslim World: Ramadan Adventures, original educational browser game prototype v0.9.5 for ages 5–12. Work on existing code, do not create a separate app. Scope: play, learning and social impact; solo founder with AI; budget IDR 1–5 million; EN/ID; browser-first and privacy-first.
 
 ## Read before changes
 - `README.md` and `docs/README.md` (entry points)
@@ -16,7 +16,7 @@ This is Little Muslim World: Ramadan Adventures, original educational browser ga
 - `docs/06-OPERATIONS/TASKS.md`
 - `docs/QA_REPORT.md` and `docs/UNIFIED_KIT_VALIDATION.md` (baseline and verification boundaries)
 
-## Development contract — Bun Edition v0.9.4
+## Development contract — Bun Edition v0.9.5
 - Work in small reversible increments. Build only accepted scope. Propose acceptance criteria, dependencies and risks before implementation.
 - Use the existing React/TypeScript/Vite/Three.js/R3F/Zustand stack with the single canonical `bun.lock` and the Bun version declared in package.json. Bun is the package manager. Keep Node.js available for project tooling; do not force the Bun runtime or swap the Vitest test runner. TypeScript strict; functional components, typed state, small reusable modules. Avoid new dependencies unless justified.
 - Preserve guest-first local save/schema, both locales, keyboard/pointer/touch alternatives, WebGL fallback, no tracking.
@@ -29,7 +29,7 @@ This is Little Muslim World: Ramadan Adventures, original educational browser ga
 - Do not rewrite the codebase or build all ten games at once. Do not delete existing functionality without justification.
 
 ## Verification boundary
-- The application is now v0.9.4; V0.8, V0.7, V0.6, V0.5, V0.4, V0.3 and V0.2 remain separately archived and the earlier Bun migration kit retained v0.1 gameplay. `docs/history/` contains historical npm-based evidence, not active engineering commands. Do not replay old setup steps.
+- The application is now v0.9.5; V0.8, V0.7, V0.6, V0.5, V0.4, V0.3 and V0.2 remain separately archived and the earlier Bun migration kit retained v0.1 gameplay. `docs/history/` contains historical npm-based evidence, not active engineering commands. Do not replay old setup steps.
 
 ## First assignment
 Use `docs/05-PROMPTS/START_HERE.md`. Baseline evaluation first, one accepted bounded task next. Prefer P23 V0.9 physical-device/offline/private beta readiness, P21 V0.8 parent/export QA and P19 V0.7 Arabic learning QA and P17 V0.6 personalization QA and P16 story UX/translation, P14 actual-device exploration, with remaining WebGL performance verification of P05/P13, and record device testing limitations transparently.

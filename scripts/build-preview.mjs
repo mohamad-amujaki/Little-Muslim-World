@@ -17,5 +17,5 @@ try {
  const css=await readFile(join(tmp,'lmw.css'),'utf8');
  const license=(await readFile('public/licenses/NOTO-FONT-COPYRIGHT.txt','utf8')).replaceAll('--','–');
  await mkdir('preview',{recursive:true});
- await writeFile('preview/Little-Muslim-World-Playable-v0.9.4.html','<!doctype html><!-- '+license+' --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f7f4ea"><title>Little Muslim World — Prototype V0.9.4</title><style>'+css+'</style></head><body><div id="root"></div><script>'+js+'</script></body></html>');
+ await writeFile('preview/Little-Muslim-World-Playable-v0.9.5.html','<!doctype html><!-- '+license+' --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f7f4ea"><title>Little Muslim World — Prototype V0.9.5</title><style>'+css+'</style></head><body><div id="root"></div><script>'+js+'</script></body></html>');
 } finally {await rm(tmp,{recursive:true,force:true})}

@@ -35,3 +35,9 @@ export function kamilPose(time:number,form:Expression,clip:Clip,reduced:boolean)
  w.Blink=blink*(1-.20*w.Smile);
  return w;
 }
+
+// Independent timing keeps two friends from blinking and reacting in unison.
+export function humanPose(actor:'zayd'|'maryam',time:number,form:Expression,clip:Clip,reduced:boolean):KamilPose{
+ const phase=actor==='maryam'&&form==='Auto'&&!reduced?1.35:0;
+ return kamilPose(time+phase,form,clip,reduced);
+}

@@ -1,3 +1,5 @@
+[Maryam v0.9.5 • model terbaru, rig, video, galeri dan panduan](maryam/README.md) melanjutkan desain Kamil v0.9.4.
+
 [Kamil v0.9.4 • model terbaru, rig, render dan panduan](kamil/README.md) menggantikan acuan Kamil versi sebelumnya. Materi 0.9.1 dipertahankan sebagai arsip.
 
 # Little Muslim World • Studio visual v0.9.1

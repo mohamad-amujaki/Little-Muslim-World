@@ -1,7 +1,7 @@
 // Exercise the exported GLB through the same Three loader, mixer and skinning used by the app.
 import assert from 'node:assert/strict';
-import {AnimationMixer,Vector3} from 'three';
-export function verifyKamil(scene,animations){
+import {AnimationMixer,Vector3,Raycaster,Quaternion} from 'three';
+export function verifyKamil(scene,animations,actor='zayd'){
  const body=scene.getObjectsByProperty('isSkinnedMesh',true).find(m=>!m.morphTargetDictionary);
  const {skinIndex,skinWeight,position}=body.geometry.attributes;
  const weighted=new Map();
@@ -37,6 +37,7 @@ export function verifyKamil(scene,animations){
    }
   }
  }
+ const headRest=head.getWorldPosition(new Vector3()),qRest=head.getWorldQuaternion(new Quaternion());
  const mixer=new AnimationMixer(scene);
  const run=name=>mixer.clipAction(animations.find(a=>a.name===name)).reset().play();
  const sample=t=>{mixer.setTime(t);scene.updateMatrixWorld(true)};
@@ -67,14 +68,37 @@ export function verifyKamil(scene,animations){
  }
  mixer.stopAllAction();mixer.uncacheRoot(scene);
  const min=Math.min(...ground),max=Math.max(...ground);
- console.log('Kamil ground envelope',min,max);
+ console.log(actor+' ground envelope',min,max);
  assert.ok(min>-.008&&max<.012,'Foot contact during Walk');
- return {neckSpan:+neckSpan.toFixed(3),loopContinuity:true,shoulderEdges:tunicGeometry(body),digits:fingers.length,walkSamples:ground.length,groundRange:[min,max].map(v=>+v.toFixed(5))};
+ const result={neckSpan:+neckSpan.toFixed(3),loopContinuity:true,shoulderEdges:tunicGeometry(body,actor),digits:fingers.length,walkSamples:ground.length,groundRange:[min,max].map(v=>+v.toFixed(5))};
+ if(actor==='maryam'){
+  const face=scene.getObjectsByProperty('isSkinnedMesh',true).find(m=>m.morphTargetDictionary);
+  const ray=new Raycaster();let count=0;
+  function occlusion(){
+   scene.updateMatrixWorld(true);
+   const q=head.getWorldQuaternion(new Quaternion()).multiply(qRest.clone().invert());
+   const origin=head.getWorldPosition(new Vector3());
+   const d=new Vector3(0,0,1).applyQuaternion(q);
+   for(const x of [-.09,-.06,-.03,0,.03,.06,.09])for(const y of [1.37,1.42,1.47,1.52,1.57]){
+    const o=new Vector3(x,y,-2).sub(headRest).applyQuaternion(q).add(origin);
+    ray.set(o,d);const hits=ray.intersectObjects([face,body],false);
+    assert.ok(hits.length&&hits[0].object===body,'Hijab must occlude rear face '+x+','+y);count++;
+   }
+  }
+  occlusion();
+  for(const [name,frames] of [['Idle',[.5,1.25]],['Wave',[.5,31/24]],['Walk',[.21,.71]]]){
+   mixer.stopAllAction();run(name);
+   for(const t of frames){sample(t);occlusion()}
+  }
+  mixer.stopAllAction();mixer.uncacheRoot(scene);
+  result.rearCoverageRays=count;
+ }
+ return result;
 }
 
 // A single garment island must connect each cuff to the torso. The sleeve seam
 // must have exactly two incident faces with opposite edge directions.
-function tunicGeometry(mesh){
+function tunicGeometry(mesh,actor){
  const {index,attributes:{position:p}}=mesh.geometry;
  const parent=Array.from({length:p.count},(_,i)=>i);
  function find(i){while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
@@ -96,8 +120,10 @@ function tunicGeometry(mesh){
   a[0]=Math.min(a[0],p.getX(i));a[1]=Math.max(a[1],p.getX(i));a[2]=Math.max(a[2],p.getY(i));
   spans.set(key,a);
  }
- assert.ok([...spans.values()].some(([l,r,h])=>l<-.31&&r>.31&&h>1.21),'Both sleeves must join the trunk');
- assert.ok(edges.size>100);
- for(const [key,[a,b]] of edges)assert.ok(a===1&&b===1,'Open or reversed shoulder edge '+key);
- return edges.size;
+ const garment=[...spans.entries()].find(([, [l,r,h]])=>l<-.31&&r>.31&&h>1.21);
+ assert.ok(garment,'Both sleeves must join the trunk');
+ const checked=[...edges.entries()].filter(([key])=>actor!=='maryam'||find(Number(key.split(':')[0]))===garment[0]);
+ assert.ok(checked.length>100);
+ for(const [key,[a,b]] of checked)assert.ok(a===1&&b===1,'Open or reversed shoulder edge '+key);
+ return checked.length;
 }

@@ -1,13 +1,18 @@
 """Render game GLBs after loading into Blender. Usage in art/kamil/README.md."""
 from pathlib import Path
 from mathutils import Vector
-import bpy,math,sys
+import bpy,math,sys,os
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['hero']
 root=Path.cwd()
+actor=os.environ.get("LMW_RENDER_ACTOR","zayd")
+assert actor in ("zayd","maryam")
+art=Path(os.environ.get("LMW_ART_DIR",str(root/"art"/("kamil" if actor=="zayd" else "maryam"))))
+modelroot=Path(os.environ.get("LMW_MODEL_ROOT",str(root/"public/models")))
+art.mkdir(parents=True,exist_ok=True)
 for mode in args:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene;sc.render.fps=24
-    bpy.ops.import_scene.gltf(filepath=str(root/'public/models'/('zayd-eco.glb' if 'eco' in mode else 'zayd-detail.glb')))
+    bpy.ops.import_scene.gltf(filepath=str(modelroot/(actor+('-eco.glb' if 'eco' in mode else '-detail.glb'))))
     rig=next(o for o in sc.objects if o.type=='ARMATURE')
     face=next(o for o in sc.objects if o.type=='MESH' and o.data.shape_keys)
     clip='Wave' if any(x in mode for x in ('hero','wave','palm','portrait')) else 'Walk' if 'walk' in mode else 'Idle'
@@ -53,5 +58,5 @@ for mode in args:
         bpy.context.object.data.materials.append(m)
     sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG'
     if 'portrait' in mode:sc.render.image_settings.file_format='WEBP';sc.render.image_settings.quality=92
-    sc.render.filepath=str(root/'public/portraits/zayd.webp' if 'portrait' in mode else root/'art/kamil'/(mode+'.png'))
+    sc.render.filepath=str(root/'public/portraits'/(actor+'.webp') if 'portrait' in mode else art/(mode+'.png'))
     bpy.ops.render.render(write_still=True)

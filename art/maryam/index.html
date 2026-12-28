@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maryam • Studi karakter 0.9.5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf5ea;color:#193c33;font:16px/1.55 system-ui,sans-serif}
+main,header{max-width:1080px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b7c6b5}
+header b{font-family:Georgia,serif}small,summary,b.label{letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;font-weight:750}
+a{color:#126254}h1,h2{font:normal 2.5rem/1.05 Georgia,serif;margin:.35em 0}h1{font-size:clamp(3.4rem,8vw,6rem)}
+p{max-width:68ch}section{padding:22px 0 36px}section+section{border-top:1px solid #c6cbbb}
+.hero,.duo,.grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+video,img{display:block;max-width:100%;width:100%;border-radius:20px}video{background:#e4d7be;aspect-ratio:1}figure{margin:0}
+.left small{color:#a25228}.pill{display:inline-block;border-radius:24px;background:#184e43;color:#fff;padding:12px 22px;text-decoration:none}
+figcaption{padding:10px 0;font-size:.91rem}figcaption b{color:#15584c}
+button{padding:12px 16px;min-height:44px;border-radius:22px;border:1px solid #9cafa2;font:inherit;cursor:pointer;background:transparent;color:inherit}
+button[aria-pressed=true]{background:#184e43;color:white}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.grid{grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:680px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.duo{gap:8px}main,header{padding:16px}h2{font-size:1.9rem}header{font-size:.9rem}button{padding:9px 12px}img{border-radius:12px}}
+</style></head>
+<body><header><b>✦ &nbsp; Little Muslim World</b><small>Studio &nbsp; 0.9.5</small></header><main>
+<section class="hero"><div class="left"><small>Sahabat desa</small><h1>Maryam</h1><p>Hijab lavender, gaun peach, wajah ekspresif, dan sepuluh jari. Lihat lirikan, senyum, salam dan langkah Maryam.</p><p><a class="pill" href="../../preview/Little-Muslim-World-Playable-v0.9.5.html">Buka game</a></p><p>Di game pilih Kenali semua sahabat → Maryam → Wajah, lalu Auto. Bandingkan Studio hangat dan Cahaya siang.</p></div><video controls playsinline muted loop preload="none" poster="bust-wave.png" src="Maryam-v0.9.5.mp4"></video></section>
+<section><h2>Sahabat dalam satu studio</h2><img src="friends.png" alt="Kamil dan Maryam pada skala asli dalam pencahayaan yang sama"><p>Periksa konsistensi proporsi, warna kulit, ekspresi dan detail kostum. Kedua model memiliki 37 tulang dan tujuh morph. <a href="../kamil/index.html">Tinjau Kamil</a>.</p></section>
+<section><h2>Bandingkan dua versi</h2><p>Model Maryam V0.9.4 dan V0.9.5 menggunakan sudut render yang sama.</p><div class="bar"><button aria-pressed="true" data-pose="hero">Melambai</button><button aria-pressed="false" data-pose="face-three">Wajah ¾</button><button aria-pressed="false" data-pose="front">Berdiri</button></div><div class="duo"><figure><img id="old" src="before/hero.png" alt="Maryam versi awal"><figcaption>V0.9.4</figcaption></figure><figure><img id="fresh" src="hero.png" alt="Maryam versi baru"><figcaption><b>V0.9.5</b></figcaption></figure></div></section>
+<section><h2>Ekspresi dan lipatan</h2><div class="grid"><figure><img src="face-brow.png" alt="Alis terangkat"><figcaption>Penasaran</figcaption></figure><figure><img src="face-left.png" alt="Mata melirik"><figcaption>Melirik</figcaption></figure><figure><img src="face-blink.png" alt="Mata tertutup"><figcaption>Berkedip</figcaption></figure><figure><img src="face-laugh.png" alt="Tertawa"><figcaption>Tertawa</figcaption></figure></div><div class="grid"><figure><img src="front.png" alt="Depan"><figcaption>Depan</figcaption></figure><figure><img src="side.png" alt="Samping"><figcaption>Samping</figcaption></figure><figure><img src="back.png" alt="Belakang"><figcaption>Belakang</figcaption></figure><figure><img src="eco-wave.png" alt="Mode Eco melambai"><figcaption>Eco</figcaption></figure></div><p>Render berasal dari GLB aktual dan memakai pencahayaan Blender/CPU yang berbeda dari browser. <a href="../plates/02-maryam.png">Konsep Maryam</a> · <a href="walk-7.png">Langkah</a> · <a href="palm.png">Telapak</a></p></section></main>
+<script>const buttons=document.querySelectorAll('button[data-pose]');for(const b of buttons)b.onclick=()=>{const name=b.dataset.pose+'.png';document.getElementById('old').src='before/'+name;document.getElementById('fresh').src=name;for(const a of buttons)a.setAttribute('aria-pressed',String(a===b));};</script></body></html>

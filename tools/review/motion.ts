@@ -2,8 +2,9 @@
 import {readFileSync,writeSync} from 'node:fs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {AnimationMixer,Vector3,SkinnedMesh} from 'three';
-import {kamilPose,channels} from '../../src/kamil-face';
-const bytes=readFileSync('public/models/zayd-detail.glb');
+import {humanPose,channels} from '../../src/kamil-face';
+const actor=process.argv[2]==='maryam'?'maryam':'zayd';
+const bytes=readFileSync('public/models/'+actor+'-detail.glb');
 const {scene,animations}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'');
 const mixer=new AnimationMixer(scene);
 const idle=mixer.clipAction(animations.find(c=>c.name==='Idle')!).play();
@@ -37,7 +38,7 @@ for(let frame=0;frame<356;frame++){
  const waving=ease((t-6.04)/.48)*(1-ease((t-8.62)/.55));
  const widen=ease((t-5.16)/1.48)*(1-ease((t-8.75)/1.91));
  const full=ease((t-10.1)/1.2);
- const weights=kamilPose(t,'Auto',walking>.5?'Walk':waving>.5?'Wave':'Idle',false);
+ const weights=humanPose(actor,t,'Auto',walking>.5?'Walk':waving>.5?'Wave':'Idle',false);
  idle.setEffectiveWeight((1-waving)*(1-walking));wave.setEffectiveWeight(waving*(1-walking));walk.setEffectiveWeight(walking);walk.time=t%walk.getClip().duration;
  idle.time=t%idle.getClip().duration;wave.time=clamp((t-6.36)/2.56)*2.53;
  mixer.update(0);

@@ -1,10 +1,12 @@
+[Maryam v0.9.5 • premium human model and character consistency](../art/maryam/README.md)
+
 [Kamil v0.9.4 • model, rig, QA and handoff](../art/kamil/README.md)
 
 # Founder documentation — integrated into the application repository
 
 [Art Bible v0.9.1](../art/README.md) · [Visual production brief](../art/production/BRIEF.md) · [Codex / Claude Code](../art/production/PROMPTS.md)
 
-All previous founder kit subjects are retained. This is the v0.9.4 Bun Edition. The active instructions all use Bun.
+All previous founder kit subjects are retained. This is the v0.9.5 Bun Edition. The active instructions all use Bun.
 
 ## Reading order
 1. [Product Vision](01-PRODUCT/PRODUCT_VISION.md), [Product Requirements](01-PRODUCT/PRODUCT_REQUIREMENTS.md), [Business Model](01-PRODUCT/BUSINESS_MODEL.md)

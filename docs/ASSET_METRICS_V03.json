@@ -72,11 +72,11 @@
   {
     "actor": "maryam",
     "lod": "detail",
-    "bytes": 810812,
-    "triangles": 18938,
+    "bytes": 945568,
+    "triangles": 21604,
     "drawCalls": 2,
-    "bones": 17,
-    "blendedVertices": 240,
+    "bones": 37,
+    "blendedVertices": 2870,
     "clips": [
       "Idle",
       "Walk",
@@ -85,18 +85,34 @@
     "morphs": [
       "Blink",
       "Smile",
-      "Surprise"
+      "Surprise",
+      "LookLeft",
+      "LookRight",
+      "BrowLift",
+      "Laugh"
     ],
-    "waveRaise": 0.69
+    "waveRaise": 0.46,
+    "anatomy": {
+      "neckSpan": 0.11,
+      "loopContinuity": true,
+      "shoulderEdges": 542,
+      "digits": 10,
+      "walkSamples": 48,
+      "groundRange": [
+        0.00249,
+        0.00386
+      ],
+      "rearCoverageRays": 245
+    }
   },
   {
     "actor": "maryam",
     "lod": "eco",
-    "bytes": 497668,
-    "triangles": 10838,
+    "bytes": 640892,
+    "triangles": 12856,
     "drawCalls": 2,
-    "bones": 17,
-    "blendedVertices": 140,
+    "bones": 37,
+    "blendedVertices": 1424,
     "clips": [
       "Idle",
       "Walk",
@@ -105,9 +121,25 @@
     "morphs": [
       "Blink",
       "Smile",
-      "Surprise"
+      "Surprise",
+      "LookLeft",
+      "LookRight",
+      "BrowLift",
+      "Laugh"
     ],
-    "waveRaise": 0.69
+    "waveRaise": 0.46,
+    "anatomy": {
+      "neckSpan": 0.11,
+      "loopContinuity": true,
+      "shoulderEdges": 352,
+      "digits": 10,
+      "walkSamples": 48,
+      "groundRange": [
+        0.00249,
+        0.00386
+      ],
+      "rearCoverageRays": 245
+    }
   },
   {
     "actor": "noor",

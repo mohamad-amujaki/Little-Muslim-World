@@ -1,3 +1,7 @@
+# v0.9.5 • 28 December 2026
+
+Maryam is rebuilt with the shared premium human anatomy, 37 joints, ten fingers, seven facial morphs, sculpted lavender hijab and peach dress, a shorter gait and independent facial timing. Both human actors have the same close-up, greeting, movement, lighting and reduced motion controls. Kamil, Noor, village assets, save schema and learning/gameplay content are unchanged. See art/maryam/index.html and docs/QA_REPORT.md.
+
 # v0.9.4 • 28 December 2026
 
 Kamil has a shorter neck, softer eye shapes, fuller iris color and sculpted hair grooves. Refined body clips, longer crossfades and shortest-arc facing in exploration. Warm/Daylight studio modes with a tighter shadow frustum and revised world lighting. No new dependencies or save changes. See art/kamil/index.html and docs/QA_REPORT.md.

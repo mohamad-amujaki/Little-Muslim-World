@@ -19,7 +19,7 @@ for(const actor of ['zayd','maryam','noor']){
   assert.ok(primitives.every(p=>p.attributes.COLOR_0!==undefined&&p.attributes.JOINTS_0!==undefined&&p.attributes.WEIGHTS_0!==undefined));
   assert.ok(tris<28000&&b.length<1_200_000,`${file}: GLB budget`);
   const gltf=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
-  const bones=gltf.scene.getObjectsByProperty('isBone',true);assert.equal(bones.length,actor==='noor'?2:actor==='zayd'?37:17);
+  const bones=gltf.scene.getObjectsByProperty('isBone',true);assert.equal(bones.length,actor==='noor'?2:37);
   const meshes=gltf.scene.getObjectsByProperty('isSkinnedMesh',true);assert.equal(meshes.length,2);
   let blended=0;
   for(const mesh of meshes){const w=mesh.geometry.getAttribute('skinWeight');for(let i=0;i<w.count;i++){const weights=[w.getX(i),w.getY(i),w.getZ(i),w.getW(i)];assert.ok(Math.abs(weights.reduce((a,b)=>a+b,0)-1)<.015);if(weights.filter(x=>x>.02).length>1)blended++;}}
@@ -31,7 +31,7 @@ for(const actor of ['zayd','maryam','noor']){
   const face=motion.getObjectsByProperty('isSkinnedMesh',true).find(x=>x.morphTargetDictionary);
   const siblingFace=sibling.getObjectsByProperty('isSkinnedMesh',true).find(x=>x.morphTargetDictionary);
   assert.ok(face&&siblingFace);
-  for(const name of (actor==='zayd'?['Blink','Smile','Surprise','LookLeft','LookRight','BrowLift','Laugh']:['Blink','Smile','Surprise'])){
+  for(const name of (actor!=='noor'?['Blink','Smile','Surprise','LookLeft','LookRight','BrowLift','Laugh']:['Blink','Smile','Surprise'])){
    const k=face.morphTargetDictionary[name];assert.ok(Number.isInteger(k));
    const attr=face.geometry.morphAttributes.position[k];let i=-1;for(let ix=0;ix<attr.count;ix++){if(Math.abs(attr.getX(ix))+Math.abs(attr.getY(ix))+Math.abs(attr.getZ(ix))>.002){i=ix;break}}
    assert.ok(i>=0,`${name} actually changes vertices`);
@@ -55,7 +55,7 @@ for(const actor of ['zayd','maryam','noor']){
   for(let i=0;i<n;i+=Math.max(1,Math.floor(n/240))){if(source.getVertexPosition(i,new Vector3()).distanceTo(cloneBody.getVertexPosition(i,new Vector3()))>.015){moved=true;break}}
   assert.ok(moved,'vertices deform during Wave');mixer.stopAllAction();
   const data={actor,lod,bytes:b.length,triangles:tris,drawCalls:primitives.length,bones:bones.length,blendedVertices:blended,clips:names,morphs:Object.keys(face.morphTargetDictionary),waveRaise:Number((raised.y-initial.y).toFixed(3))};
-  if(actor==='zayd')data.anatomy=verifyKamil(clone(gltf.scene),gltf.animations);
+  if(actor!=='noor')data.anatomy=verifyKamil(clone(gltf.scene),gltf.animations,actor);
   if(lod==='detail')detail=data;else{assert.ok(tris<detail.triangles*.80,'Eco triangle reduction >= 20%');assert.ok(b.length<detail.bytes,'Eco size reduction')}
   report.push(data);console.log('PASS',JSON.stringify(data));
  }
