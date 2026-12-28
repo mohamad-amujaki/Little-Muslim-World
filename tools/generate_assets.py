@@ -261,10 +261,5 @@ def export(name,eco):
         for t in rig.animation_data.nla_tracks:t.mute=True
         pose(rig,{})
         render(name,rig,body,face)
-# Keep the historic generator available, but never overwrite either premium human.
-if args.only=='zayd':
-    raise SystemExit('For Kamil run blender -b --python-exit-code 1 -P tools/kamil.py from the project root.')
-if args.only=='maryam':
-    raise SystemExit('For Maryam run blender -b --python-exit-code 1 -P tools/maryam.py from the project root.')
-for name in ['noor']:
-    for eco in [False,True]:export(name,eco)
+# Historical v0.3 reference only; use the new generators for all three actors.
+raise SystemExit('Use tools/kamil.py, tools/maryam.py or tools/noor.py for current assets.')

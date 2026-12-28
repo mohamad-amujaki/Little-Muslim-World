@@ -65,3 +65,18 @@ const maryamGallery=read('art/maryam/index.html','utf8');
 for(const [,ref] of maryamGallery.matchAll(/(?:src|href|poster)="([^"]+)"/g))assert.ok(existsSync('art/maryam/'+ref),ref);
 for(const pose of ['front','face-three','hero'])assert.ok(!read('art/maryam/'+pose+'.png').equals(read('art/maryam/before/'+pose+'.png')));
 console.log('PASS | Maryam in game and offline HTML | character consistency gallery');
+for(const lod of ['detail','eco']){
+ const name='models/noor-'+lod+'.glb',bytes=read('public/'+name);
+ assert.deepEqual(bytes,read('dist/'+name));
+ assert.ok(html.includes('data:model/gltf-binary;base64,'+bytes.toString('base64')));
+}
+for(const image of ['noor','noor-reaction-curious','noor-reaction-happy']){
+ const path='portraits/'+image+'.webp';assert.ok(html.includes('data:image/webp;base64,'+read('public/'+path).toString('base64')));
+}
+for(const [dir,imgs] of [['art/noor',['hero','front','side','back','laugh','blink','surprise','look','curious','cheer','eco-wave','before/front']],['art/ecosystem',['friends',...['kamil','maryam'].flatMap(a=>['run','hop','cheer','share','read'].map(c=>a+'/'+c))]]])
+ for(const img of imgs)assert.equal(read(dir+'/'+img+'.png').toString('ascii',1,4),'PNG');
+const ecosystem=read('art/ecosystem/index.html','utf8');
+for(const [,ref] of ecosystem.matchAll(/(?:src|href|poster)="([^"]+)"/g)) assert.ok(existsSync('art/ecosystem/'+ref),ref);
+assert.ok(!read('art/noor/front.png').equals(read('art/noor/before/front.png')));
+for(const label of ['Pendamping Noor','Sapa sahabat','Semua sahabat bersama','Kenali huruf Arab'])assert.ok(html.includes(label),label);
+console.log('PASS | Noor companion and new expressions | motion library | all three actor gallery');

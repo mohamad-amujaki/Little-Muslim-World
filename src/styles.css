@@ -237,3 +237,26 @@ footer button,.studio-link{min-height:44px}.motion-option{min-height:48px}.motio
 .kamil-views button{flex:1 1 auto;min-height:46px;border-radius:14px;border:1px solid #b7d2bf;color:#16554b;background:#e5f2e5;font-weight:800;padding:7px 9px}
 .kamil-views button[aria-pressed=true]{color:white;background:#206557}
 @media(min-width:651px) and (min-height:640px){.character-studio .studio-stage{position:sticky;top:12px}}
+
+/* V0.9.6 — Noor's actions are identical in the 3D and illustrated maps. */
+.companion-panel{border-top:1px solid #e6dfce;display:grid;gap:8px;padding:14px 16px;background:#fffaf0}
+.companion-title{display:flex;align-items:center;gap:10px;min-width:0}
+.companion-title img{width:49px;height:49px;object-fit:cover;object-position:center;border:2px solid #e6bd60;border-radius:16px;background:#ffedbd}
+.companion-title h2{margin:0;font-size:1.08rem;line-height:1.2;color:#214d42}
+.companion-title small{font-size:.8rem;color:#53665c}
+.companion-toggle{margin-left:auto;flex-shrink:0}
+.companion-panel p{font-size:.87rem;margin:0;color:#45584e}
+.companion-actions{display:flex;flex-wrap:wrap;gap:7px}
+.companion-actions button,.companion-toggle{min-height:44px;font-size:.83rem;flex:1 1 auto}
+.companion-toggle{flex:0 0 auto}
+.map-companion{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:3;width:36px;height:36px;border-radius:50%;border:2px solid #bc8b2e;background:#ffda72;box-shadow:0 2px 5px #59503155;overflow:hidden}
+.map-companion img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:480px){.companion-panel{padding:11px}.companion-actions{display:grid;grid-template-columns:1fr 1fr}.companion-actions .primary{grid-column:1/-1}.map-companion{width:30px;height:30px}}
+.studio-together{min-height:44px}
+.studio-trio{display:flex;align-items:center;justify-content:center;gap:6px;position:absolute;inset:0;padding:12px}
+.studio-trio figure{min-width:0;flex:1;margin:0;display:grid;text-align:center;gap:4px}
+.studio-trio img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#f8e9d3;border-radius:12px}
+.studio-trio figcaption{color:#315345;font-size:.88rem;font-weight:700}
+.guide-response{display:flex;align-items:flex-start;gap:10px}
+.guide-response img{width:60px;height:60px;flex:0 0 60px;object-fit:cover;border-radius:15px;border:1px solid #e1d6a6;background:#fff4d3}
+.guide-response div{min-width:0}

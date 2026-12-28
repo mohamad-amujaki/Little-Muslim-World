@@ -1,3 +1,5 @@
+[V0.9.6 • Character ecosystem dan Noor companion](../art/ecosystem/README.md)
+
 [Maryam v0.9.5 • premium human model and character consistency](../art/maryam/README.md)
 
 [Kamil v0.9.4 • model, rig, QA and handoff](../art/kamil/README.md)

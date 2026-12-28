@@ -7,7 +7,7 @@ export const ACTOR_NAMES:Readonly<Record<Actor,string>>=Object.freeze({
 });
 export const isHuman=(actor:Actor):actor is 'zayd'|'maryam'=>actor!=='noor';
 export type Lod = 'eco'|'detail';
-export type Clip = 'Idle'|'Walk'|'Wave';
+export type Clip = 'Idle'|'Walk'|'Wave'|'Run'|'Hop'|'Cheer'|'Share'|'Read';
 export type Expression = 'Auto'|'Neutral'|'Smile'|'Blink'|'Surprise'|'LookLeft'|'LookRight'|'BrowLift'|'Laugh';
 export const ASSETS:Record<Actor,Record<Lod,string>>={
  zayd:{eco:'/models/zayd-eco.glb',detail:'/models/zayd-detail.glb'},
@@ -15,6 +15,7 @@ export const ASSETS:Record<Actor,Record<Lod,string>>={
  noor:{eco:'/models/noor-eco.glb',detail:'/models/noor-detail.glb'}
 };
 export const PORTRAITS:Record<Actor,string>={zayd:'/portraits/zayd.webp',maryam:'/portraits/maryam.webp',noor:'/portraits/noor.webp'};
+export const GUIDE_PORTRAITS={curious:'/portraits/noor-reaction-curious.webp',happy:'/portraits/noor-reaction-happy.webp'};
 export const lodFor=(detail:boolean):Lod=>detail?'detail':'eco';
 export const clipFor=(walking:boolean,waving:boolean):Clip=>walking?'Walk':waving?'Wave':'Idle';
 export function faceWeights(time:number,expression:Expression='Auto',reduced=false,phase=0){

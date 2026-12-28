@@ -10,7 +10,7 @@ assert.equal(m.start_url,'/');assert.equal(m.scope,'/');assert.equal(m.display,'
 assert(m.icons.some(i=>i.purpose==='maskable'));assert(m.icons.some(i=>i.sizes==='192x192'));assert(m.icons.some(i=>i.sizes==='512x512'));
 for(const i of m.icons){assert(meta.files.includes(i.src));const png=await readFile('dist'+i.src);assert.equal(png.subarray(1,4).toString(),'PNG');assert.equal(png.readUInt32BE(16),Number(i.sizes.split('x')[0]));assert.equal(png.readUInt32BE(20),Number(i.sizes.split('x')[1]));}
 assert.equal(meta.files.filter(p=>p.endsWith('.glb')).length,8);
-assert.equal(meta.files.filter(p=>p.endsWith('.webp')).length,4);
+assert.deepEqual(meta.files.filter(p=>p.endsWith('.webp')).sort(),['/portraits/maryam.webp','/portraits/noor-reaction-curious.webp','/portraits/noor-reaction-happy.webp','/portraits/noor.webp','/portraits/zayd.webp','/village-fallback.webp']);
 assert(meta.files.includes('/index.html'));assert(meta.files.includes('/manifest.webmanifest'));assert(meta.files.some(p=>p.endsWith('.woff2')||p.endsWith('.ttf')||p.endsWith('.css')));
 assert(meta.files.every(p=>p.startsWith('/')&&!p.startsWith('//')&&!p.includes('..')));
 console.log('PWA verification passed:',meta.files.length,'files;',meta.bytes,'bytes; revision',meta.revision);

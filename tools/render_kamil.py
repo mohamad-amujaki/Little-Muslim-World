@@ -15,10 +15,10 @@ for mode in args:
     bpy.ops.import_scene.gltf(filepath=str(modelroot/(actor+('-eco.glb' if 'eco' in mode else '-detail.glb'))))
     rig=next(o for o in sc.objects if o.type=='ARMATURE')
     face=next(o for o in sc.objects if o.type=='MESH' and o.data.shape_keys)
-    clip='Wave' if any(x in mode for x in ('hero','wave','palm','portrait')) else 'Walk' if 'walk' in mode else 'Idle'
+    clip=next((x.title() for x in ('run','hop','cheer','share','read') if mode.startswith(x)),None) or ('Wave' if any(x in mode for x in ('hero','wave','palm','portrait')) else 'Walk' if 'walk' in mode else 'Idle')
     for track in rig.animation_data.nla_tracks:track.mute=True
     rig.animation_data.action=next(a for a in bpy.data.actions if a.name.startswith(clip))
-    frame=next((int(c) for c in mode.split('-') if c.isdigit()),31 if clip=='Wave' else 1)
+    frame=next((int(c) for c in mode.split('-') if c.isdigit()),31 if clip=='Wave' else 10 if clip=='Run' else 19 if clip=='Hop' else 25 if clip=='Cheer' else 31 if clip=='Share' else 37 if clip=='Read' else 1)
     sc.frame_set(frame)
     expr='Blink' if 'blink' in mode else 'Surprise' if 'wow' in mode else 'Smile'
     for label,key in [('laugh','Laugh'),('left','LookLeft'),('right','LookRight'),('brow','BrowLift')]:
@@ -40,7 +40,7 @@ for mode in args:
     m=bpy.data.materials.new('Ground');m.diffuse_color=(.70,.62,.49,1);bpy.context.object.data.materials.append(m)
     cam=bpy.data.objects.new('Studio Camera',bpy.data.cameras.new('Camera'));sc.collection.objects.link(cam);sc.camera=cam
     angle=math.radians(90 if 'side' in mode else 180 if 'back' in mode else 29 if 'three' in mode else 10 if clip=='Wave' else 0)
-    target=Vector((-.064 if clip=='Wave' else 0,0,.851));scale=1.925
+    target=Vector((-.064 if clip=='Wave' else 0,0,.851));scale=2.10 if clip=='Hop' else 1.925
     if 'face' in mode:target=Vector((0,0,1.430));scale=.565;sc.render.resolution_y=640
     if 'bust' in mode:
         target=Vector((-.064,-.02,1.255));scale=1.07;sc.render.resolution_x=1080;sc.render.resolution_y=1080

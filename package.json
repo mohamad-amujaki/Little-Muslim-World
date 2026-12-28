@@ -1,6 +1,6 @@
 {
   "name": "little-muslim-world",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,7 +16,10 @@
     "kamil:render": "blender -b --python-exit-code 1 -P tools/render_kamil.py -- portrait bust-wave hero face-three face-laugh face-left face-brow face-blink front side back eco-wave palm walk-1",
     "maryam:build": "blender -b --python-exit-code 1 -P tools/maryam.py",
     "maryam:render": "LMW_RENDER_ACTOR=maryam blender -b --python-exit-code 1 -P tools/render_kamil.py -- portrait bust-wave hero face-three face-laugh face-left face-brow face-blink front side back eco-wave palm walk-7 walk-19",
-    "friends:render": "blender -b --python-exit-code 1 -P tools/render_pair.py"
+    "friends:render": "blender -b --python-exit-code 1 -P tools/render_pair.py",
+    "noor:build": "blender -b --python-exit-code 1 -P tools/noor.py",
+    "noor:render": "blender -b --python-exit-code 1 -P tools/render_noor.py -- portrait hero front side back laugh blink surprise look curious cheer eco-wave reaction-happy reaction-curious",
+    "ecosystem:render": "blender -b --python-exit-code 1 -P tools/render_ecosystem.py"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

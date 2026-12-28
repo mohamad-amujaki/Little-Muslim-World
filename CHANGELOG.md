@@ -1,3 +1,7 @@
+# v0.9.6 • 28 December 2026
+
+Noor is a rounded original star companion with seven joints and seven expressions. Kamil and Maryam retain the same meshes, rig and core locomotion; Run, Hop, Cheer, Share and Read are added. Studio offers a three-friend scene and preview props. The optional guide follows safe routes, can rest, greet and talk, and suggests curated stories/Arabic Adventure. The same controller works in the illustrated map. No new dependency or save fields. See art/ecosystem/index.html and docs/QA_REPORT.md.
+
 # v0.9.5 • 28 December 2026
 
 Maryam is rebuilt with the shared premium human anatomy, 37 joints, ten fingers, seven facial morphs, sculpted lavender hijab and peach dress, a shorter gait and independent facial timing. Both human actors have the same close-up, greeting, movement, lighting and reduced motion controls. Kamil, Noor, village assets, save schema and learning/gameplay content are unchanged. See art/maryam/index.html and docs/QA_REPORT.md.

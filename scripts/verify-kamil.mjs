@@ -74,21 +74,21 @@ export function verifyKamil(scene,animations,actor='zayd'){
  if(actor==='maryam'){
   const face=scene.getObjectsByProperty('isSkinnedMesh',true).find(m=>m.morphTargetDictionary);
   const ray=new Raycaster();let count=0;
-  function occlusion(){
-   scene.updateMatrixWorld(true);
+  function occlusion(label='Rest'){
+   scene.updateMatrixWorld(true);body.computeBoundingSphere();face.computeBoundingSphere();body.computeBoundingBox();face.computeBoundingBox();
    const q=head.getWorldQuaternion(new Quaternion()).multiply(qRest.clone().invert());
    const origin=head.getWorldPosition(new Vector3());
    const d=new Vector3(0,0,1).applyQuaternion(q);
    for(const x of [-.09,-.06,-.03,0,.03,.06,.09])for(const y of [1.37,1.42,1.47,1.52,1.57]){
     const o=new Vector3(x,y,-2).sub(headRest).applyQuaternion(q).add(origin);
     ray.set(o,d);const hits=ray.intersectObjects([face,body],false);
-    assert.ok(hits.length&&hits[0].object===body,'Hijab must occlude rear face '+x+','+y);count++;
+    assert.ok(hits.length&&hits[0].object===body,'Hijab must occlude rear face '+x+','+y+' '+label);count++;
    }
   }
   occlusion();
-  for(const [name,frames] of [['Idle',[.5,1.25]],['Wave',[.5,31/24]],['Walk',[.21,.71]]]){
+  for(const [name,frames] of [['Idle',[.5,1.25]],['Wave',[.5,31/24]],['Walk',[.21,.71]],['Run',[.18,.48]],['Hop',[.4,.75]],['Cheer',[.4,1]],['Share',[.7,1.2]],['Read',[1,1.7]]]){
    mixer.stopAllAction();run(name);
-   for(const t of frames){sample(t);occlusion()}
+   for(const t of frames){sample(t);occlusion(name+' '+t)}
   }
   mixer.stopAllAction();mixer.uncacheRoot(scene);
   result.rearCoverageRays=count;

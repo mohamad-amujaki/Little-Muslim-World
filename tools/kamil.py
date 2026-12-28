@@ -429,27 +429,43 @@ def armature():
     bpy.ops.object.mode_set(mode='OBJECT')
     return rig
 def pose(rig,name='Idle',u=0):
-    t=u*pi*2;ang={};loc=0;maryam=character=='maryam'
+    t=u*pi*2;ang={};loc=0;maryam=character=='maryam';gait=name in ('Walk','Run');run=name=='Run';hop=name=='Hop';gesture=name in ('Cheer','Share','Read')
     if name=='Idle':
         ang={'Head':ry((2 if maryam else -2)+1.8*sin(t-.4))@rz((-1.8 if maryam else -2.4)*cos(t)),'Neck':rx(-.8*sin(t)),'Chest':rx(.6+sin(t)*1.65)@ry(1.1+.75*cos(t))}
     elif name=='Wave':
         f=limit(min(u,1-u)*5);f=f*f*(3-2*f);d=sin((u-.25)*8*pi)
         ang={'Chest':rz(3.8*f)@ry(-3*f)@rx(1.8*f),'Neck':ry(1.1*f),'Head':ry((4.5 if maryam else 6.4)*f)@rz(((-2.7 if maryam else -4)+.9*d)*f),'UpperArm.R':rx(-26*f)@ry(45*f),'Forearm.R':ry((108+d*8)*f)@rx(-7*f),'Hand.R':ry((23+d*13)*f)@rz(-68*f)}
-    elif name=='Walk':ang={'Chest':rz(-5*cos(t))@rx(3+.7*cos(2*t))@ry(1.3*sin(t)),'Neck':rx(-.65*cos(2*t)),'Head':rx(-2.2)@rz(3.2*cos(t-.16)),'Pelvis':rz(4*cos(t))}
+    elif gait:ang={'Chest':rz(-5*cos(t))@rx((8 if run else 3)+.7*cos(2*t))@ry(1.3*sin(t)),'Neck':rx(-.65*cos(2*t)),'Head':rx(-4.0 if run else -2.2)@rz(3.2*cos(t-.16)),'Pelvis':rz(4*cos(t))}
+    elif gesture:
+        f=sin(pi*u)**2
+        ang={'Chest':rx((3 if name=='Read' else 1)*f),'Head':rx((16 if name=='Read' else -3)*f)@ry(2*f),'Neck':rx(3*f if name=='Read' else 0)}
+    elif hop:
+        f=sin(pi*u)**2;c=sin(2*pi*u)**2
+        ang={'Chest':rx(6*c),'Head':rx(-3*f)}
     for s,l in sides:
-        if name=='Walk':
-            p=s*cos(t);bend=(27 if maryam else 32)*max(0,-s*sin(t))
-            ang['UpperLeg.'+l]=rx(-(17 if maryam else 21)*p-.46*bend);ang['Shin.'+l]=rx(bend);ang['Foot.'+l]=rx((10 if maryam else 12)*p-.38*bend)
-            ang['UpperArm.'+l]=rx((16 if maryam else 19)*s*cos(t-.15))@ry(1.2*s*sin(t));ang['Forearm.'+l]=rx(-11+6*s*cos(t-.32));ang['Hand.'+l]=rx(2.7*s*sin(t-.3))
+        if gait:
+            p=s*cos(t);bend=(42 if run else 27 if maryam else 32)*max(0,-s*sin(t))
+            ang['UpperLeg.'+l]=rx(-(29 if run else 17 if maryam else 21)*p-.46*bend);ang['Shin.'+l]=rx(bend);ang['Foot.'+l]=rx((10 if maryam else 12)*p-.38*bend)
+            ang['UpperArm.'+l]=rx((32 if run else 16 if maryam else 19)*s*cos(t-.15))@ry(1.2*s*sin(t));ang['Forearm.'+l]=rx(-11+6*s*cos(t-.32));ang['Hand.'+l]=rx(2.7*s*sin(t-.3))
+        if gesture:
+            f=sin(pi*u)**2
+            if name=='Cheer':
+                ang['UpperArm.'+l]=rx(-15*f)@ry(-s*56*f);ang['Forearm.'+l]=ry(-s*73*f);ang['Hand.'+l]=ry(s*14*f)
+            else:
+                ang['UpperArm.'+l]=rx((-35 if name=='Share' else -25)*f)@ry(s*12*f);ang['Forearm.'+l]=rx((-54 if name=='Share' else -77)*f)@ry(s*12*f);ang['Hand.'+l]=rx(14*f)@rz(-s*12*f)
+        if hop:
+            c=sin(2*pi*u)**2;f=sin(pi*u)**2
+            ang['UpperLeg.'+l]=rx(-24*c);ang['Shin.'+l]=rx(46*c);ang['Foot.'+l]=rx(-22*c)
+            ang['UpperArm.'+l]=rx(-30*f)@ry(-s*28*f);ang['Forearm.'+l]=rx(-20*f);ang['Hand.'+l]=rx(6*f)
         if name=='Idle':
             ang['UpperArm.'+l]=rx(2*s*sin(t-.2)+2)@ry(s*(1.6+s*sin(t)))
             ang['Forearm.'+l]=rx(-2.0+1.3*s*sin(t-.5));ang['Hand.'+l]=rx(.8*s*sin(t-.8))
-        curl=1-limit(min(u,1-u)*5) if l=='R' and name=='Wave' else 1
+        curl=1-limit(min(u,1-u)*5) if l=='R' and name=='Wave' else 1-.85*sin(pi*u)**2 if name in ('Cheer','Share') else 1
         for i,digit in enumerate(digits):
             for phase,amount in [('Base',6+2*i),('Tip',11+3*i)]:
                 turn=rz(-s*68)
                 ang[digit+phase+'.'+l]=turn@rx(-amount*curl*(.48 if i==4 else 1))@turn.inverted()
-    if name=='Walk':
+    if gait or hop:
         # Evaluate both soles for each pose before baking root height.
         bottom=10
         for s,l in sides:
@@ -460,8 +476,8 @@ def pose(rig,name='Idle',u=0):
                 a=2*pi*j/Nl
                 pt=ankle+shoe@V((.066*cos(a)*(1-.078*sin(a)),-.05+.134*sin(a),-.102))
                 bottom=min(bottom,pt.z)
-        loc=.003-bottom
-    if name in ('Wave','Idle'):
+        loc=.003-bottom+(.085*max(0,abs(cos(t))-.48)/.52 if run else .19*sin(pi*u)**2 if hop else 0)
+    if name in ('Wave','Idle','Cheer','Share','Read'):
         ang.update({'UpperLeg.R':rx(-5)@ry(1.3),'Shin.R':rx(4),'Foot.R':rx(1)@ry(-1.3),'UpperLeg.L':ry(-1.3),'Foot.L':ry(1.3)})
     for b in rig.pose.bones:
         rot=b.bone.matrix_local.to_quaternion();q=rot.inverted()@ang.get(b.name,Quaternion())@rot
@@ -470,7 +486,7 @@ def pose(rig,name='Idle',u=0):
         if b.name=='Root':b.location=(0,loc,0)
 def animate(rig):
     rig.animation_data_create()
-    for name,frames,step in [('Idle',72,9),('Walk',24,1),('Wave',60,3)]:
+    for name,frames,step in [('Idle',72,9),('Walk',24,1),('Wave',60,3),('Run',18,1),('Hop',36,2),('Cheer',48,3),('Share',60,3),('Read',72,4)]:
         action=bpy.data.actions.new(name);rig.animation_data.action=action;action.use_fake_user=True
         for i in range(0,frames+1,step):
             pose(rig,name,i/frames)

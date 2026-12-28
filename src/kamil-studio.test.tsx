@@ -14,3 +14,10 @@ for(const lang of ['id','en'] as const)it('offers localized Maryam controls when
  expect(html).toContain('<h2>Maryam</h2>');
  for(const caption of lang==='id'?['Wajah','Penasaran','Tertawa','Lirik ←','Lirik →','Studio hangat','Cahaya siang']:['Face','Curious','Laugh','Eyes ←','Eyes →','Warm studio','Daylight'])expect(html).toContain(caption);
 });
+
+for(const lang of ['id','en'] as const)it('Noor offers a portrait, expressive controls and group preview in '+lang,()=>{
+ const html=renderToStaticMarkup(<Studio initialActor="noor" lang={lang} quality="eco" webgl active motion={false} onSelect={noop}/>);
+ expect(html).toContain('<h2>Noor</h2>');
+ for(const text of lang==='id'?['Lompat','Gembira','Tertawa','Semua sahabat bersama']:['Hop','Cheer','Laugh','All friends together'])expect(html).toContain(text);
+ expect(html).not.toContain(lang==='id'?'Menawarkan hadiah':'Offer a gift');
+});

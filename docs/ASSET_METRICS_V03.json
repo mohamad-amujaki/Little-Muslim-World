@@ -1,14 +1,61 @@
 [
   {
+    "extraMotion": {
+      "Cheer": {
+        "sampledFrames": 13,
+        "displacement": 0.823,
+        "range": [
+          0.004,
+          1.651
+        ]
+      },
+      "Hop": {
+        "sampledFrames": 13,
+        "displacement": 0.59,
+        "range": [
+          0.003,
+          1.841
+        ]
+      },
+      "Read": {
+        "sampledFrames": 13,
+        "displacement": 0.605,
+        "range": [
+          0.004,
+          1.651
+        ]
+      },
+      "Run": {
+        "sampledFrames": 13,
+        "displacement": 0.389,
+        "range": [
+          0.008,
+          1.694
+        ]
+      },
+      "Share": {
+        "sampledFrames": 13,
+        "displacement": 0.598,
+        "range": [
+          0.004,
+          1.651
+        ]
+      }
+    },
     "actor": "zayd",
     "lod": "detail",
-    "bytes": 1117816,
+    "bytes": 1325964,
     "triangles": 27218,
     "drawCalls": 2,
     "bones": 37,
     "blendedVertices": 1112,
     "clips": [
+      "Cheer",
+      "Hop",
       "Idle",
+      "Read",
+      "Run",
+      "Share",
       "Walk",
       "Wave"
     ],
@@ -35,15 +82,62 @@
     }
   },
   {
+    "extraMotion": {
+      "Cheer": {
+        "sampledFrames": 13,
+        "displacement": 0.814,
+        "range": [
+          0.004,
+          1.652
+        ]
+      },
+      "Hop": {
+        "sampledFrames": 13,
+        "displacement": 0.59,
+        "range": [
+          0.003,
+          1.841
+        ]
+      },
+      "Read": {
+        "sampledFrames": 13,
+        "displacement": 0.599,
+        "range": [
+          0.004,
+          1.651
+        ]
+      },
+      "Run": {
+        "sampledFrames": 13,
+        "displacement": 0.389,
+        "range": [
+          0.003,
+          1.693
+        ]
+      },
+      "Share": {
+        "sampledFrames": 13,
+        "displacement": 0.592,
+        "range": [
+          0.004,
+          1.652
+        ]
+      }
+    },
     "actor": "zayd",
     "lod": "eco",
-    "bytes": 785660,
+    "bytes": 993244,
     "triangles": 17606,
     "drawCalls": 2,
     "bones": 37,
     "blendedVertices": 848,
     "clips": [
+      "Cheer",
+      "Hop",
       "Idle",
+      "Read",
+      "Run",
+      "Share",
       "Walk",
       "Wave"
     ],
@@ -70,15 +164,62 @@
     }
   },
   {
+    "extraMotion": {
+      "Cheer": {
+        "sampledFrames": 13,
+        "displacement": 0.823,
+        "range": [
+          0.004,
+          1.642
+        ]
+      },
+      "Hop": {
+        "sampledFrames": 13,
+        "displacement": 0.592,
+        "range": [
+          0.003,
+          1.826
+        ]
+      },
+      "Read": {
+        "sampledFrames": 13,
+        "displacement": 0.604,
+        "range": [
+          0.004,
+          1.657
+        ]
+      },
+      "Run": {
+        "sampledFrames": 13,
+        "displacement": 0.395,
+        "range": [
+          0.005,
+          1.698
+        ]
+      },
+      "Share": {
+        "sampledFrames": 13,
+        "displacement": 0.597,
+        "range": [
+          0.004,
+          1.642
+        ]
+      }
+    },
     "actor": "maryam",
     "lod": "detail",
-    "bytes": 945568,
+    "bytes": 1153156,
     "triangles": 21604,
     "drawCalls": 2,
     "bones": 37,
     "blendedVertices": 2870,
     "clips": [
+      "Cheer",
+      "Hop",
       "Idle",
+      "Read",
+      "Run",
+      "Share",
       "Walk",
       "Wave"
     ],
@@ -102,19 +243,66 @@
         0.00249,
         0.00386
       ],
-      "rearCoverageRays": 245
+      "rearCoverageRays": 595
     }
   },
   {
+    "extraMotion": {
+      "Cheer": {
+        "sampledFrames": 13,
+        "displacement": 0.812,
+        "range": [
+          0.004,
+          1.619
+        ]
+      },
+      "Hop": {
+        "sampledFrames": 13,
+        "displacement": 0.592,
+        "range": [
+          0.003,
+          1.8
+        ]
+      },
+      "Read": {
+        "sampledFrames": 13,
+        "displacement": 0.596,
+        "range": [
+          0.004,
+          1.654
+        ]
+      },
+      "Run": {
+        "sampledFrames": 13,
+        "displacement": 0.394,
+        "range": [
+          0.006,
+          1.679
+        ]
+      },
+      "Share": {
+        "sampledFrames": 13,
+        "displacement": 0.59,
+        "range": [
+          0.004,
+          1.619
+        ]
+      }
+    },
     "actor": "maryam",
     "lod": "eco",
-    "bytes": 640892,
+    "bytes": 848476,
     "triangles": 12856,
     "drawCalls": 2,
     "bones": 37,
     "blendedVertices": 1424,
     "clips": [
+      "Cheer",
+      "Hop",
       "Idle",
+      "Read",
+      "Run",
+      "Share",
       "Walk",
       "Wave"
     ],
@@ -138,18 +326,38 @@
         0.00249,
         0.00386
       ],
-      "rearCoverageRays": 245
+      "rearCoverageRays": 595
     }
   },
   {
+    "extraMotion": {
+      "Cheer": {
+        "sampledFrames": 13,
+        "displacement": 0.25,
+        "range": [
+          0.101,
+          0.809
+        ]
+      },
+      "Hop": {
+        "sampledFrames": 13,
+        "displacement": 0.276,
+        "range": [
+          0.101,
+          0.857
+        ]
+      }
+    },
     "actor": "noor",
     "lod": "detail",
-    "bytes": 137148,
-    "triangles": 2668,
+    "bytes": 504296,
+    "triangles": 12176,
     "drawCalls": 2,
-    "bones": 2,
-    "blendedVertices": 0,
+    "bones": 7,
+    "blendedVertices": 3440,
     "clips": [
+      "Cheer",
+      "Hop",
       "Idle",
       "Walk",
       "Wave"
@@ -157,19 +365,50 @@
     "morphs": [
       "Blink",
       "Smile",
-      "Surprise"
+      "Surprise",
+      "LookLeft",
+      "LookRight",
+      "BrowLift",
+      "Laugh"
     ],
-    "waveRaise": 0.078
+    "waveRaise": 0.1,
+    "tipWeightedVertices": {
+      "TipTop": 686,
+      "TipLeft": 686,
+      "TipLowerLeft": 686,
+      "TipLowerRight": 686,
+      "TipRight": 686
+    }
   },
   {
+    "extraMotion": {
+      "Cheer": {
+        "sampledFrames": 13,
+        "displacement": 0.258,
+        "range": [
+          0.066,
+          0.893
+        ]
+      },
+      "Hop": {
+        "sampledFrames": 13,
+        "displacement": 0.279,
+        "range": [
+          0.066,
+          0.948
+        ]
+      }
+    },
     "actor": "noor",
     "lod": "eco",
-    "bytes": 85592,
-    "triangles": 1588,
+    "bytes": 232780,
+    "triangles": 3948,
     "drawCalls": 2,
-    "bones": 2,
-    "blendedVertices": 0,
+    "bones": 7,
+    "blendedVertices": 940,
     "clips": [
+      "Cheer",
+      "Hop",
       "Idle",
       "Walk",
       "Wave"
@@ -177,8 +416,19 @@
     "morphs": [
       "Blink",
       "Smile",
-      "Surprise"
+      "Surprise",
+      "LookLeft",
+      "LookRight",
+      "BrowLift",
+      "Laugh"
     ],
-    "waveRaise": 0.078
+    "waveRaise": 0.1,
+    "tipWeightedVertices": {
+      "TipTop": 194,
+      "TipLeft": 194,
+      "TipLowerLeft": 194,
+      "TipLowerRight": 194,
+      "TipRight": 194
+    }
   }
 ]

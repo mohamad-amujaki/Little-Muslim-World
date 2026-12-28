@@ -1,10 +1,10 @@
-# Little Muslim World — v0.9.5 Bun Edition
+# Little Muslim World — v0.9.6 Bun Edition
 
-**Premium Maryam Character Redesign & Character Consistency**
+**Premium Character Ecosystem, Natural Animation & Interactive Companion**
 
-Setelah ekstraksi, buka [galeri Maryam dan Kamil](art/maryam/index.html) untuk membandingkan visual, gerak dan V0.9.4. Buka [panduan Maryam](art/maryam/README.md) dan [panduan Kamil](art/kamil/README.md). Coba **Kenali semua sahabat → Maryam → Wajah → Auto**, lalu bandingkan Studio hangat dan Cahaya siang. Mode ilustrasi memakai render diam terbaru.
+Buka [galeri tiga sahabat](art/ecosystem/index.html) untuk model aktual, video, pose, dan review. Di game, pilih Kenali semua sahabat → Semua sahabat bersama; coba sapa, gembira, berbagi atau membaca. Di Jelajahi desa, Noor mengikuti selama mode pendamping aktif. Pemain dapat meminta Noor istirahat, menyapa, mengobrol, atau meminta rekomendasi cerita; di dialog Noor ada akses Arabic Adventure. Semua pilihan tersedia pada peta 2D dan 3D. Tidak ada LLM, percakapan bebas, data baru atau perubahan hadiah.
 
-Kamil dan Maryam memiliki sepuluh jari, 37 tulang, tiga animasi tubuh dan tujuh kontrol ekspresi. Maryam mendapat hijab berlipat, gaun peach, sepatu cokelat dan pengendali gerak yang sama dengan Kamil. Nama file/ID simpan tetap. [Art Bible 0.9.1](art/Little-Muslim-World-Art-Bible-v0.9.1.pdf) dan [konsep Maryam](art/plates/02-maryam.png) tetap menjadi arah visual. Noor, desa dan sistem mini-game dipertahankan.
+Kamil dan Maryam mempertahankan anatomi sepuluh jari, 37 joints dan tujuh morph; lima clip baru ditambahkan. Noor dibangun ulang sebagai bintang lembut dengan tujuh joints, tujuh morph dan lima clip. [Art Bible](art/Little-Muslim-World-Art-Bible-v0.9.1.pdf) tetap acuan. Run/Hop dan gestur tambahan dapat ditinjau di Studio; jalur eksplorasi tetap berjalan aman dengan kecepatan dan collision lama. Lihat [panduan ekosistem](art/ecosystem/README.md), [galeri Kamil](art/kamil/index.html), [galeri Maryam](art/maryam/index.html), dan [playtest manual](docs/06-OPERATIONS/COMPANION_PLAYTEST_V096.md).
 
 Little Muslim World dikembangkan untuk anak Muslim usia 5–12 tahun dalam bahasa Indonesia dan Inggris. Data pemain disimpan lokal.
 
@@ -14,7 +14,7 @@ Ekstrak ZIP, lalu buka folder **Little-Muslim-World** (folder yang mengandung `p
 
 ### Pilihan A — mainkan demo tanpa setup project
 
-Buka `preview/Little-Muslim-World-Playable-v0.9.5.html` menggunakan browser laptop. Demo v0.9.5 ini bisa dibuka langsung untuk meninjau tampilan. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
+Buka `preview/Little-Muslim-World-Playable-v0.9.6.html` menggunakan browser laptop. Demo v0.9.5 ini bisa dibuka langsung untuk meninjau tampilan. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
 
 ### Pilihan B — jalankan production build yang sudah tersedia
 
