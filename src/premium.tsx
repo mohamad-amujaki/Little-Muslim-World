@@ -1,7 +1,8 @@
+import {followHeading} from './kamil-motion';
 import {kamilPose} from './kamil-face';
-import React,{Suspense,useEffect,useMemo,useRef,type ReactNode} from 'react';
+import React,{Suspense,useCallback,useEffect,useMemo,useRef,type ReactNode} from 'react';
 import {useFrame,useLoader,useThree,createPortal} from '@react-three/fiber';
-import {AnimationMixer,Mesh,SkinnedMesh,type Object3D,type AnimationAction} from 'three';
+import {AnimationMixer,Mesh,SkinnedMesh,type Object3D,type AnimationAction,type Group} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {KAMIL_WAVE_TIME,ASSETS,animationStep,faceWeights,lodFor,type Actor,type Clip,type Expression} from './rig';
@@ -51,7 +52,7 @@ function Rigged({actor,url,clip,expression,motion=false,look,holdWave=false}:{ac
    if(!current.current)mixer.stopAllAction();
    const nextClip=gltf.animations.find(a=>a.name===clip)||gltf.animations.find(a=>a.name==='Idle');
    if(nextClip){const next=mixer.clipAction(nextClip);if(current.current!==next){
-    const prior=current.current;prior?.fadeOut(.16);next.reset().setEffectiveWeight(1).play();if(prior)next.fadeIn(.16);current.current=next;
+    const prior=current.current;const fade=actor==='zayd'?.28:.16;prior?.fadeOut(fade);next.reset().setEffectiveWeight(1).play();if(prior)next.fadeIn(fade);current.current=next;
    }}
    mixer.update(0);
   }
@@ -68,7 +69,11 @@ function Rigged({actor,url,clip,expression,motion=false,look,holdWave=false}:{ac
  const chest=model.getObjectByName('Chest');
  return <><primitive object={model} dispose={null}/>{look&&chest&&createPortal(actor==='zayd'?<group scale={.76} position={look.accessory==='badge'?[-.012,.028,-.044]:[.01,-.008,.004]}><Wearable look={look}/></group>:<Wearable look={look}/>,chest)}</>;
 }
-export function PremiumActor({actor,clip='Idle',expression='Auto',motion=false,p=[0,0,0],scale=1,rotation=0,holdWave=false,fallback=null,loadingFallback,look}:{actor:Actor;clip?:Clip;expression?:Expression;motion?:boolean;holdWave?:boolean;p?:P;scale?:number;rotation?:number;fallback?:ReactNode;loadingFallback?:ReactNode;look?:Look}){
- const {detail}=useRenderSettings();const url=ASSETS[actor][lodFor(detail)];
- return <AssetBoundary key={actor+url.length+lodFor(detail)} fallback={fallback}><Suspense fallback={loadingFallback??fallback}><group position={p} rotation={[0,rotation,0]} scale={scale}><Rigged actor={actor} url={url} clip={clip} expression={expression} motion={motion} holdWave={holdWave} look={look}/></group></Suspense></AssetBoundary>
+export function PremiumActor({actor,clip='Idle',expression='Auto',motion=false,p=[0,0,0],scale=1,rotation=0,holdWave=false,fallback=null,loadingFallback,look,smoothFacing=false}:{actor:Actor;clip?:Clip;expression?:Expression;motion?:boolean;holdWave?:boolean;p?:P;scale?:number;rotation?:number;fallback?:ReactNode;loadingFallback?:ReactNode;look?:Look;smoothFacing?:boolean}){
+ const {detail,active}=useRenderSettings();const group=useRef<Group>(null);const desired=useRef(rotation);desired.current=rotation;const bind=useCallback((node:Group|null)=>{group.current=node;if(node)node.rotation.y=desired.current},[]);const invalidate=useThree(s=>s.invalidate);
+ const smooth=actor==='zayd'&&smoothFacing&&!motion&&active;
+ useEffect(()=>{if(!smooth&&group.current){group.current.rotation.y=rotation;invalidate()}},[rotation,smooth,invalidate]);
+ useFrame((_,dt)=>{if(group.current&&smooth)group.current.rotation.y=followHeading(group.current.rotation.y,rotation,dt)});
+ const url=ASSETS[actor][lodFor(detail)];
+ return <AssetBoundary key={actor+url.length+lodFor(detail)} fallback={fallback}><Suspense fallback={loadingFallback??fallback}><group ref={bind} position={p} scale={scale}><Rigged actor={actor} url={url} clip={clip} expression={expression} motion={motion} holdWave={holdWave} look={look}/></group></Suspense></AssetBoundary>
 }

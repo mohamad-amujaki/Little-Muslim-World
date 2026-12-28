@@ -6,5 +6,5 @@ vi.mock('./scene',()=>({SceneCanvas:()=>null}));
 const noop=()=>{};
 for(const lang of ['id','en'] as const)it('offers localized Kamil facial controls in '+lang,()=>{
  const html=renderToStaticMarkup(<Studio lang={lang} quality="eco" webgl active motion onSelect={noop}/>);
- for(const caption of lang==='id'?['Wajah','Penasaran','Tertawa','Lirik ←','Lirik →']:['Face','Curious','Laugh','Eyes ←','Eyes →'])expect(html).toContain(caption);
+ for(const caption of lang==='id'?['Wajah','Penasaran','Tertawa','Lirik ←','Lirik →','Studio hangat','Cahaya siang']:['Face','Curious','Laugh','Eyes ←','Eyes →','Warm studio','Daylight'])expect(html).toContain(caption);
 });

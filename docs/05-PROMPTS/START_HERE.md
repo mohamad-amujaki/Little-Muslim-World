@@ -1,10 +1,10 @@
-# First session — Bun Edition v0.9.3: copy a prompt to the chosen coding agent
+# First session — Bun Edition v0.9.4: copy a prompt to the chosen coding agent
 
-## Kamil • v0.9.3
+## Kamil • v0.9.4
 
-A02 and A04 are implemented in the prototype. Preserve all seven face morphs and the reduced motion setting. Review src/kamil-face.ts, src/studio.tsx and art/kamil/index.html. Start with `art/kamil/README.md` and `art/kamil/concept.png` from the root. The updated Kamil uses 37 joints, including two per digit. Maryam retains 17, Noor 2. Retain the zayd ID, save compatibility and both GLB URLs. Use tools/kamil.py and tools/render_kamil.py for Kamil. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 real-device validation remains open. Earlier instructions for A02 or the 17-joint Kamil rig are historical.
+A02, A04 and A05 are implemented in the prototype. Preserve all seven face morphs and the reduced motion setting. Review src/kamil-face.ts, src/kamil-motion.ts, src/lighting.ts, src/studio.tsx and art/kamil/index.html. Preserve studio lighting comparison, shortest-arc avatar turn and reduced motion. Start with `art/kamil/README.md` and `art/kamil/concept.png` from the root. The updated Kamil uses 37 joints, including two per digit. Maryam retains 17, Noor 2. Retain the zayd ID, save compatibility and both GLB URLs. Use tools/kamil.py and tools/render_kamil.py for Kamil. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 real-device validation remains open. Earlier instructions for A02 or the 17-joint Kamil rig are historical.
 
-Use the Bun package manager and single `bun.lock`; use `bun run test` to execute Vitest, not `bun test`. Keep Node.js for tooling. The app is now prototype v0.9.3. First priority: P23 V0.9 actual-device, offline and beta gate; then P21 adult companion/export actual-device and privacy QA; retain P19 Arabic learning/qualified content, P17 personalization, P16 quest and P14 exploration verification.
+Use the Bun package manager and single `bun.lock`; use `bun run test` to execute Vitest, not `bun test`. Keep Node.js for tooling. The app is now prototype v0.9.4. First priority: P23 V0.9 actual-device, offline and beta gate; then P21 adult companion/export actual-device and privacy QA; retain P19 Arabic learning/qualified content, P17 personalization, P16 quest and P14 exploration verification.
 
 ## Prompt A — baseline builder (Codex or Claude Code)
 ```text

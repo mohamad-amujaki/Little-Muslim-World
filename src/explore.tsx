@@ -43,7 +43,7 @@ function World({s,avatar,motion,onRoute,decorations,displayed,personalization}:{
  <mesh position={[0,.067,0]} rotation={[-Math.PI/2,0,0]} onClick={e=>{e.stopPropagation();onRoute({x:e.point.x,z:e.point.z})}}><planeGeometry args={[16.3,12.9]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/></mesh>
  {places.map(p=><group key={p.id} position={[p.x,.075,p.z]}><mesh rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.34,.44,24]}/><meshBasicMaterial color={p.id==='noor'||p.id==='friend'?'#fff5a0':'#f7f5df'} transparent opacity={.94}/></mesh></group>)}
  {target&&<mesh position={[target.x,.085,target.z]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.19,.31,20]}/><meshBasicMaterial color="#f6b52e" depthTest={false}/></mesh>}
- <PremiumActor actor={avatar} look={personalization.looks[avatar]} p={[s.point.x,.06,s.point.z]} scale={.73} clip={s.moving?'Walk':'Idle'} rotation={s.facing} motion={motion} fallback={<SimpleActor p={s.point} actor={avatar}/>}/>
+ <PremiumActor actor={avatar} smoothFacing look={personalization.looks[avatar]} p={[s.point.x,.06,s.point.z]} scale={.73} clip={s.moving?'Walk':'Idle'} rotation={s.facing} motion={motion} fallback={<SimpleActor p={s.point} actor={avatar}/>}/>
  <PremiumActor actor="noor" p={[npc('noor').x,.06,npc('noor').z]} scale={.74} clip={distance(s.point,npc('noor'))<1.7?'Wave':'Idle'} motion={motion} fallback={<SimpleActor p={npc('noor')} actor="noor"/>}/>
  <PremiumActor actor={friend} p={[npc('friend').x,.06,npc('friend').z]} scale={.73} clip={distance(s.point,npc('friend'))<1.7?'Wave':'Idle'} motion={motion} fallback={<SimpleActor p={npc('friend')} actor={friend}/>}/>
  <VillageStoryDecor ids={displayed}/><VillagePersonalDecor value={personalization}/>

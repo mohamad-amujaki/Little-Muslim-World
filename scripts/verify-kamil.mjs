@@ -21,6 +21,22 @@ export function verifyKamil(scene,animations){
    fingers.push(tip);
   }
  }
+ const head=scene.getObjectByName('Head'),neck=scene.getObjectByName('Neck');
+ scene.updateMatrixWorld(true);
+ const neckSpan=head.getWorldPosition(new Vector3()).distanceTo(neck.getWorldPosition(new Vector3()));
+ assert.ok(neckSpan>.095&&neckSpan<.12,'Child neck joint span');
+ for(const clip of animations){
+  for(const tr of clip.tracks){
+   if(!tr.name.endsWith('.quaternion'))continue;
+   const a=tr.values, n=a.length;
+   const dot=Math.abs(a[0]*a[n-4]+a[1]*a[n-3]+a[2]*a[n-2]+a[3]*a[n-1]);
+   assert.ok(dot>.998,'Loop closes '+clip.name+' '+tr.name);
+   for(let i=4;i<n;i+=4){
+    const d=Math.abs(a[i-4]*a[i]+a[i-3]*a[i+1]+a[i-2]*a[i+2]+a[i-1]*a[i+3]);
+    assert.ok(d>.97,'Abrupt keyframe '+clip.name+' '+tr.name);
+   }
+  }
+ }
  const mixer=new AnimationMixer(scene);
  const run=name=>mixer.clipAction(animations.find(a=>a.name===name)).reset().play();
  const sample=t=>{mixer.setTime(t);scene.updateMatrixWorld(true)};
@@ -53,7 +69,7 @@ export function verifyKamil(scene,animations){
  const min=Math.min(...ground),max=Math.max(...ground);
  console.log('Kamil ground envelope',min,max);
  assert.ok(min>-.008&&max<.012,'Foot contact during Walk');
- return {shoulderEdges:tunicGeometry(body),digits:fingers.length,walkSamples:ground.length,groundRange:[min,max].map(v=>+v.toFixed(5))};
+ return {neckSpan:+neckSpan.toFixed(3),loopContinuity:true,shoulderEdges:tunicGeometry(body),digits:fingers.length,walkSamples:ground.length,groundRange:[min,max].map(v=>+v.toFixed(5))};
 }
 
 // A single garment island must connect each cuff to the torso. The sleeve seam

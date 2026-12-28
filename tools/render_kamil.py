@@ -36,10 +36,10 @@ for mode in args:
     cam=bpy.data.objects.new('Studio Camera',bpy.data.cameras.new('Camera'));sc.collection.objects.link(cam);sc.camera=cam
     angle=math.radians(90 if 'side' in mode else 180 if 'back' in mode else 29 if 'three' in mode else 10 if clip=='Wave' else 0)
     target=Vector((-.064 if clip=='Wave' else 0,0,.851));scale=1.925
-    if 'face' in mode:target=Vector((0,0,1.455));scale=.565;sc.render.resolution_y=640
+    if 'face' in mode:target=Vector((0,0,1.430));scale=.565;sc.render.resolution_y=640
     if 'bust' in mode:
-        target=Vector((-.064,-.02,1.28));scale=1.07;sc.render.resolution_x=1080;sc.render.resolution_y=1080
-        sc.cycles.samples=46
+        target=Vector((-.064,-.02,1.255));scale=1.07;sc.render.resolution_x=1080;sc.render.resolution_y=1080
+        sc.cycles.samples=72
     if 'palm' in mode:
         target=rig.matrix_world@rig.pose.bones['Hand.R'].tail;scale=.33;sc.render.resolution_y=640
     if 'hero' in mode:sc.render.resolution_x=1040;sc.render.resolution_y=1300

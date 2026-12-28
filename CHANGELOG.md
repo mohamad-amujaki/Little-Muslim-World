@@ -1,3 +1,7 @@
+# v0.9.4 • 28 December 2026
+
+Kamil has a shorter neck, softer eye shapes, fuller iris color and sculpted hair grooves. Refined body clips, longer crossfades and shortest-arc facing in exploration. Warm/Daylight studio modes with a tighter shadow frustum and revised world lighting. No new dependencies or save changes. See art/kamil/index.html and docs/QA_REPORT.md.
+
 # v0.9.3 • 28 December 2026
 
 Kamil has four new facial controls, a timed gaze and blink cycle, a close-up studio camera and a still smile with reduced motion. The GLBs use tinted skin, tapered curls, continuous shoulder geometry and sculpted tunic folds. The original zayd save ID, asset paths, 37 joints and three body clips remain. Open art/kamil/index.html after extraction for the comparison and video.

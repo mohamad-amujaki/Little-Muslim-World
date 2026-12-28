@@ -1,3 +1,4 @@
+import type {StudioLighting} from './lighting';
 import {extraExpressions} from './kamil-face';
 import {useEffect,useState} from 'react';
 import {SceneCanvas} from './scene';
@@ -17,6 +18,7 @@ export function Studio({lang,quality,motion,webgl,active,onSelect}:{lang:Lang;qu
  const [actor,setActor]=useState<Actor>('zayd'),[clip,setClip]=useState<Clip>('Idle'),[expression,setExpression]=useState<Expression>('Auto'),[angle,setAngle]=useState(0),[failed,setFailed]=useState(false);
  const [inspect,setInspect]=useState(false);
  const [portrait,setPortrait]=useState(false);
+ const [lighting,setLighting]=useState<StudioLighting>('cinematic');
  const view=studioView(actor,inspect,portrait);
  useEffect(()=>{setFailed(false)},[quality]);
  const fallback=<div className="studio-portrait"><img src={PORTRAITS[actor]} alt={t('Rendered model of ','Render model ')+names[actor]}/><span>{t('Rendered model preview','Pratinjau render model')}</span></div>;
@@ -27,7 +29,7 @@ export function Studio({lang,quality,motion,webgl,active,onSelect}:{lang:Lang;qu
  <div className="game-intro"><div><h1>{t('Meet your friends','Kenali sahabatmu')}</h1><p>{t('Choose a friend and try their expressions.','Pilih sahabat, lalu coba berbagai ekspresinya.')}</p></div></div>
  <div className="studio-grid">
  <div className="studio-stage">
- {live?<SceneCanvas studio quality={quality} framing={view.framing} active={active} motion={motion} fallback={<><Failure onFail={()=>setFailed(true)}/>{fallback}</>}>
+ {live?<SceneCanvas studio lighting={actor==='zayd'?lighting:'daylight'} quality={quality} framing={view.framing} active={active} motion={motion} fallback={<><Failure onFail={()=>setFailed(true)}/>{fallback}</>}>
  {!view.still&&!portrait&&<mesh position={[0,-.045,0]} receiveShadow><cylinderGeometry args={[.73,.78,.09,36]}/><meshStandardMaterial color="#d4c89f" roughness={.83}/></mesh>}
  <PremiumActor actor={actor} p={view.offset} holdWave={view.still} look={actor==='noor'?undefined:looks[actor]} clip={clip} expression={expression} rotation={angle*Math.PI/180} scale={actor==='noor'?1.9:1} motion={motion} fallback={<Failure onFail={()=>setFailed(true)}/>} loadingFallback={<group/>}/>
  </SceneCanvas>:fallback}
@@ -40,6 +42,7 @@ export function Studio({lang,quality,motion,webgl,active,onSelect}:{lang:Lang;qu
   <button aria-pressed={portrait} onClick={()=>{setInspect(false);setPortrait(true);setClip('Idle');setAngle(15)}}>{t('Face','Wajah')}</button>
   <button aria-pressed={inspect} onClick={()=>{setInspect(true);setPortrait(false);setAngle(0)}}>{t('Greeting','Lihat salam dari dekat')}</button>
  </div>}
+ {live&&actor==='zayd'&&<div><label>{t('Lighting','Pencahayaan')}</label><div className="options" role="group" aria-label={t('Lighting','Pencahayaan')}>{(['cinematic','daylight'] as const).map(mode=><button key={mode} aria-pressed={lighting===mode} onClick={()=>setLighting(mode)}>{mode==='cinematic'?t('Warm studio','Studio hangat'):t('Daylight','Cahaya siang')}</button>)}</div></div>}
  <div><label>{t('Movement','Gerakan')}</label><div className="options">{clips.map(c=><button key={c} aria-pressed={(view.still?'Wave':clip)===c} disabled={!live||motion} onClick={()=>{setInspect(false);setPortrait(false);setClip(c)}}>{clipLabels[c]}</button>)}</div></div>
  <div><label>{t('Expression','Ekspresi')}</label><div className="options studio-expressions">{(actor==='zayd'?[...forms,...extraExpressions]:forms).map(f=><button key={f} aria-pressed={expression===f} disabled={!live} onClick={()=>setExpression(f)}>{expressionLabels[f]}</button>)}</div></div>
  <label className="studio-rotate">{t('Turn model','Putar model')}<input type="range" min={-180} max={180} step={15} disabled={!live} value={angle} onChange={e=>setAngle(Number(e.target.value))}/></label>

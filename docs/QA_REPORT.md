@@ -1,3 +1,11 @@
+# v0.9.4 • 28 December 2026
+
+Bun 1.5.0 installed frozen dependencies. 160 Vitest tests passed across 11 files, including short-arc heading, reduced-motion snap, lighting profile and localized controls (mocked canvas). TypeScript and Vite production build passed. Three.js remains above Vite's 500 kB chunk warning threshold. The offline shell integrity check passed for 23 files (9,753,752 bytes), revision 9d4ecee37e0016e3e31a. Standalone HTML was regenerated from source.
+
+All six actor and two environment GLBs passed CPU checks. Both Kamil variants retain 37 bones, ten fingers, seven face morphs, two mesh primitives and three body clips. Neck joint span is 0.110 units; cyclic quaternion endpoints and adjacent keyframes passed continuity checks. Walk ground envelope 0.00222–0.00322 units, 48 samples each. Detail 27,218 triangles / 1,117,816 bytes, Eco 17,606 triangles / 785,660 bytes. See ASSET_METRICS_V03.json for results. Blender 4.3.2 reopened editable source. Still renders are from reimported GLBs and silent motion video uses Three.js skinned vertices with separate CPU lighting.
+
+The local Playwright attempt could not launch Chromium because its executable was absent. Live WebGL appearance, mobile and tablet layout, GPU shadows, frame rates, accessory intersects, offline cold launch and human review remain unverified. Lighting presets share one shadow-casting light, Eco shadows stay off; no GPU performance claim. Walk is authored motion with sampled sole height, without terrain IK or stride-speed locking. No new dependency, save change, network service or publication. See docs/06-OPERATIONS/KAMIL_PLAYTEST_V094.md and A03/P23 for remaining release checks.
+
 # v0.9.3 • 28 December 2026
 
 Kamil has four new facial controls, a timed gaze and blink cycle, a close-up studio camera and a still smile with reduced motion. The GLBs use tinted skin, tapered curls, continuous shoulder geometry and sculpted tunic folds. The original zayd save ID, asset paths, 37 joints and three body clips remain. Open art/kamil/index.html after extraction for the comparison and video.
