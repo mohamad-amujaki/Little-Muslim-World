@@ -1,3 +1,7 @@
+# Hosting Cloudflare • 28 December 2026
+
+Bun 1.5.0 frozen install; 241/241 Vitest tests, build, assets, world, pwa, art and creator verifiers passed. Offline shell revision unchanged (f0ac78de3c879fe21a7a, 25 files). Served through local `wrangler dev` 4.177.0 with the committed configuration: `/` and `/index.html` 200 without redirect, security headers present, `/_headers` 404. Headless Chromium with software WebGL: village canvas mounted at 1280x800 and with iPhone 13 emulation, no console errors, no external requests; service worker cached 25 files and the page reloaded offline. Emulation is not a physical-device test. Not yet verified: the live Cloudflare site. P23 and P24 remain open.
+
 # v0.9.8 • 28 December 2026
 
 Bun 1.5.0 frozen dependency install passed; bun.lock unchanged. Vitest: **241/241 tests passed across 18 files** (+38). TypeScript and Vite production build passed with the existing Three.js chunk advisory (749.84 kB minified). PWA integrity passed: 25 files, 10,265,095 bytes, revision f0ac78de3c879fe21a7a. Local production HTTP smoke verified all 26 files including sw.js, exact bytes and GLB/WebP MIME. Standalone playable and separate fictional Creator Studio preview regenerated; embedded resources and inline JavaScript checked, creator and art verifiers passed. All six actor and two village GLBs passed CPU asset checks; original assets, canonical layout, progress/economy/save implementation and dependency lock retained byte-for-byte.
