@@ -37,3 +37,6 @@ References: https://bun.com/docs/installation ; https://bun.com/docs/pm/lockfile
 
 ## V0.9 update
 V0.9 build includes deterministic generated service worker. After build run bun run pwa:verify and bun run preview:html; production root HTTPS/localhost required.
+
+## V0.9.8
+Dependencies and bun.lock unchanged. After normal build and preview, run bun run creator:preview and bun run creator:verify for the separately generated sample-only HTML.

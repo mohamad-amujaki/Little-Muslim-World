@@ -1,4 +1,9 @@
-# Independent review prompt — Bun Edition v0.9.7
+# Independent review prompt — Bun Edition v0.9.8
+
+## Current V0.9.8 contract — onboarding and local Creator Studio
+
+Use the existing application, Bun 1.5.0 and unchanged lock, no public deployment. Preserve exact v1 save, all 8 GLBs and canonical layout, EN/ID, 2D and manual quality, reduced motion. Onboarding is optional/replayable, no reward or forced steps. Auto may self-downshift only in eligible active 3D scenes after two warmup and three consecutive <27 FPS windows; manual modes never overridden. Creator Studio remains a local adult reminder gate, not authentication/verified consent. The controller is off by default, records only fixed bounded aggregate counts after explicit Start, and stops via visible button, adult area entry or reload. Never add user/session IDs, raw event logs, PII, precise timestamps, location, answers, fingerprinting, network telemetry, tracking SDK, paid services or cloud AI. Adult-reviewed export fixed JSON/CSV; save/restore/delete explicit singleton IndexedDB; strict imports and duplicate warning. Fictional example is isolated, read-only and cannot export. No DAU/MAU/retention/revenue claims; completion is not mastery or real-world kindness. Read docs/04-ENGINEERING/CREATOR_ANALYTICS_V098.md and docs/06-OPERATIONS/PLAYTEST_V098.md. Run bun run test, build, preview:html, creator:preview, creator:verify, world:verify, assets:verify, pwa:verify and art:verify. Actual-device browser, storage, audio, performance, offline and qualified privacy/content review remain P0.
+
 
 ## Current environment contract — v0.9.7
 

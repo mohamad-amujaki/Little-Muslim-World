@@ -1,3 +1,5 @@
+[V0.9.8 • Creator Analytics & Onboarding](04-ENGINEERING/CREATOR_ANALYTICS_V098.md) · [Playtest](06-OPERATIONS/PLAYTEST_V098.md)
+
 [V0.9.7 • Immersive Living Village](../art/village/README.md) · [Playtest](06-OPERATIONS/VILLAGE_PLAYTEST_V097.md)
 
 [V0.9.6 • Character ecosystem dan Noor companion](../art/ecosystem/README.md)
@@ -10,7 +12,7 @@
 
 [Art Bible v0.9.1](../art/README.md) · [Visual production brief](../art/production/BRIEF.md) · [Codex / Claude Code](../art/production/PROMPTS.md)
 
-All previous founder kit subjects are retained. This is the v0.9.5 Bun Edition. The active instructions all use Bun.
+All previous founder kit subjects are retained. This is the v0.9.8 Bun Edition. The active instructions all use Bun.
 
 ## Reading order
 1. [Product Vision](01-PRODUCT/PRODUCT_VISION.md), [Product Requirements](01-PRODUCT/PRODUCT_REQUIREMENTS.md), [Business Model](01-PRODUCT/BUSINESS_MODEL.md)

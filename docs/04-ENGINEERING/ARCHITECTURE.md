@@ -59,3 +59,6 @@ Local-first preview via node serve.mjs or bun run dev. Earlier private Site regi
 
 ## V0.9 update
 V0.9 production-only service worker exact same-origin shell allowlist, integrity/versioned caches and localStorage v1 separately. See PWA_OFFLINE_V09.md.
+
+## V0.9.8
+See [Creator Analytics](CREATOR_ANALYTICS_V098.md) for schema, controller, IDB snapshot, view, welcome and adaptive rendering. Existing v1 save unchanged, no network backend.

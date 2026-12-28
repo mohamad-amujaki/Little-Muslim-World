@@ -1,8 +1,10 @@
-# Little Muslim World — v0.9.7 Bun Edition
+# Little Muslim World — v0.9.8 Bun Edition
 
-**Immersive Living Village & Premium Interactive Environment**
+**Immersive UX, Cinematic Onboarding, Device Optimization & Creator Analytics Foundation**
 
-**Baru V0.9.7:** [Galeri desa](art/village/index.html), model GLB lingkungan Detail/Eco baru, sumber Blender, suasana siang/senja/malam dan siklus opsional, aktivitas air mancur, menyiram bunga dan menyalakan lentera, gerakan sahabat lokal serta audio lingkungan opt-in. Seluruh aktivitas desa tersedia di 3D atau peta 2D, tidak menghasilkan mata uang/reward dan tidak menambah schema save. Mulai di Jelajahi desa → Suasana desa. [Playtest](docs/06-OPERATIONS/VILLAGE_PLAYTEST_V097.md).
+**Baru V0.9.8:** Tur opsional tiga langkah bersama Noor, pemilihan sahabat, panduan navigasi, transisi kamera lembut, kontrol jelajah dekat peta di mobile, Auto Eco berdasarkan sampel FPS, dan Creator Studio lokal. Akses **Untuk orang tua & guru → Saya orang dewasa · Creator Studio**. Statistik mati secara default. Mulai playtest terawasi, mainkan aktivitas, hentikan pencatatan, tinjau agregat lalu ekspor JSON/CSV atau simpan snapshot IndexedDB secara eksplisit. Tidak ada akun anak, ID, data pribadi, raw event log, backend atau tracking jaringan. Mode contoh terpisah dan tidak dapat diekspor. Lihat [Creator analytics](docs/04-ENGINEERING/CREATOR_ANALYTICS_V098.md) dan [Device playtest](docs/06-OPERATIONS/PLAYTEST_V098.md).
+
+**Sebelumnya V0.9.7:** [Galeri desa](art/village/index.html), model GLB lingkungan Detail/Eco baru, sumber Blender, suasana siang/senja/malam dan siklus opsional, aktivitas air mancur, menyiram bunga dan menyalakan lentera, gerakan sahabat lokal serta audio lingkungan opt-in. Seluruh aktivitas desa tersedia di 3D atau peta 2D, tidak menghasilkan mata uang/reward dan tidak menambah schema save. Mulai di Jelajahi desa → Suasana desa. [Playtest](docs/06-OPERATIONS/VILLAGE_PLAYTEST_V097.md).
 
 Buka [galeri tiga sahabat](art/ecosystem/index.html) untuk model aktual, video, pose, dan review. Di game, pilih Kenali semua sahabat → Semua sahabat bersama; coba sapa, gembira, berbagi atau membaca. Di Jelajahi desa, Noor mengikuti selama mode pendamping aktif. Pemain dapat meminta Noor istirahat, menyapa, mengobrol, atau meminta rekomendasi cerita; di dialog Noor ada akses Arabic Adventure. Semua pilihan tersedia pada peta 2D dan 3D. Tidak ada LLM, percakapan bebas, data baru atau perubahan hadiah.
 
@@ -16,7 +18,7 @@ Ekstrak ZIP, lalu buka folder **Little-Muslim-World** (folder yang mengandung `p
 
 ### Pilihan A — mainkan demo tanpa setup project
 
-Buka `preview/Little-Muslim-World-Playable-v0.9.7.html` menggunakan browser laptop. Demo v0.9.7 ini bisa dibuka langsung untuk meninjau tampilan. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser.
+Buka `preview/Little-Muslim-World-Playable-v0.9.8.html` menggunakan browser laptop. Demo v0.9.8 ini bisa dibuka langsung untuk meninjau tampilan. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser. Untuk pratinjau khusus, buka `preview/Little-Muslim-World-Creator-Studio-Preview-v0.9.8.html` (hanya data fiktif, EN/ID, tanpa ekspor atau playtest).
 
 ### Pilihan B — jalankan production build yang sudah tersedia
 

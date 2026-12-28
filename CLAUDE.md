@@ -1,5 +1,10 @@
 # CLAUDE.md — Claude Code entry point
 
+## Current V0.9.8 contract — onboarding and local Creator Studio
+
+Use the existing application, Bun 1.5.0 and unchanged lock, no public deployment. Preserve exact v1 save, all 8 GLBs and canonical layout, EN/ID, 2D and manual quality, reduced motion. Onboarding is optional/replayable, no reward or forced steps. Auto may self-downshift only in eligible active 3D scenes after two warmup and three consecutive <27 FPS windows; manual modes never overridden. Creator Studio remains a local adult reminder gate, not authentication/verified consent. The controller is off by default, records only fixed bounded aggregate counts after explicit Start, and stops via visible button, adult area entry or reload. Never add user/session IDs, raw event logs, PII, precise timestamps, location, answers, fingerprinting, network telemetry, tracking SDK, paid services or cloud AI. Adult-reviewed export fixed JSON/CSV; save/restore/delete explicit singleton IndexedDB; strict imports and duplicate warning. Fictional example is isolated, read-only and cannot export. No DAU/MAU/retention/revenue claims; completion is not mastery or real-world kindness. Read docs/04-ENGINEERING/CREATOR_ANALYTICS_V098.md and docs/06-OPERATIONS/PLAYTEST_V098.md. Run bun run test, build, preview:html, creator:preview, creator:verify, world:verify, assets:verify, pwa:verify and art:verify. Actual-device browser, storage, audio, performance, offline and qualified privacy/content review remain P0.
+
+
 ## Current environment contract — v0.9.7
 
 Use the shared new village GLBs for hub and exploration. Preserve collision/navigation coordinates in `src/village-layout.json`, the inherited v1 save, EN/ID localization, child-safe curated learning, 2D fallback and reduced-motion mode. Environment controls remain optional/session-local; no reward farming, nagging, tracking, network AI, voice recording, ads or public deployment. Keep Detail under 70k triangles and Eco under 25k; verify compact byte vertex colors, collision footprint, raycast ground coverage and both LODs. Only one realtime shadow light, instanced fountain effects, no paid assets or remote dependencies. Audio starts only on deliberate click and pauses on hidden/dialog. Run `bun run world:verify`, `bun run assets:verify`, `bun run test`, `bun run build`, `bun run pwa:verify`, `bun run preview:html` and `bun run art:verify`. Actual mobile/iPad/laptop FPS, WebGL, sound and offline launch remain P0 manual checks; never claim measured FPS from triangle counts.
@@ -17,7 +22,7 @@ Run `bun install --frozen-lockfile`, `bun run build` and `bun run test` (Vitest)
 
 Start with `docs/05-PROMPTS/START_HERE.md`. Never claim deployment or passing tests without executed evidence. Do not enable paid services or publish.
 
-Current gameplay version: prototype 0.9.6. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
+Current gameplay version: prototype 0.9.8. Read docs/06-OPERATIONS/DEVICE_PLAYTEST_V09.md first. Regenerate standalone using bun run preview:html after build. Preserve legacy saves, avatar and graphics.
 
 For any rig, GLB or runtime change, run bun run assets:verify and use the current asset contract in docs/07-ASSETS/PREMIUM_ASSETS_V03.md. Read docs/QA_REPORT.md before making performance claims.
 

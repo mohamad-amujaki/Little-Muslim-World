@@ -1,3 +1,7 @@
+# v0.9.8 • 28 December 2026
+
+Optional three-step illustrated cinematic Noor welcome with avatar selection, accessible skip/replay and guided exploration; short camera settle, responsive map → movement → world controls. Auto quality uses viewport hints and two warmup + three sustained slow windows for one Eco downshift, manual presets unchanged. Opt-in session-only supervised playtest counts, separate Creator Studio with zero state and isolated fictional sample. Strict aggregate schema, meaningful run metric, onboarding and activity completion, village actions, viewport and technical bins. Review-gated JSON/CSV, local import/merge, explicit IndexedDB snapshot save/restore/delete. No new GLB, dependency, guest save field, tracking SDK, user identities, network service, accounts or public release. See docs/04-ENGINEERING/CREATOR_ANALYTICS_V098.md.
+
 # v0.9.7 • 28 December 2026
 
 Shared premium village GLBs and editable Blender master, new soft clay environment, layered roofs, pavers, mosque, market, pergola, cottage, fountain and lanterns. Optional day/sunset/night/cycle, distance-aware fountain and watering interactions, lantern override, local friend patrol and opt-in procedural environmental audio. 2D control parity, reduced-motion handling, normalized byte vertex colors, two LODs and one shadow light. No new dependency or save schema. See art/village/index.html and docs/QA_REPORT.md.

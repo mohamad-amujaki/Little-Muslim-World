@@ -44,3 +44,6 @@ See [PARENT_DASHBOARD_V08.md](PARENT_DASHBOARD_V08.md). Adult prompt → local r
 
 ## V0.9 update
 V0.9 Ramadan Dash: default relaxed mode has 12 rounds, manual Catch lantern, clear text lane hints, same reward 5–17 stars. Timed mode still optional; no time-based penalty outside timed play.
+
+## V0.9.8 onboarding
+Three optional steps (welcome, friend, explore); skip/replay any time and no reward. Game rules and rewards unchanged. Creator analytics counts in-game activities only, not religious or educational mastery.

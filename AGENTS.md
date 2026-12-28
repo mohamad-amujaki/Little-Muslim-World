@@ -1,5 +1,10 @@
 # AGENTS.md — canonical repository instructions
 
+## Current V0.9.8 contract — onboarding and local Creator Studio
+
+Use the existing application, Bun 1.5.0 and unchanged lock, no public deployment. Preserve exact v1 save, all 8 GLBs and canonical layout, EN/ID, 2D and manual quality, reduced motion. Onboarding is optional/replayable, no reward or forced steps. Auto may self-downshift only in eligible active 3D scenes after two warmup and three consecutive <27 FPS windows; manual modes never overridden. Creator Studio remains a local adult reminder gate, not authentication/verified consent. The controller is off by default, records only fixed bounded aggregate counts after explicit Start, and stops via visible button, adult area entry or reload. Never add user/session IDs, raw event logs, PII, precise timestamps, location, answers, fingerprinting, network telemetry, tracking SDK, paid services or cloud AI. Adult-reviewed export fixed JSON/CSV; save/restore/delete explicit singleton IndexedDB; strict imports and duplicate warning. Fictional example is isolated, read-only and cannot export. No DAU/MAU/retention/revenue claims; completion is not mastery or real-world kindness. Read docs/04-ENGINEERING/CREATOR_ANALYTICS_V098.md and docs/06-OPERATIONS/PLAYTEST_V098.md. Run bun run test, build, preview:html, creator:preview, creator:verify, world:verify, assets:verify, pwa:verify and art:verify. Actual-device browser, storage, audio, performance, offline and qualified privacy/content review remain P0.
+
+
 ## Current environment contract — v0.9.7
 
 Use the shared new village GLBs for hub and exploration. Preserve collision/navigation coordinates in `src/village-layout.json`, the inherited v1 save, EN/ID localization, child-safe curated learning, 2D fallback and reduced-motion mode. Environment controls remain optional/session-local; no reward farming, nagging, tracking, network AI, voice recording, ads or public deployment. Keep Detail under 70k triangles and Eco under 25k; verify compact byte vertex colors, collision footprint, raycast ground coverage and both LODs. Only one realtime shadow light, instanced fountain effects, no paid assets or remote dependencies. Audio starts only on deliberate click and pauses on hidden/dialog. Run `bun run world:verify`, `bun run assets:verify`, `bun run test`, `bun run build`, `bun run pwa:verify`, `bun run preview:html` and `bun run art:verify`. Actual mobile/iPad/laptop FPS, WebGL, sound and offline launch remain P0 manual checks; never claim measured FPS from triangle counts.
@@ -9,7 +14,7 @@ Use the shared new village GLBs for hub and exploration. Preserve collision/navi
 
 A07 is implemented in the prototype. Preserve stable zayd/maryam/noor asset URLs, the guest v1 save schema, both locales and illustrated fallback. Kamil and Maryam each retain 37 joints, 10 fingers and 7 facial morphs; both have eight authored rig clips (Idle, Walk, Wave, Run, Hop, Cheer, Share, Read). Noor uses seven joints (Root, Star, five weighted tips), seven facial morphs and five clips (Idle, Walk, Wave, Hop, Cheer). Review src/companion.ts, src/character-animation.ts, src/premium.tsx, src/explore.tsx, src/studio.tsx and src/story.tsx; the same deterministic, optional companion state runs in 3D and 2D, uses existing walkable/findRoute/follow and never changes saved rewards. No accounts, network AI, voice synthesis or personal data. Guide hints use curated stories and Arabic Adventure. Authored gestures and lightweight props are examples, not contact IK or full cloth simulation. Preserve all old game flows and reduced-motion/visibility pause. Use tools/kamil.py, tools/maryam.py and tools/noor.py for Blender exports; legacy generate_assets.py cannot overwrite them. See art/ecosystem/README.md, art/ecosystem/index.html and docs/06-OPERATIONS/COMPANION_PLAYTEST_V096.md. Run bun run assets:verify, bun run test, bun run build, bun run pwa:verify, bun run world:verify, bun run preview:html and bun run art:verify. P23 stays open for hardware, offline and qualified review.
 
-This is Little Muslim World: Ramadan Adventures, original educational browser game prototype v0.9.7 for ages 5–12. Work on existing code, do not create a separate app. Scope: play, learning and social impact; solo founder with AI; budget IDR 1–5 million; EN/ID; browser-first and privacy-first.
+This is Little Muslim World: Ramadan Adventures, original educational browser game prototype v0.9.8 for ages 5–12. Work on existing code, do not create a separate app. Scope: play, learning and social impact; solo founder with AI; budget IDR 1–5 million; EN/ID; browser-first and privacy-first.
 
 ## Read before changes
 - `README.md` and `docs/README.md` (entry points)
@@ -21,7 +26,7 @@ This is Little Muslim World: Ramadan Adventures, original educational browser ga
 - `docs/06-OPERATIONS/TASKS.md`
 - `docs/QA_REPORT.md` and `docs/UNIFIED_KIT_VALIDATION.md` (baseline and verification boundaries)
 
-## Development contract — Bun Edition v0.9.7
+## Development contract — Bun Edition v0.9.8
 - Work in small reversible increments. Build only accepted scope. Propose acceptance criteria, dependencies and risks before implementation.
 - Use the existing React/TypeScript/Vite/Three.js/R3F/Zustand stack with the single canonical `bun.lock` and the Bun version declared in package.json. Bun is the package manager. Keep Node.js available for project tooling; do not force the Bun runtime or swap the Vitest test runner. TypeScript strict; functional components, typed state, small reusable modules. Avoid new dependencies unless justified.
 - Preserve guest-first local save/schema, both locales, keyboard/pointer/touch alternatives, WebGL fallback, no tracking.
@@ -34,7 +39,7 @@ This is Little Muslim World: Ramadan Adventures, original educational browser ga
 - Do not rewrite the codebase or build all ten games at once. Do not delete existing functionality without justification.
 
 ## Verification boundary
-- The application is now v0.9.7; V0.8, V0.7, V0.6, V0.5, V0.4, V0.3 and V0.2 remain separately archived and the earlier Bun migration kit retained v0.1 gameplay. `docs/history/` contains historical npm-based evidence, not active engineering commands. Do not replay old setup steps.
+- The application is now v0.9.8; V0.9.7, V0.8, V0.7, V0.6, V0.5, V0.4, V0.3 and V0.2 remain separately archived and the earlier Bun migration kit retained v0.1 gameplay. `docs/history/` contains historical npm-based evidence, not active engineering commands. Do not replay old setup steps.
 
 ## First assignment
 Use `docs/05-PROMPTS/START_HERE.md`. Baseline evaluation first, one accepted bounded task next. Prefer P23 V0.9 physical-device/offline/private beta readiness, P21 V0.8 parent/export QA and P19 V0.7 Arabic learning QA and P17 V0.6 personalization QA and P16 story UX/translation, P14 actual-device exploration, with remaining WebGL performance verification of P05/P13, and record device testing limitations transparently.

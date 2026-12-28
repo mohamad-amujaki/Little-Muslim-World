@@ -1,3 +1,4 @@
+import {cinematicEase} from './device-optimization';
 import {useGame} from './state';
 import {useFrame} from '@react-three/fiber';
 import {Suspense,useRef,type ReactNode,type ComponentProps} from 'react';
@@ -91,10 +92,10 @@ function VillageContent({onPlay,decorations,motion,avatar}:{onPlay?:(game:Game)=
  <group ref={clouds}>{([[-5.25,2.25,-3.5],[4.3,3.3,-4.15],[-4.9,.8,3.4]] as P[]).map((p,i)=><group position={p} key={i}><Ball s={[.66,.22,.34]} color="#fff8e8" shadow={false}/><Ball p={[.25,.12,0]} s={[.44,.28,.33]} color="#fff8e8" shadow={false}/><Ball p={[-.23,.08,0]} s={[.39,.27,.3]} color="#fff8e8" shadow={false}/></group>)}</group>
  </group>
 }
-function HubCamera(){useFrame(({camera})=>{camera.position.set(7,15.5,20);camera.lookAt(0,.25,0)});return null}
+function HubCamera({motion}:{motion:boolean}){const elapsed=useRef(0);const {active}=useRenderSettings();useFrame(({camera},dt)=>{if(active)elapsed.current=Math.min(.9,elapsed.current+Math.max(0,Math.min(dt,.1)));const e=cinematicEase(elapsed.current,motion);camera.position.set(7+1.8*(1-e),15.5+1.1*(1-e),20);camera.lookAt(0,.25,0)});return null}
 export function Village({onPlay,decorations,motion,avatar,quality,fallback,active=true}:{onPlay?:(game:Game)=>void;decorations:number;motion:boolean;avatar:Avatar;quality:Quality;fallback:ReactNode;active?:boolean}){
  const activities=initialActivities();
- return <SceneCanvas active={active} motion={motion} quality={quality} environment={dayMood} framing={[21.5,15.25]} fallback={fallback}><HubCamera/><Suspense fallback={null}><VillageModel mood={dayMood} activities={activities} motion={motion} onPlay={onPlay}/><LivingEffects mood={dayMood} activities={activities} motion={motion}/></Suspense>
+ return <SceneCanvas active={active} motion={motion} quality={quality} environment={dayMood} framing={[21.5,15.25]} fallback={fallback}><HubCamera motion={motion}/><Suspense fallback={null}><VillageModel mood={dayMood} activities={activities} motion={motion} onPlay={onPlay}/><LivingEffects mood={dayMood} activities={activities} motion={motion}/></Suspense>
  <Character p={[0,.06,4.2]} avatar={avatar} motion={motion} wave rotation={.14}/><Character p={[-3.2,.06,-.6]} avatar={avatar==='zayd'?'maryam':'zayd'} motion={motion} rotation={.3}/><Noor p={[.85,.8,3.9]} motion={motion}/>
  {Array.from({length:decorations},(_,i)=><Lantern small key={i} p={[-6.8+i*.60,.07,5]}/>)}
  </SceneCanvas>

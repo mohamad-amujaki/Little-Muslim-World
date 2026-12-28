@@ -13,3 +13,6 @@ Parent prompt and review checkbox are friction/intent reminders, not verified ad
 
 ## V0.9 update
 V0.9: parent-triggered asset cache only, no user data caching or outbound requests. Adult gate NOT authentication or consent. Use private beta plan, actual qualified review before recruitment; no public deployment.
+
+## V0.9.8 Creator Studio
+No background tracking or external sending. Explicit adult-started supervised local playtest counts only, visible stop, stop on adult area/reload. No identifiers, time, raw events, answers or position. Explicit adult-reviewed save/download; separate sample, strict import, deletion. Adult gate is not authentication or verified consent. Review any pilot and downstream report use before collection from children.

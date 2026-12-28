@@ -1,3 +1,4 @@
+import {playtest} from './analytics';
 import {useEffect,useRef,useState} from 'react';
 import {useGame} from './state';
 import {LESSONS,TOTAL_LESSONS,TOTAL_LETTERS,lessonById,lessonProgress,lessonComplete,learningStats,nextLesson,questionsFor,choicesFor,type LessonId,type Letter,type LetterId} from './learning';
@@ -30,7 +31,7 @@ export function ArabicAdventure({initialLesson,onJourney,onInventory}:Props){
  function begin(again:boolean){
   if(!lesson)return;const plan=questionsFor(s.learning,lesson.id,again);
   if(!plan.length){setMode('finish');return}
-  setReplay(again);setNewlyCompleted(false);setQueue(plan);setAge(s.age);setIndex(0);setFeedback(null);setWrong([]);setHint(s.age==='5-7');answered.current=false;setMode('practice');
+  playtest.arabicStart();setReplay(again);setNewlyCompleted(false);setQueue(plan);setAge(s.age);setIndex(0);setFeedback(null);setWrong([]);setHint(s.age==='5-7');answered.current=false;setMode('practice');
  }
  function choose(choice:LetterId){
   if(mode!=='practice'||!lesson||!target||answered.current)return;
@@ -41,7 +42,7 @@ export function ArabicAdventure({initialLesson,onJourney,onInventory}:Props){
  }
  function advance(){
   if(!answered.current)return;answered.current=false;
-  if(index+1>=queue.length){setMode('finish');return}
+  if(index+1>=queue.length){playtest.complete('arabic');setMode('finish');return}
   setIndex(index+1);setFeedback(null);setWrong([]);setHint(age==='5-7');
  }
  const next=nextLesson(s.learning);

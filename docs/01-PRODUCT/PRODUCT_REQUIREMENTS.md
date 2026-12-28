@@ -27,3 +27,6 @@ Local adult-facing dashboard, derived learning report, six optional family activ
 
 ## V0.9 update
 V0.9 scope: four existing games only; optional offline preparation, relaxed Dash, responsive/accessibility polish, parent guidance. Private beta preparation only, no public release.
+
+## V0.9.8 acceptance
+Optional welcome, camera, reachable controls; adaptive Auto, no manual override; explicit local playtest, fixed aggregates, isolated sample, review export and snapshot and strict import. Actual device/qualified review remains P0.
