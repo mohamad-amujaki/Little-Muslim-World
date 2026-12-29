@@ -1,5 +1,8 @@
 # Unreleased — Ramadan Dash dusk
 
+- Arabic Adventure letters move when tapped, dots land one by one, and all 28 letter names are spoken from an openly licensed human recording. No save or reward change.
+- Dash sounds are now clearly audible: about 26 dB louder through one shared limiter, brighter for small speakers, with a short confirming chime on Play and when Effects is switched on.
+- Dash score, start card, timed mode and 2D lane show the same gold lantern as the 3D collectible instead of the red emoji.
 - Lanterns now glide the whole street from the mosque gate to the child. Relaxed 3D mode catches in the right lane without a button and waits otherwise; reduced motion and 2D keep the button.
 - Effects sound: approaching jingle, 12 rising catch notes, footsteps, lane change, closing bells. Optional Evening and Drum layers start off.
 - Lanterns travel with the road from the distance in both modes, with the next two visible; relaxed mode still waits without a time limit. Missed lanterns pass by.
