@@ -1,5 +1,7 @@
 # Bun workflow — v0.10.2 Bun Edition
 
+V0.10.3 Cloud Edition: [private Worker/D1/Access runbook](CREATOR_STUDIO_CLOUD_V0103.md). Game hosting unchanged; run `bun run creator:cloud:verify` after build and keep remote resources protected.
+
 After build and standalone preview, run `bun run dash:art:verify` to check original GLB bounds/byte budget, hash and embed. Rebuild it only when editing its source (`bun run dash:lantern:build`). No dependencies or lock changes.
 
 After `bun run build`, run `bun run performance:verify`. This checks the static/dynamic graph, actual JS sizes and PWA integrity. No new dependencies or lockfile changes. Standalone HTML intentionally inlines all modules and assets and is not a network-loading benchmark.

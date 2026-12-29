@@ -21,7 +21,7 @@ try{
  check(entry.headers.get('referrer-policy')==='same-origin'&&loginHtml.includes('<meta name="referrer" content="same-origin">')&&!loginHtml.includes('<meta name="referrer" content="no-referrer">'),'login header and HTML meta permit same-origin native POST');
  const alias=await GET('?lang=en');check(alias.status===303&&alias.headers.get('location')==='/studio/?lang=en','slashless studio redirects and preserves language');
  const home=await fetch(origin+'/',{redirect:'manual'});check(home.status===303&&home.headers.get('location')==='/studio/?lang=id','root redirects to canonical studio');
- const health=await GET('/health');check(health.status===200&&health.headers.get('x-lmw-creator-studio')==='0.10.2'&&(await health.text()).includes('Creator Studio Pro is running'),'health identifies local admin without workspace data');
+ const health=await GET('/health');check(health.status===200&&health.headers.get('x-lmw-creator-studio')==='0.10.3'&&(await health.text()).includes('Creator Studio Pro is running'),'health identifies local admin without workspace data');
  const head=await fetch(base+'/',{method:'HEAD'});check(head.status===200&&(await head.text())==='','HEAD supports local diagnostics without body');
  check((await GET('/export/pack')).status===401,'unauthenticated export denied');
  check((await POST('/export/insights',{lang:'en',reviewed:'yes'})).status===401,'insight export requires authentication');

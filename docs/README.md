@@ -1,5 +1,7 @@
 # V0.10.2 start here
 
+V0.10.3 Cloud Edition: [private Worker/D1/Access runbook](04-ENGINEERING/CREATOR_STUDIO_CLOUD_V0103.md). Game hosting unchanged; run `bun run creator:cloud:verify` after build and keep remote resources protected.
+
 Read [Premium Dash and Retina Rendering](04-ENGINEERING/PREMIUM_DASH_RETINA_V0102.md), [Creator Studio Cloud Blueprint](04-ENGINEERING/CREATOR_STUDIO_CLOUD_BLUEPRINT_V0102.md) and [QA](QA_REPORT.md). No public deployment or cloud resources.
 
 # V0.10.1 start here

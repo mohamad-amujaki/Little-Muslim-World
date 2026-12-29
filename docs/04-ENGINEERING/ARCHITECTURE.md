@@ -1,5 +1,7 @@
 # Technical architecture
 
+V0.10.3 Cloud Edition: [private Worker/D1/Access runbook](CREATOR_STUDIO_CLOUD_V0103.md). Game hosting unchanged; run `bun run creator:cloud:verify` after build and keep remote resources protected.
+
 V0.10.2: `visual.ts` calculates graphics tiers and capped canvas DPR; `scene.tsx` measures actual CSS area and downshifts from active samples. `dash-presentation.ts` is pure camera/animation policy; `dash-art.tsx` renders instanced original environment and one optional collectible GLB. Only the 3D module graph imports Three. Creator Studio Cloud is a non-deployed blueprint (separate Worker + D1 + Access).
 
 V0.10.1: the static shell contains bilingual navigation, save, gameplay logic and illustrated views. `lazy-visual.tsx` isolates loading and failures; `world.tsx`, `game-scenes.tsx`, `explore-scene.tsx`, `studio-scene.tsx` and `wardrobe-scene.tsx` are optional dynamic modules. `game-rules.ts` is renderer-free. 3D wearables/decorations live in `personalization-3d.tsx`, separate from the 2D map. Vite splits Three core/renderer/add-ons and R3F. Graph and byte report lives in ignored `.performance-local/`, never dist. See [V0.10.1](CROSS_DEVICE_PERFORMANCE_V0101.md).

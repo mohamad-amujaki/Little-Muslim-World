@@ -11,3 +11,9 @@ node_modules/
 coverage/
 
 .performance-local/
+
+# Creator Studio Cloud: local configuration and secrets
+cloud-studio/wrangler.private.jsonc
+cloud-studio/.dev.vars*
+cloud-studio/.wrangler/
+.cloud-build/

@@ -62,3 +62,6 @@
 | P32 | Done (prototype) | Cinematic Dash, Retina graphics | Pure policy/camera/reward tests, GLB offline/standalone, build and performance gate; prior save/analytics unchanged |
 | P33 | P0 | Physical device validation | Real Android/iPhone/iPad/laptop sharpness, FPS, touch, camera, fallback, full 12-round score and offline review per PREMIUM_DASH_RETINA_V0102.md |
 | P34 | Planned | Creator Studio Cloud Edition | Blueprint approved only; implement Worker/D1/Access locally next, security/privacy gate before cloud provisioning or deployment |
+
+| P35 | Done (local implementation) | V0.10.3 Cloud Studio Worker & D1 | Access RS256 gate, HMAC CSRF, bound SQL CAS, fixtures and local SQLite; no remote resources |
+| P36 | P0 | Cloudflare activation and remote QA | Authorized account; manual V0.10.2 deploy, private D1, Access exact founder MFA/all routes, alternate host denial, real browser logout/revocation, retention, independent review; fictional data only before approval |

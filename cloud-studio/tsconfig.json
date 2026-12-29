@@ -1,0 +1,1 @@
+{"extends":"../tsconfig.json","include":["worker.ts","auth.ts","store.ts","../admin/actions.ts","../admin/view.ts"],"exclude":["*.test.ts","*.smoke.ts"]}
