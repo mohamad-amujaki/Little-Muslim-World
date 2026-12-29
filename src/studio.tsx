@@ -1,9 +1,9 @@
 import type {StudioLighting} from './lighting';
 import {extraExpressions} from './kamil-face';
 import {clipsFor,movementLabels} from './character-animation';
-import {useEffect,useState} from 'react';
-import {SceneCanvas} from './scene';
-import {PremiumActor} from './premium';
+import {lazy,useEffect,useState} from 'react';
+import {LazyVisual} from './lazy-visual';
+const LazyStudioScene=lazy(()=>import('./studio-scene').then(m=>({default:m.StudioScene})));
 import {studioView,isHuman,ACTOR_NAMES,PORTRAITS,type Actor,type Clip,type Expression} from './rig';
 import type {Quality} from './visual';
 import {useGame,type Lang} from './state';
@@ -13,9 +13,7 @@ const captions={zayd:['Little explorer','Penjelajah kecil'],maryam:['Little crea
 const activities=['greet','cheer','share','read'] as const;
 type Activity=typeof activities[number];
 const socialLabels={greet:{en:'Say hello',id:'Saling menyapa'},cheer:{en:'Celebrate',id:'Bergembira'},share:{en:'Share a gift',id:'Berbagi hadiah'},read:{en:'Read together',id:'Membaca bersama'}};
-const socialClips:Record<Activity,[Clip,Clip,Clip]>={greet:['Wave','Wave','Wave'],cheer:['Cheer','Cheer','Cheer'],share:['Share','Share','Wave'],read:['Read','Read','Idle']};
 const forms:Expression[]=['Auto','Neutral','Smile','Blink','Surprise'];
-function Failure({onFail}:{onFail:()=>void}){useEffect(()=>{onFail()},[onFail]);return null}
 export function Studio({lang,quality,motion,webgl,active,onSelect,initialActor='zayd'}:{lang:Lang;quality:Quality;motion:boolean;webgl:boolean;active:boolean;onSelect:(avatar:'zayd'|'maryam')=>void;initialActor?:Actor}){
  const looks=useGame(s=>s.personalization.looks);
  const t=(en:string,id:string)=>lang==='id'?id:en;
@@ -34,12 +32,7 @@ export function Studio({lang,quality,motion,webgl,active,onSelect,initialActor='
  <div className="game-intro"><div><h1>{t('Meet your friends','Kenali sahabatmu')}</h1><p>{t('Choose a friend and try their expressions.','Pilih sahabat, lalu coba berbagai ekspresinya.')}</p></div></div>
  <div className="studio-grid">
  <div className="studio-stage">
- {live?<SceneCanvas studio lighting={lighting} quality={quality} framing={together?[3.65,2.28]:view.framing} active={active} motion={motion} fallback={<><Failure onFail={()=>setFailed(true)}/>{fallback}</>}>
- {(together||(!view.still&&!portrait))&&<mesh position={[0,-.045,0]} receiveShadow><cylinderGeometry args={[together?1.78:.73,together?1.83:.78,.09,36]}/><meshStandardMaterial color="#d4c89f" roughness={.83}/></mesh>}
- {together?<><PremiumActor actor="zayd" p={[-1.0,0,0]} rotation={.17} clip={socialClips[activity][0]} look={looks.zayd} motion={motion} gaze={.3} showProp fallback={<Failure onFail={()=>setFailed(true)}/>}/>
- <PremiumActor actor="maryam" p={[1.0,0,0]} rotation={-.17} clip={socialClips[activity][1]} look={looks.maryam} motion={motion} gaze={-.3} showProp fallback={<Failure onFail={()=>setFailed(true)}/>}/>
- <PremiumActor actor="noor" p={[0,.25,.14]} scale={1.04} clip={socialClips[activity][2]} motion={motion} fallback={<Failure onFail={()=>setFailed(true)}/>}/></>:<PremiumActor actor={actor} p={view.offset} holdWave={view.still} look={actor==='noor'?undefined:looks[actor]} clip={clip} expression={expression} rotation={angle*Math.PI/180} scale={actor==='noor'?1.9:1} motion={motion} fallback={<Failure onFail={()=>setFailed(true)}/>} loadingFallback={<group/>} showProp/>}
- </SceneCanvas>:fallback}
+ {live?<LazyVisual lang={lang} fallback={fallback} onError={()=>setFailed(true)}><LazyStudioScene lighting={lighting} quality={quality} together={together} view={view} active={active} motion={motion} fallback={fallback} setFailed={setFailed} portrait={portrait} activity={activity} looks={looks} actor={actor} clip={clip} expression={expression} angle={angle}/></LazyVisual>:fallback}
  </div>
  <div className="studio-controls">
  <div><span className="eyebrow">{t('Choose friend','Pilih sahabat')}</span><div className="studio-choices">{actors.map(a=><button key={a} aria-pressed={!together&&actor===a} className={!together&&actor===a?'active':''} onClick={()=>{setTogether(false);setActor(a);setClip('Idle');setInspect(false);setPortrait(false);setExpression('Auto');setAngle(0);setFailed(false)}}><img src={PORTRAITS[a]} alt=""/><strong>{names[a]}</strong></button>)}</div></div>

@@ -1,3 +1,30 @@
+# V0.10.2 — 29 December 2026
+
+- Adaptive canvas resolution based on native DPR, actual scene area and bounded zoom; internal Performance/Balanced/HD/Ultra tiers, requested MSAA all tiers, progressive Auto downshift and unchanged manual settings/save.
+- Dash visual-only Run/Share/Cheer, body lean, contact shadow, original GLB collectable, instanced modular market trail, camera Trail/Closer, reduced-motion and 2D fallback. Same 12-round gameplay and rewards.
+- Blueprint for separate Access-protected Worker + D1 founder-only workspace (not deployed). No change to existing admin authentication, game hosting, counter schemas or original GLBs.
+
+# V0.10.1 — 29 December 2026
+
+- Defer Five optional 3D module boundaries (village/garden, games, explore, character studio, wardrobe) while keeping illustrated interaction and all game state in the shell.
+- Three.js split into core, renderer and add-ons; initial static JS 425,291 bytes vs 1,387,131 bytes, approximately 69% smaller. No eager Three/R3F; maximum chunk 412,032 bytes. Full JS/PWA footprint modestly grows.
+- Auto Eco for compact displays and coarse-pointer tablets through 1100px; existing warm-up/sustained low-FPS logic, manual overrides, hidden/offscreen pause, reduced motion preserved.
+- Responsive local Creator Studio; no auth, data, save, content or asset change. New build-time graph/byte/integrity check and 5 regression tests. Browser and device sign-off still open.
+
+# V0.10.0 — 29 December 2026
+
+- Creator Intelligence: 25 derived metric cells, baseline/follow-up bars, data coverage, Learning Insights, two-round P0/P1 action queue and reviewed CSV export.
+- Retains V0.9.9 login fixes and founder-reported 6/6 native check. No new collection, dependency, store schema, content, GLB or save changes.
+- Actual V0.10.0 browser regression, physical devices and independent reviews remain required. No push or deployment.
+
+# V0.9.9 — Creator Studio Pro (29 December 2026)
+
+- Source: verified GitHub main archive adedcaca04dd4ece384252cbbaac3cbc6a73e2dd, static Cloudflare config preserved.
+- Local founder login, bounded session, strict Host/Origin/CSRF, no-store and private aggregate store.
+- Two reviewed aggregate slots, 7 descriptive rates and rule-based insights, manual adult feedback and 10 readiness flags.
+- Reviewed curated JSON pack of existing theme/story/Arabic group; optional hub links in current tab only, no new content/reward/save changes.
+- Fictional static preview; no new dependencies. Physical-device and qualified reviews remain open.
+
 # v0.9.8 • 28 December 2026
 
 Optional three-step illustrated cinematic Noor welcome with avatar selection, accessible skip/replay and guided exploration; short camera settle, responsive map → movement → world controls. Auto quality uses viewport hints and two warmup + three sustained slow windows for one Eco downshift, manual presets unchanged. Opt-in session-only supervised playtest counts, separate Creator Studio with zero state and isolated fictional sample. Strict aggregate schema, meaningful run metric, onboarding and activity completion, village actions, viewport and technical bins. Review-gated JSON/CSV, local import/merge, explicit IndexedDB snapshot save/restore/delete. No new GLB, dependency, guest save field, tracking SDK, user identities, network service, accounts or public release. See docs/04-ENGINEERING/CREATOR_ANALYTICS_V098.md.

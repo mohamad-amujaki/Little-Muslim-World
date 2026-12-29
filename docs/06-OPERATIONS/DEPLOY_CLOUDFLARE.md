@@ -32,3 +32,6 @@ Cloudflare dashboard → Workers & Pages → Create application → GitHub → p
 
 ## Rollback
 `bunx wrangler rollback` mengembalikan versi sebelumnya. Untuk menutup situs, lepas custom domain di Worker → Settings → Domains & Routes. Perangkat yang sudah menyiapkan mode offline tetap menyimpan salinannya.
+
+## V0.9.9 separation
+Cloudflare continues to serve only dist/. Do not deploy admin/, .creator-local, secrets, reports or previews. Creator Studio Pro only trusted localhost. No deployment performed.

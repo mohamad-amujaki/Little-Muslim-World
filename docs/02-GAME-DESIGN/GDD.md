@@ -1,3 +1,6 @@
+## V0.10.2 Dash (visual-only refinement)
+Existing 12 lanes, timings, relaxed and timed choices, scoring and one-time reward collection remain identical. Decorative environment scroll, hero running/collect reaction, camera Trail/Closer, and premium lantern improve feel without new obstacles, penalties or rewards. Reduced motion and Illustrated remain playable.
+
 # GDD 0.8 — cumulative prototype
 ## Game overview
 Cozy single-player browser village. Explore → Play → Learn → Collect → Create. Orthographic diorama and perspective runner. Touch, mouse, keyboard. V0.2 adds avatar choice, direct lane buttons, swipe filtering, keyboard 1–3, settings pause, responsive controls, quality presets and scene-local fallback. Gentle feedback and no competitive devotion metric. Reward stars are non-monetary, not a measure of moral worth.
@@ -47,3 +50,9 @@ V0.9 Ramadan Dash: default relaxed mode has 12 rounds, manual Catch lantern, cle
 
 ## V0.9.8 onboarding
 Three optional steps (welcome, friend, explore); skip/replay any time and no reward. Game rules and rewards unchanged. Creator analytics counts in-game activities only, not religious or educational mastery.
+
+## V0.9.9 curated spotlight
+Reviewed pack optionally highlights existing story and Arabic lesson on hub for current tab. No change to progress, reward, story choices, glyphs, timer, unlock, or access. All old activities remain available.
+
+## V0.10.0 creator learning insights
+Adult-only reviewed aggregate ratios and fixed learning observation prompts. No child grades, individual predictions, hidden engagement targets or mastery/real-world-kindness inference. Voluntary tourism and play stops remain valid. No content, rewards or game-loop change.

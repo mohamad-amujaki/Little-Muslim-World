@@ -1,1 +1,13 @@
 .wrangler/
+
+# local only; existing tracked files require separate cleanup
+node_modules/
+.env
+.env.*
+.creator-local/
+*.log
+.DS_Store
+.vite/
+coverage/
+
+.performance-local/

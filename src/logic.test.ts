@@ -22,8 +22,8 @@ describe('prototype 0.2 enhancements',()=>{
   expect(validateSave({...fresh,avatar:'other',quality:'high'})).toMatchObject({avatar:'zayd',quality:'auto'});
  });
  it('chooses eco rendering on narrow screens, detail on wider screens',()=>{
-  expect(renderProfile('auto',390)).toMatchObject({dpr:1,shadows:false});
-  expect(renderProfile('auto',1024)).toMatchObject({dpr:1.5,shadows:true});
+  expect(renderProfile('auto',390)).toMatchObject({dpr:1.5,shadows:false});
+  expect(renderProfile('auto',1024)).toMatchObject({dpr:2,shadows:true});
   expect(renderProfile('eco',1920).shadows).toBe(false);
   expect(renderProfile('detail',390).shadows).toBe(true);
   expect(renderProfile('illustrated',390).illustrated).toBe(true);
