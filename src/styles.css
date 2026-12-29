@@ -392,3 +392,40 @@ footer button,.studio-link{min-height:44px}.motion-option{min-height:48px}.motio
 
 /* Same gold lantern as the 3D collectible, rendered from its GLB. */
 .dash-lantern-icon{width:1.7em;height:1.7em;margin:-.4em 0;vertical-align:middle;object-fit:contain}.big-emoji .dash-lantern-icon{width:1.4em;height:1.4em;margin:0}
+
+/* Arabic Adventure: letters that move when tapped. */
+.live-letter{position:relative;cursor:pointer;font:inherit;overflow:hidden;box-shadow:0 4px 0 #d3dbbd;transition:transform .12s,box-shadow .12s,background .25s,border-color .25s;touch-action:manipulation}
+.live-letter:hover:not(.speaking){background:#eef2dc}
+.live-letter:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 #d3dbbd}
+.live-letter.speaking{background:radial-gradient(circle at 50% 42%,#fff3c9,#f6e6b4);border-color:#e0b95a}
+.letter-stage{display:block;position:relative;width:min(100%,8.2rem)}
+.letter-art{display:block;width:100%;height:auto;overflow:visible;fill:currentColor}
+.live-letter .letter-name{font-size:1.05rem;color:#425f50;font-weight:700}
+.live-letter .letter-reading{position:absolute;right:10px;top:4px;font-size:1.7rem;min-height:0;display:block;line-height:1.5;color:#9a6712;opacity:0}
+.live-letter .letter-reading.shown{opacity:1}
+.speaking:not(.still) .letter-stage,.target-stage.speaking:not(.still){animation:letter-bounce .62s cubic-bezier(.3,1.5,.5,1)}
+.speaking .letter-art{filter:drop-shadow(0 0 7px #f2bd4b)}
+.speaking:not(.still) .letter-body,.target-stage.speaking:not(.still) .letter-body{animation:letter-write .4s ease-out both}
+.speaking:not(.still) .letter-dot,.target-stage.speaking:not(.still) .letter-dot{animation:dot-land .5s cubic-bezier(.35,1.6,.55,1) both}
+.speaking .letter-dot{fill:#c47a12}
+.speaking:not(.still) .letter-dot.from-below,.target-stage.speaking:not(.still) .letter-dot.from-below{animation-name:dot-rise}
+@keyframes letter-bounce{0%{transform:scale(.86,1.1)}45%{transform:scale(1.14,.94)}100%{transform:none}}
+@keyframes letter-write{0%{opacity:.15}100%{opacity:1}}
+@keyframes dot-land{0%{transform:translateY(420px);opacity:0}30%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes dot-rise{0%{transform:translateY(-420px);opacity:0}30%{opacity:1}100%{transform:none;opacity:1}}
+.letter-waves{position:absolute;left:50%;top:43%;width:0;height:0;pointer-events:none}
+.letter-waves i{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border:3px solid #e5b34c;border-radius:50%;opacity:0;animation:letter-wave 1.25s ease-out .1s}
+.letter-waves i:nth-child(2){animation-delay:.32s}.letter-waves i:nth-child(3){animation-delay:.54s}
+@keyframes letter-wave{0%{transform:scale(.55);opacity:0}25%{opacity:.65}100%{transform:scale(1.9);opacity:0}}
+.letter-guide{display:flex;align-items:center;gap:12px;margin:4px 0 14px;color:#476e5c;font-weight:700;line-height:1.38}
+.letter-guide p{flex:1;margin:0}.letter-guide img{width:62px;height:62px;border-radius:18px;object-fit:cover;background:#d9e4c5;border:2px solid #fff9df;flex:none}
+.letter-guide img.cheer{animation:letter-bounce .62s cubic-bezier(.3,1.5,.5,1)}
+.letter-voice-toggle{min-height:44px;white-space:nowrap}.letter-voice-toggle[aria-pressed=false]{opacity:.7}
+.target-stage{width:clamp(6.4rem,17vw,9rem)}
+.question-dots{align-items:center}.question-dots span.complete{display:grid;place-items:center;width:30px;height:30px;color:#fff;animation:collect-pop .5s cubic-bezier(.3,1.6,.5,1)}
+.question-dots span.complete .arabic-glyph{width:auto;height:auto;background:none;border:0;border-radius:0;font-size:1.05rem;line-height:1;animation:none}
+@keyframes collect-pop{0%{transform:translateY(34px) scale(.3)}100%{transform:none}}
+.arabic-answer.retry:not(.still){animation:gentle-sway .42s ease-in-out}
+@keyframes gentle-sway{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.arabic-answer.correct:not(.still) .arabic-glyph{animation:letter-bounce .62s cubic-bezier(.3,1.5,.5,1)}
+@media(max-width:600px){.letter-stage{width:min(100%,6.4rem)}.letter-guide{flex-wrap:wrap;gap:9px}.letter-guide p{flex:1 1 60%;font-size:.92rem}.letter-guide img{width:50px;height:50px}}
