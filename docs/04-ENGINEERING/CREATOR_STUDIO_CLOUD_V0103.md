@@ -36,6 +36,37 @@ bun run creator:admin:browser:verify
 ```
 Generated Cloud preview is fictional read-only HTML with no sign-in, submitted form, export, or network. Existing local server: `bun run creator:admin` then localhost /studio/. `creator:cloud:build` type-checks the Worker, bundles browser-target ESM, checks no Node/Bun runtime imports and no cloud auth/DB markers in game JS. The unit suite signs ephemeral RSA test JWTs; fixtures never ship with the worker. SQLite smoke uses Bun in-memory SQLite and SQL migration, not actual D1/Workerd.
 
+## 3A. Assisted provisioning (recommended for the founder)
+
+The V0.10.3 source was merged in PR #4 (main c46f1ae9051e5dd017f0fd4d968d6843c3673385). The founder reported the V0.10.2 public game deployed successfully. That is not evidence of live Cloud Studio; the separate Studio activation and remote QA gate remains open.
+
+From the repository root on the founder's trusted machine, use the committed helper `Little-Muslim-World-Studio-Provision-v0.10.3.ts` with Bun 1.5.0 and your own authenticated Wrangler. Fetch the provisioning branch and review before running. The helper permits the reviewed 700ba9b source and its descendants only when deployable code remains identical and the relevant source worktree is clean. Do not copy private configuration or credentials to the repository.
+
+1. Follow the Access configuration in §3 step 1 first. In the Cloudflare dashboard verify the exact hostname (all paths), founder-only Allow with MFA, no Bypass or broad policy. Create D1 via the helper (or confirm an existing empty intended Studio database); do not reuse a game database. Use the approved Free plan account.
+2. Run the local verification steps in §2, then:
+
+```sh
+bun Little-Muslim-World-Studio-Provision-v0.10.3.ts self-test
+bun Little-Muslim-World-Studio-Provision-v0.10.3.ts prepare
+```
+
+Enter the Account ID, Access team issuer, AUD, exact founder email and unused rate-limit namespace locally. Confirm each operation explicitly. If an ignored private config already exists, the helper stops; use the manual runbook to inspect and resume rather than overwriting it. The prepare mode creates or identifies D1, migrates local/remote schema, checks the workspace is empty, deploys the separate Worker with zero public routes and sets a generated CSRF secret via stdin. Check for `STUDIO_PREPARED` and independently confirm zero public domains and alternate URLs in the dashboard.
+
+3. Only after confirming Access policy and the private Worker, use:
+
+```sh
+bun Little-Muslim-World-Studio-Provision-v0.10.3.ts activate
+bun Little-Muslim-World-Studio-Provision-v0.10.3.ts verify
+```
+
+Activation attaches only the Studio hostname, then tests anonymous routes with redirect following disabled and no cookies. Wait for DNS if necessary. `ANONYMOUS_ACCESS_GATE_PASS` means the tested unauthenticated routes redirect to the configured Access issuer; it is not an authentication, privacy or security certification. Test founder MFA, non-founder denial, logout/revocation and fictional import/export in a real browser. If any anonymous route is exposed, stop, do not import real data, and remove the Studio custom domain (the helper attempts removal on unexpected 2xx during activation):
+
+```sh
+bun Little-Muslim-World-Studio-Provision-v0.10.3.ts disable
+```
+
+Check the dashboard after any failed/uncertain command. Do not change the public game Worker, delete D1, or share credentials. The manual configuration below remains available; the helper's self-test does not contact Cloudflare or prove real Wrangler compatibility.
+
 ## 3. Cloud configuration — founder-controlled, no public path until protected
 1. Review Free plan quotas and budget in dashboard. Create D1 `little-muslim-world-studio` in own account with no real data. Create new self-hosted Zero Trust Access application for exact hostname `studio.game-edukatif-anak.my.id` (all paths), Allow rule only founder email with trusted MFA IdP; no Bypass, service token or broad everyone rule. Set short session, e.g. 30 minutes where available. Copy team issuer and app AUD. Check DNS ownership; do not change game domain.
 2. Copy template to ignored file:

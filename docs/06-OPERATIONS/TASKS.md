@@ -65,3 +65,5 @@
 
 | P35 | Done (local implementation) | V0.10.3 Cloud Studio Worker & D1 | Access RS256 gate, HMAC CSRF, bound SQL CAS, fixtures and local SQLite; no remote resources |
 | P36 | P0 | Cloudflare activation and remote QA | Authorized account; manual V0.10.2 deploy, private D1, Access exact founder MFA/all routes, alternate host denial, real browser logout/revocation, retention, independent review; fictional data only before approval |
+
+| P37 | Done (local helper only) | Assisted Studio provisioning | Commit Bun CLI helper and runbook with reviewed source guard, private preparation, explicit Access confirmation, anonymous route checks and removal; no production changes. P36 remains open. |
