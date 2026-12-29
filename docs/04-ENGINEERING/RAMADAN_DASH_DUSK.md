@@ -2,11 +2,12 @@
 29 December 2026 · founder-approved scope · supersedes the Dash motion, camera and phone resolution parts of `PREMIUM_DASH_RETINA_V0102.md`. Not deployed. App version, save schema, 42 counters, 12-round lane order, scoring and rewards are unchanged.
 
 ## Motion
-- Lanterns are fixed to the road, one per 12-unit segment, and share its speed. The current lantern plus the next two are shown.
-- Relaxed: the child runs until the lantern is 4.1 units away, then waits with no time limit. A choice continues the run. Timed: the lantern arrives exactly when the round is scored (2.6 s / 2 s as before).
-- Hit: small hop, sparkles, and the lantern flies toward the counter. Miss: the lantern passes by, without a penalty.
-- `Run` plays whenever the road moves; `Share` only while standing; `Cheer` at the end. `src/dash-presentation.ts` holds the pure policy and never affects scoring.
-- Reduced motion: only the current lantern, placed without animation. The 2D view is unchanged.
+- Every lantern lights up at the mosque gate (z -45) and glides evenly down the whole street to the child: about 4.2 s relaxed, two rounds timed (5.2 s / 4 s). The next one leaves before the current one arrives. A run-in gives the first lantern the same full glide.
+- Relaxed 3D: in the right lane, the lantern reaches the child and is caught without a button. In another lane it eases to rest nearby and waits with no time limit, so relaxed mode never records a miss.
+- Reduced motion and the 2D view keep the explicit Catch button and do not advance by themselves.
+- Timed: round length, scoring and misses are unchanged. A missed lantern floats past without a penalty.
+- Lanterns swing, grow brighter and light the paving as they approach. A catch gives a small hop, sparkles and a flight toward the counter.
+- `src/dash-presentation.ts` holds the pure policy. `dashAdvance` is shared by game time and rendering, so what is seen and what is scored agree.
 
 ## Sharpness
 | Auto on compact displays | DPR cap | Character |
@@ -22,7 +23,15 @@ The 1.65M pixel budget is unchanged and still caps every step. Each step needs s
 Original vector shapes only: gradient sky, crescent, stars, mosque silhouette, lit windows, additive lamp halos. No new GLB, texture, dependency, real-time light or shadow. Dash scene in headless Chromium: about 68 draw calls and 62k triangles (Eco), previously 28 and 47k (Balanced).
 
 ## Sound
-A quiet two-note chime is synthesized locally. Audio is created only by the child's Play or Sound button press, can be muted with the Sound button, is silent while the page is hidden, and the choice is not saved.
+All synthesized locally in `src/dash-sound.ts`; no samples, downloads or licences. Audio is created only by the child's Play or sound button press, is silent while paused or hidden, and choices are not saved.
+
+| Button | Start | Content |
+|---|---|---|
+| Effects | On | Jingle that quickens near the child and is panned to the lantern's lane, 12 rising catch notes, soft footsteps, lane-change and passing breeze, closing bells |
+| Evening | Off | Wind and crickets |
+| Drum | Off | Gentle frame-drum pattern, no melody or voice |
+
+Evening and Drum stay opt-in because some Muslim families avoid music. Adhan and Qur'an recitation are not used as game effects.
 
 ## Open
-Real iPhone/Android FPS, heat, touch and audio are untested (P33, P38). Mosque and crescent imagery needs the qualified cultural review already required before wide release.
+Real iPhone/Android FPS, heat, touch and audio are untested (P33, P38). Mosque and crescent imagery and the frame drum need the qualified cultural review already required before wide release.

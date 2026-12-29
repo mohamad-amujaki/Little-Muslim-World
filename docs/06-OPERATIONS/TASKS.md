@@ -69,3 +69,4 @@
 | P37 | Done (local helper only) | Assisted Studio provisioning | Commit Bun CLI helper and runbook with reviewed source guard, private preparation, explicit Access confirmation, anonymous route checks and removal; no production changes. P36 remains open. |
 
 | P38 | Done (prototype) / P0 device QA | Ramadan Dash dusk, approaching lanterns, native phone DPR | Real iPhone/Android at DPR 3: FPS, heat, touch, chime and mute, both modes, reduced motion. See RAMADAN_DASH_DUSK.md |
+| P39 | Done (prototype) / P0 device QA | Ramadan Dash full-street lantern glide and synthesized sound | Real-device listening, speaker balance and lane panning; qualified review of the optional frame drum. See RAMADAN_DASH_DUSK.md |

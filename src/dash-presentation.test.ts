@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {PerspectiveCamera,Vector3} from 'three';
 import {adaptiveMaxLevel,adaptiveStep,fitPixelRatio,renderProfile} from './visual';
 import {advanceAdaptive,freshAdaptive} from './device-optimization';
-import {dashTravel,dashClip,dashLanternZ,dashCamera,dashLanternScale,advanceDashTravel,DASH_SEGMENT,DASH_CATCH_Z,DASH_LANTERN_Y,DASH_WAIT_GAP,DASH_AHEAD} from './dash-presentation';
+import {dashTravel,dashClip,dashLanternZ,dashCamera,dashLanternScale,dashAdvance,dashPace,dashRunIn,dashNearness,DASH_SEGMENT,DASH_CATCH_Z,DASH_GATE_Z,DASH_LANTERN_Y,DASH_HOLD_MS,DASH_RELAXED_MS,DASH_AHEAD} from './dash-presentation';
 import {laneAt,rewardDash,rounds} from './game-rules';
 describe('V0.10.2 retina policy',()=>{
  it('renders every native pixel of a DPR3 phone scene inside the unchanged pixel budget',()=>{
@@ -70,29 +70,39 @@ describe('Cinematic Dash visual-only behavior',()=>{
   expect(dashTravel(2,2000,2000,false,'playing')).toBe(dashTravel(3,0,2000,false,'playing'));
   expect(dashTravel(11,0,2000,false,'done')).toBe(12*DASH_SEGMENT);
  });
- it('relaxed lantern approaches from afar, then waits with no time limit',()=>{
-  const start=dashTravel(0,0,2000,true,'ready'),stop=dashTravel(0,0,2000,true,'playing');
-  expect(dashLanternZ(0,start)).toBeLessThan(-10);
-  expect(dashLanternZ(0,stop)).toBeCloseTo(DASH_CATCH_Z-DASH_WAIT_GAP);
-  expect(dashTravel(0,9e9,2000,true,'playing')).toBe(stop);
-  expect(dashTravel(4,0,2000,true,'paused')).toBe(dashTravel(4,0,2000,true,'playing'));
-  let t=start,last=t;for(let i=0;i<180;i++){t=advanceDashTravel(t,stop,1/60);expect(t).toBeGreaterThanOrEqual(last);expect(t).toBeLessThanOrEqual(stop);last=t}
-  expect(t).toBe(stop);
- });
- it('timed lantern shares the road speed and arrives exactly when the round is scored',()=>{
-  for(const r of [0,5,11]){
-   const at=(e:number)=>dashLanternZ(r,dashTravel(r,e,2000,false,'playing'));
-   expect(at(2000)).toBeCloseTo(DASH_CATCH_Z);expect(at(1000)-at(0)).toBeCloseTo(DASH_SEGMENT/2);
+ it('every lantern starts at the mosque gate and glides evenly to the child',()=>{
+  for(const [relaxed,ms] of [[true,DASH_RELAXED_MS],[false,2600],[false,2000]] as const){
+   const z=(r:number,e:number)=>dashLanternZ(r,dashTravel(r,e,ms,relaxed,'playing'),relaxed),from=dashRunIn(ms,relaxed);
+   expect(from).toBeLessThan(0);expect(z(0,from)).toBeCloseTo(DASH_GATE_Z);
+   expect(dashTravel(0,from,ms,relaxed,'playing')).toBeCloseTo(dashTravel(0,0,ms,relaxed,'ready'));
+   for(const r of [0,5,11])expect(z(r,ms)).toBeCloseTo(DASH_CATCH_Z);
+   const quarter=(ms-from)/4,steps=[1,2,3,4].map(i=>z(0,from+quarter*i)-z(0,from+quarter*(i-1)));
+   for(const d of steps)expect(d).toBeCloseTo((DASH_CATCH_Z-DASH_GATE_Z)/4);
+   // The street is never empty: the next lantern has left before this one arrives.
+   expect(dashLanternZ(1,dashTravel(0,ms,ms,relaxed,'playing'),relaxed)).toBeGreaterThan(DASH_GATE_Z+9);
+   // Lanterns mounted beyond the look-ahead would still be dark.
+   expect(dashLanternScale(dashLanternZ(DASH_AHEAD+1,dashTravel(0,ms,ms,relaxed,'playing'),relaxed))).toBe(0);
   }
-  // Upcoming lanterns are already on the road and grow in without a pop.
-  const far=dashLanternZ(DASH_AHEAD,0);expect(dashLanternScale(far)).toBeGreaterThan(0);expect(dashLanternScale(-45)).toBe(0);expect(dashLanternScale(-10)).toBe(1);
+  expect(dashLanternScale(DASH_GATE_Z)).toBe(0);expect(dashLanternScale(-10)).toBe(1);
+  expect(dashNearness(DASH_GATE_Z)).toBe(0);expect(dashNearness(DASH_CATCH_Z)).toBe(1);
+ });
+ it('relaxed lantern eases to rest and waits forever until its lane is chosen',()=>{
+  let e=dashRunIn(DASH_RELAXED_MS,true);
+  for(let i=0;i<4000;i++){const n=dashAdvance(e,80,DASH_RELAXED_MS,true,false);expect(n).toBeGreaterThanOrEqual(e);e=n}
+  expect(e).toBeLessThanOrEqual(DASH_RELAXED_MS-DASH_HOLD_MS);expect(dashPace(e,DASH_RELAXED_MS,true,false)).toBeLessThan(.01);
+  let ticks=0;while(e<DASH_RELAXED_MS&&ticks<99){e=dashAdvance(e,80,DASH_RELAXED_MS,true,true);ticks++}
+  expect(ticks).toBeLessThanOrEqual(6);
+  // Leaving the lane at the last moment never rewinds or completes the round.
+  expect(dashAdvance(DASH_RELAXED_MS-100,80,DASH_RELAXED_MS,true,false)).toBe(DASH_RELAXED_MS-100);
+  // Timed rounds are unaffected by the lane.
+  expect(dashAdvance(1900,80,2000,false,false)).toBe(1980);
  });
  it('waiting lantern stays readable above the child in the same lane',()=>{
   for(const aspect of [.7,1.32,2.4])for(const view of ['trail','close'] as const){
    const cfg=dashCamera(view,aspect),cam=new PerspectiveCamera(cfg.fov,aspect,.1,70);
    cam.position.set(...cfg.position);cam.lookAt(...cfg.target);cam.updateMatrixWorld();
    const y=(h:number,z:number)=>new Vector3(0,h,z).project(cam).y;
-   expect(y(DASH_LANTERN_Y,DASH_CATCH_Z-DASH_WAIT_GAP)).toBeGreaterThan(y(1.85,2.1));
+   expect(y(DASH_LANTERN_Y,dashLanternZ(0,dashTravel(0,DASH_RELAXED_MS-DASH_HOLD_MS,DASH_RELAXED_MS,true,'playing'),true))).toBeGreaterThan(y(1.85,2.1));
    expect(y(0,2.1)).toBeGreaterThan(-1);
   }
  });

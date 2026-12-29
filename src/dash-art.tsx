@@ -120,4 +120,6 @@ function LanternMesh(){const gltf=useLoader(GLTFLoader,DASH_LANTERN_URL),model=u
 export function DashLantern(){return <LanternBoundary><Suspense fallback={<SimpleLantern/>}><LanternMesh/></Suspense></LanternBoundary>}
 /** Camera-facing halo; keep it outside the spinning lantern so it never turns away. */
 export function LanternGlow(){return <mesh geometry={glowGeometry} position={[0,0,-.36]} scale={1.25} renderOrder={2} dispose={null}><GlowMaterial color="#d98a35" opacity={.85}/></mesh>}
+/** Light that sweeps along the paving below an approaching lantern. */
+export function LanternPool({y}:{y:number}){return <mesh geometry={glowGeometry} position={[0,y,0]} rotation={[-Math.PI/2,0,0]} scale={[1.25,2.1,1]} renderOrder={2} dispose={null}><GlowMaterial color="#c9782e" opacity={.8}/></mesh>}
 export function ContactShadow(){return <group position={[0,.034,0]} rotation={[-Math.PI/2,0,0]}>{[.49,.38,.29].map((r,i)=><mesh key={r} position={[0,0,.001*i]} scale={[1,.66,1]}><circleGeometry args={[r,32]}/><meshBasicMaterial color="#624c37" transparent opacity={.075+.015*i} depthWrite={false}/></mesh>)}</group>}
