@@ -2,67 +2,99 @@ import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {Ball,Block,Cylinder,Character,SceneCanvas} from './world';
 import {useFrame,useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {laneAt,ingredients,type Ingredient} from './game-rules';
+import {laneAt,rounds,ingredients,type Ingredient} from './game-rules';
 import type {Avatar,Quality} from './visual';
 import {useRenderSettings} from './scene';
-import {DashStreetscape,DashLantern,ContactShadow} from './dash-art';
-import {dashTravel,dashClip,dashLanternZ,dashCamera,DASH_SEGMENT,type DashResult,type DashStatus,type DashView} from './dash-presentation';
+import {DashStreetscape,DashLantern,LanternGlow,DuskBackdrop,ContactShadow,DUSK_HAZE,DASH_DUSK} from './dash-art';
+import {advanceDashTravel,dashTravel,dashClip,dashLanternZ,dashLanternScale,dashCamera,DASH_AHEAD,DASH_CATCH_Z,DASH_LANTERN_Y,DASH_SEGMENT,type DashResult,type DashStatus,type DashView} from './dash-presentation';
 import type {Clip} from './rig';
-const lanes=[-2,0,2];
+const lanes=[-2,0,2],LANTERN_Y=DASH_LANTERN_Y,FLIGHT=.8,SPARKS=10;
+const forward=new THREE.Vector3(),flightStart=new THREE.Vector3(),flightEnd=new THREE.Vector3(),spark=new THREE.Object3D();
 function Road({lane,round,elapsed,duration,status,motion,avatar,relaxed,result,view}:{lane:number;round:number;elapsed:number;duration:number;status:DashStatus;motion:boolean;avatar:Avatar;relaxed:boolean;result:DashResult|null;view:DashView}){
- const player=useRef<THREE.Group>(null),body=useRef<THREE.Group>(null),facing=useRef<THREE.Group>(null),lantern=useRef<THREE.Group>(null),scroll=useRef<THREE.Group>(null),pickup=useRef<THREE.Group>(null);
- const target=laneAt(round),goalZ=dashLanternZ(elapsed,duration,relaxed);
- const travel=useRef(dashTravel(round,elapsed,duration,relaxed,status)),age=useRef(Infinity),lastResult=useRef<number|null>(null),lastStatus=useRef(status);
- const [clip,setClip]=useState(()=>dashClip(status,relaxed,0,motion)),clipRef=useRef(clip);
+ const player=useRef<THREE.Group>(null),body=useRef<THREE.Group>(null),facing=useRef<THREE.Group>(null),scroll=useRef<THREE.Group>(null),sparks=useRef<THREE.InstancedMesh>(null);
+ const lanterns=useRef(new Map<number,THREE.Group>());
+ // Seconds since each hit lantern reached the child; -1 = scored but still on the road.
+ const caught=useRef(new Map<number,number>());
+ const desired=dashTravel(round,elapsed,duration,relaxed,status);
+ const travel=useRef(desired),sinceTick=useRef(0),age=useRef(Infinity),sparkAge=useRef(Infinity),lastResult=useRef<number|null>(null),lastStatus=useRef(status);
+ const [clip,setClip]=useState(()=>dashClip(status,relaxed,Infinity,motion,false)),clipRef=useRef(clip);
  const {active}=useRenderSettings();const {camera,size,invalidate}=useThree();
- function chooseClip(next:Clip){if(clipRef.current!==next){clipRef.current=next;setClip(next)}}
- useEffect(()=>{
-  if(result&&lastResult.current!==result.id){lastResult.current=result.id;age.current=result.hit?0:Infinity}
-  if(!result){lastResult.current=null;age.current=Infinity}
-  if(status==='done'&&lastStatus.current!=='done')age.current=0;
-  lastStatus.current=status;
-  chooseClip(dashClip(status,relaxed,age.current,motion));
-  if(motion){travel.current=dashTravel(round,elapsed,duration,relaxed,status);if(scroll.current)scroll.current.position.z=0;if(facing.current)facing.current.rotation.y=status==='done'?0:2.96}
-  if(player.current&&(motion||!active))player.current.position.x=lanes[lane+1];
-  if(lantern.current&&(motion||!active))lantern.current.position.z=goalZ;
-  invalidate();
- },[result,status,relaxed,motion,lane,round,elapsed,duration,active,goalZ,invalidate]);
  const cam=dashCamera(view,size.width/Math.max(1,size.height));
- useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.position.set(...cam.position);camera.fov=cam.fov;camera.lookAt(...cam.target);camera.updateProjectionMatrix();invalidate()}},[camera,view,size.width,size.height,invalidate]);
+ function chooseClip(next:Clip){if(clipRef.current!==next){clipRef.current=next;setClip(next)}}
+ function placeStill(){
+  travel.current=desired;if(scroll.current)scroll.current.position.z=0;
+  if(facing.current)facing.current.rotation.y=status==='done'?0:2.96;
+  if(player.current)player.current.position.x=lanes[lane+1];
+  if(body.current){body.current.rotation.z=0;body.current.position.y=0}
+  if(sparks.current)sparks.current.visible=false;
+  // Only the current, essential cue moves in reduced motion.
+  for(const [r,g] of lanterns.current){g.visible=r===round&&status!=='done';g.scale.setScalar(1);g.children[0].rotation.y=0;g.position.set(lanes[laneAt(r)+1],LANTERN_Y,dashLanternZ(r,desired))}
+ }
+ useEffect(()=>{
+  if(result&&lastResult.current!==result.id){lastResult.current=result.id;if(result.hit)caught.current.set(result.id-1,-1)}
+  if(!result){lastResult.current=null;age.current=sparkAge.current=Infinity;caught.current.clear()}
+  if(status==='done'&&lastStatus.current!=='done')age.current=0;
+  lastStatus.current=status;sinceTick.current=0;
+  if(motion){chooseClip(dashClip(status,relaxed,Infinity,true));placeStill()}
+  else if(!active&&player.current)player.current.position.x=lanes[lane+1];
+  invalidate();
+ },[result,status,relaxed,motion,lane,round,elapsed,duration,active,invalidate]);
+ useEffect(()=>{if(camera instanceof THREE.PerspectiveCamera){camera.position.set(...cam.position);camera.fov=cam.fov;camera.lookAt(...cam.target);camera.updateProjectionMatrix();invalidate()}},[camera,view,size.width,size.height,motion,invalidate]);
  useFrame((_,rawDt)=>{
-  const dt=Math.min(Math.max(0,rawDt),.08);if(!active)return;
-  const animate=!motion;
-  if(animate&&status!=='paused')age.current+=dt;
-  chooseClip(dashClip(status,relaxed,age.current,motion));
+  if(motion){placeStill();return}
+  if(!active)return;
+  const dt=Math.min(Math.max(0,rawDt),.08);
+  age.current+=dt;sparkAge.current+=dt;sinceTick.current+=dt;
+  // Game ticks arrive every 80 ms; predict between them so the road glides.
+  const timed=status==='playing'&&!relaxed;
+  const goal=desired+(timed?Math.min(sinceTick.current,.12)*1000/duration*DASH_SEGMENT:0);
+  if(desired<travel.current-DASH_SEGMENT)travel.current=desired; // new game
+  else travel.current=timed?Math.max(travel.current,THREE.MathUtils.damp(travel.current,goal,16,dt)):advanceDashTravel(travel.current,desired,dt);
+  const moving=timed||desired-travel.current>.35;
+  if(scroll.current)scroll.current.position.z=travel.current%DASH_SEGMENT;
+  for(const [r,g] of lanterns.current){
+   const x=lanes[laneAt(r)+1],z=dashLanternZ(r,travel.current);let flight=caught.current.get(r);
+   if(flight===-1&&z>=DASH_CATCH_Z-.3){flight=0;if(status!=='done')age.current=0;sparkAge.current=0;if(sparks.current)sparks.current.position.set(x,LANTERN_Y,z)}
+   if(flight!==undefined&&flight>=0){
+    flight+=dt;caught.current.set(r,flight);
+    const u=Math.min(1,flight/FLIGHT),e=u*u*(3-2*u);
+    // Rise toward the score counter beyond the upper-right edge of the canvas.
+    flightEnd.set(.86,1.12,.5).unproject(camera);forward.copy(flightEnd).sub(camera.position).normalize();flightEnd.copy(camera.position).addScaledVector(forward,6);
+    flightStart.set(x,LANTERN_Y,DASH_CATCH_Z);g.position.lerpVectors(flightStart,flightEnd,e);g.position.y+=Math.sin(u*Math.PI)*.35;
+    g.scale.setScalar(1-.72*e);g.children[0].rotation.y=u*5;g.visible=u<1;
+   }else{
+    g.position.set(x,LANTERN_Y+Math.sin(travel.current*.5+r)*.05,z);
+    g.scale.setScalar(Math.max(.001,dashLanternScale(z)));g.children[0].rotation.y=travel.current*.08;g.visible=z<6.5&&z>-42;
+   }
+  }
+  if(sparks.current){
+   const u=sparkAge.current/.6;sparks.current.visible=u<1;
+   if(u<1){for(let i=0;i<SPARKS;i++){const a=i/SPARKS*Math.PI*2+.3,d=.25+(1-(1-u)**2)*(.75+.35*(i%3));spark.position.set(Math.cos(a)*d,Math.sin(a)*d-.35*u*u,.12*(i%2));spark.rotation.set(u*4,a,0);spark.scale.setScalar(1-u);spark.updateMatrix();sparks.current.setMatrixAt(i,spark.matrix)}sparks.current.instanceMatrix.needsUpdate=true}
+  }
+  chooseClip(dashClip(status,relaxed,age.current,false,moving));
   const targetX=lanes[lane+1];
   if(player.current){
    const delta=targetX-player.current.position.x;
-   player.current.position.x=animate?THREE.MathUtils.damp(player.current.position.x,targetX,13,dt):targetX;
-   if(body.current)body.current.rotation.z=animate?THREE.MathUtils.damp(body.current.rotation.z,THREE.MathUtils.clamp(-delta*.13,-.22,.22),13,dt):0;
+   player.current.position.x=THREE.MathUtils.damp(player.current.position.x,targetX,13,dt);
+   if(body.current){body.current.rotation.z=THREE.MathUtils.damp(body.current.rotation.z,THREE.MathUtils.clamp(-delta*.13,-.22,.22),13,dt);body.current.position.y=status!=='done'&&age.current<.46?Math.sin(age.current/.46*Math.PI)*.24:0}
   }
-  if(facing.current){const yaw=status==='done'?0:clipRef.current==='Share'?2.1:2.96;facing.current.rotation.y=animate?THREE.MathUtils.damp(facing.current.rotation.y,yaw,8,dt):yaw;}
-  const desired=dashTravel(round,elapsed,duration,relaxed,status);
-  travel.current=animate?THREE.MathUtils.damp(travel.current,desired,relaxed?5.5:13,dt):desired;
-  if(scroll.current)scroll.current.position.z=motion?0:travel.current%DASH_SEGMENT;
-  if(lantern.current){lantern.current.position.z=animate&&Math.abs(lantern.current.position.z-goalZ)<4?THREE.MathUtils.damp(lantern.current.position.z,goalZ,18,dt):goalZ;
-   lantern.current.position.y=.81+(animate?Math.sin(travel.current*.5)*.055:0);
-   lantern.current.rotation.y=animate?travel.current*.08:0;}
-  if(pickup.current){const u=Math.min(1,age.current/.72);pickup.current.visible=animate&&!!result?.hit&&status!=='done'&&u<1;pickup.current.position.set(result?lanes[result.lane+1]:0,1.0+Math.sin(u*Math.PI)*.62,1.1+u*.75);pickup.current.scale.setScalar(Math.max(.05,1-u));}
-  if(camera instanceof THREE.PerspectiveCamera&&animate){
+  if(facing.current){const yaw=status==='done'?0:clipRef.current==='Share'?2.1:2.96;facing.current.rotation.y=THREE.MathUtils.damp(facing.current.rotation.y,yaw,8,dt)}
+  if(camera instanceof THREE.PerspectiveCamera){
    // Gentle lateral follow; capped displacement keeps every lane readable.
    camera.position.x=THREE.MathUtils.damp(camera.position.x,(player.current?.position.x??0)*.14,5,dt);
    camera.lookAt(camera.position.x*.48,cam.target[1],cam.target[2]);
   }
  });
- return <><color attach="background" args={['#d9e8d3']}/><fog attach="fog" args={['#d9e8d3',19,62]}/>
-  <DashStreetscape scroll={scroll}/>
-  {/* Cue is visible on the road even if the model is temporarily unavailable. */}
-  <group key={round} ref={lantern} position={[lanes[target+1],.81,goalZ]} visible={status!=='done'}>
-   <DashLantern/>
-   <mesh position={[0,-.77,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.46,.57,40]}/><meshBasicMaterial color="#f6cc60" transparent opacity={.92} depthWrite={false}/></mesh>
-  </group>
-  <group ref={pickup} visible={false}><mesh><octahedronGeometry args={[.20]}/><meshStandardMaterial color="#ffe5a0" emissive="#da9a37" emissiveIntensity={.5}/></mesh></group>
-  <group ref={player} position={[lanes[lane+1],.035,2.1]}><ContactShadow/><group ref={body}><group ref={facing} rotation={[0,2.96,0]}><Character avatar={avatar} clip={clip} expression={clip==='Share'||clip==='Cheer'?'Smile':'Auto'} walking={clip==='Run'} motion={motion} scale={1.15}/></group></group></group>
+ const shown:number[]=[];for(let r=Math.max(0,round-2);r<=Math.min(rounds.length-1,round+DASH_AHEAD);r++)shown.push(r);
+ return <><color attach="background" args={[DUSK_HAZE]}/><fog attach="fog" args={[DUSK_HAZE,16,62]}/>
+  <DuskBackdrop/><DashStreetscape scroll={scroll}/>
+  {shown.map(r=><group key={r} ref={g=>{if(g)lanterns.current.set(r,g);else lanterns.current.delete(r)}} position={[lanes[laneAt(r)+1],LANTERN_Y,dashLanternZ(r,desired)]} visible={false}>
+   <group><DashLantern/></group><LanternGlow/>
+   {/* Cue stays on the road even if the model is temporarily unavailable. */}
+   {r===round&&status!=='done'&&<mesh position={[0,.075-LANTERN_Y,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.5,.64,40]}/><meshBasicMaterial color="#fff0b0" transparent opacity={.92} depthWrite={false}/></mesh>}
+  </group>)}
+  <instancedMesh ref={sparks} args={[undefined,undefined,SPARKS]} visible={false} frustumCulled={false}><octahedronGeometry args={[.11]}/><meshBasicMaterial color="#ffe9a8" fog={false}/></instancedMesh>
+  <group ref={player} position={[lanes[lane+1],.035,2.1]}><ContactShadow/><group ref={body}><group ref={facing} rotation={[0,2.96,0]}><Character avatar={avatar} clip={clip} expression={clip==='Share'||clip==='Cheer'?'Smile':'Auto'} walking={clip==='Run'} motion={motion} scale={1.25}/></group></group></group>
  </>;
 }
 const bananaGeometry=new THREE.TorusGeometry(.21,.073,8,24,Math.PI*.83);
@@ -73,7 +105,7 @@ function Fruit({id,p,motion}:{id:Ingredient;p:[number,number,number];motion:bool
  {id==='apple'&&<><Cylinder p={[0,.23,0]} radius={.025} h={.12} color="#80614b"/><Ball p={[.095,.25,0]} s={[.10,.032,.052]} color="#6b9d6c" r={[0,0,.4]}/></>}</group>
 }
 export function DashScene({quality,active,motion,fallback,lane,round,elapsed,duration,status,avatar,relaxed,result,view}:{quality:Quality;active:boolean;motion:boolean;fallback:ReactNode;lane:number;round:number;elapsed:number;duration:number;status:DashStatus;avatar:Avatar;relaxed:boolean;result:DashResult|null;view:DashView}){
- return <SceneCanvas runner quality={quality} active={active} measureActive={status==='playing'} motion={motion} fallback={fallback}><Road lane={lane} round={round} elapsed={elapsed} duration={duration} status={status} motion={motion} avatar={avatar} relaxed={relaxed} result={result} view={view}/></SceneCanvas>;
+ return <SceneCanvas runner environment={DASH_DUSK} quality={quality} active={active} measureActive={status==='playing'} motion={motion} fallback={fallback}><Road lane={lane} round={round} elapsed={elapsed} duration={duration} status={status} motion={motion} avatar={avatar} relaxed={relaxed} result={result} view={view}/></SceneCanvas>;
 }
 export function ChefScene({quality,motion,active,fallback,plan,step}:{quality:Quality;motion:boolean;active:boolean;fallback:ReactNode;plan:Ingredient[];step:number}){
  return <SceneCanvas quality={quality} motion={motion} active={active} framing={[8.3,6.8]} fallback={fallback}><group position={[0,-.4,0]} scale={1.8}><Block p={[0,-.28,0]} s={[4,.36,3.3]} color="#d2a477" round={.1}/><Block p={[0,-.075,0]} s={[2.7,.055,2.65]} color="#a8cbb6"/><Cylinder p={[0,.025,0]} radius={1.2} h={.14} color="#fdf3d9"/><Cylinder p={[0,.105,0]} radius={1.04} h={.045} color="#f6e0b8"/><mesh rotation={[-Math.PI/2,0,0]} position={[0,.12,0]}><torusGeometry args={[1.12,.045,8,40]}/><meshStandardMaterial color="#cfae69"/></mesh>{plan.slice(0,step).map((id,i)=><Fruit key={i} id={id} motion={motion} p={[Math.cos(i*2.4)*(.30+i*.085),.28,Math.sin(i*2.4)*(.30+i*.085)]}/>)}</group></SceneCanvas>;
