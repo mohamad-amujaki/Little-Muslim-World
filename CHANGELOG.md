@@ -1,5 +1,7 @@
 # Unreleased — Ramadan Dash dusk
 
+- Lanterns now glide the whole street from the mosque gate to the child. Relaxed 3D mode catches in the right lane without a button and waits otherwise; reduced motion and 2D keep the button.
+- Effects sound: approaching jingle, 12 rising catch notes, footsteps, lane change, closing bells. Optional Evening and Drum layers start off.
 - Lanterns travel with the road from the distance in both modes, with the next two visible; relaxed mode still waits without a time limit. Missed lanterns pass by.
 - Auto starts at native sharpness (DPR 3) on phones within the existing pixel budget, then steps down 2 / 1.5 / 1.25 only on sustained slow frames.
 - Closer low camera, dusk sky, crescent, mosque silhouette, lit lamps, catch flight with sparkles and an optional synthesized chime.

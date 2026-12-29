@@ -5,8 +5,8 @@ import * as THREE from 'three';
 import {laneAt,rounds,ingredients,type Ingredient} from './game-rules';
 import type {Avatar,Quality} from './visual';
 import {useRenderSettings} from './scene';
-import {DashStreetscape,DashLantern,LanternGlow,DuskBackdrop,ContactShadow,DUSK_HAZE,DASH_DUSK} from './dash-art';
-import {advanceDashTravel,dashTravel,dashClip,dashLanternZ,dashLanternScale,dashCamera,DASH_AHEAD,DASH_CATCH_Z,DASH_LANTERN_Y,DASH_SEGMENT,type DashResult,type DashStatus,type DashView} from './dash-presentation';
+import {DashStreetscape,DashLantern,LanternGlow,LanternPool,DuskBackdrop,ContactShadow,DUSK_HAZE,DASH_DUSK} from './dash-art';
+import {dashAdvance,dashPace,dashNearness,dashTravel,dashClip,dashLanternZ,dashLanternScale,dashCamera,DASH_AHEAD,DASH_CATCH_Z,DASH_GATE_Z,DASH_LANTERN_Y,DASH_HOLD_MS,DASH_SEGMENT,type DashResult,type DashStatus,type DashView} from './dash-presentation';
 import type {Clip} from './rig';
 const lanes=[-2,0,2],LANTERN_Y=DASH_LANTERN_Y,FLIGHT=.8,SPARKS=10;
 const forward=new THREE.Vector3(),flightStart=new THREE.Vector3(),flightEnd=new THREE.Vector3(),spark=new THREE.Object3D();
@@ -15,8 +15,10 @@ function Road({lane,round,elapsed,duration,status,motion,avatar,relaxed,result,v
  const lanterns=useRef(new Map<number,THREE.Group>());
  // Seconds since each hit lantern reached the child; -1 = scored but still on the road.
  const caught=useRef(new Map<number,number>());
- const desired=dashTravel(round,elapsed,duration,relaxed,status);
- const travel=useRef(desired),sinceTick=useRef(0),age=useRef(Infinity),sparkAge=useRef(Infinity),lastResult=useRef<number|null>(null),lastStatus=useRef(status);
+ // Without animation, relaxed mode simply shows the lantern waiting near the child.
+ const laneOk=lane===laneAt(round),shownElapsed=motion&&relaxed?duration-DASH_HOLD_MS:elapsed;
+ const desired=dashTravel(round,shownElapsed,duration,relaxed,status);
+ const travel=useRef(desired),sinceTick=useRef(0),age=useRef(Infinity),sparkAge=useRef(Infinity),lastResult=useRef<number|null>(null),lastStatus=useRef(status),sway=useRef(0);
  const [clip,setClip]=useState(()=>dashClip(status,relaxed,Infinity,motion,false)),clipRef=useRef(clip);
  const {active}=useRenderSettings();const {camera,size,invalidate}=useThree();
  const cam=dashCamera(view,size.width/Math.max(1,size.height));
@@ -28,7 +30,7 @@ function Road({lane,round,elapsed,duration,status,motion,avatar,relaxed,result,v
   if(body.current){body.current.rotation.z=0;body.current.position.y=0}
   if(sparks.current)sparks.current.visible=false;
   // Only the current, essential cue moves in reduced motion.
-  for(const [r,g] of lanterns.current){g.visible=r===round&&status!=='done';g.scale.setScalar(1);g.children[0].rotation.y=0;g.position.set(lanes[laneAt(r)+1],LANTERN_Y,dashLanternZ(r,desired))}
+  for(const [r,g] of lanterns.current){g.visible=r===round&&status!=='done';g.scale.setScalar(1);g.children[0].rotation.set(0,0,0);g.position.set(lanes[laneAt(r)+1],LANTERN_Y,Math.max(-16,dashLanternZ(r,desired,relaxed)))}
  }
  useEffect(()=>{
   if(result&&lastResult.current!==result.id){lastResult.current=result.id;if(result.hit)caught.current.set(result.id-1,-1)}
@@ -46,14 +48,15 @@ function Road({lane,round,elapsed,duration,status,motion,avatar,relaxed,result,v
   const dt=Math.min(Math.max(0,rawDt),.08);
   age.current+=dt;sparkAge.current+=dt;sinceTick.current+=dt;
   // Game ticks arrive every 80 ms; predict between them so the road glides.
-  const timed=status==='playing'&&!relaxed;
-  const goal=desired+(timed?Math.min(sinceTick.current,.12)*1000/duration*DASH_SEGMENT:0);
-  if(desired<travel.current-DASH_SEGMENT)travel.current=desired; // new game
-  else travel.current=timed?Math.max(travel.current,THREE.MathUtils.damp(travel.current,goal,16,dt)):advanceDashTravel(travel.current,desired,dt);
-  const moving=timed||desired-travel.current>.35;
-  if(scroll.current)scroll.current.position.z=travel.current%DASH_SEGMENT;
+  const playing=status==='playing';
+  const goal=playing?dashTravel(round,dashAdvance(elapsed,Math.min(sinceTick.current,.12)*1000,duration,relaxed,laneOk),duration,relaxed,status):desired;
+  if(desired<travel.current-1)travel.current=desired; // new game
+  else travel.current=Math.max(travel.current,THREE.MathUtils.damp(travel.current,goal,16,dt));
+  const moving=playing&&dashPace(elapsed,duration,relaxed,laneOk)>.25;
+  sway.current+=dt;
+  if(scroll.current)scroll.current.position.z=((travel.current%DASH_SEGMENT)+DASH_SEGMENT)%DASH_SEGMENT;
   for(const [r,g] of lanterns.current){
-   const x=lanes[laneAt(r)+1],z=dashLanternZ(r,travel.current);let flight=caught.current.get(r);
+   const x=lanes[laneAt(r)+1],z=dashLanternZ(r,travel.current,relaxed);let flight=caught.current.get(r);
    if(flight===-1&&z>=DASH_CATCH_Z-.3){flight=0;if(status!=='done')age.current=0;sparkAge.current=0;if(sparks.current)sparks.current.position.set(x,LANTERN_Y,z)}
    if(flight!==undefined&&flight>=0){
     flight+=dt;caught.current.set(r,flight);
@@ -61,10 +64,16 @@ function Road({lane,round,elapsed,duration,status,motion,avatar,relaxed,result,v
     // Rise toward the score counter beyond the upper-right edge of the canvas.
     flightEnd.set(.86,1.12,.5).unproject(camera);forward.copy(flightEnd).sub(camera.position).normalize();flightEnd.copy(camera.position).addScaledVector(forward,6);
     flightStart.set(x,LANTERN_Y,DASH_CATCH_Z);g.position.lerpVectors(flightStart,flightEnd,e);g.position.y+=Math.sin(u*Math.PI)*.35;
-    g.scale.setScalar(1-.72*e);g.children[0].rotation.y=u*5;g.visible=u<1;
+    g.scale.setScalar(1-.72*e);g.children[0].rotation.set(0,u*5,0);g.children[2].visible=false;g.visible=u<1;
    }else{
-    g.position.set(x,LANTERN_Y+Math.sin(travel.current*.5+r)*.05,z);
-    g.scale.setScalar(Math.max(.001,dashLanternScale(z)));g.children[0].rotation.y=travel.current*.08;g.visible=z<6.5&&z>-42;
+    // Swings like a carried lamp; its light grows as it comes closer.
+    const swing=sway.current*2.1+r*1.7,near=dashNearness(z);
+    g.position.set(x,LANTERN_Y+Math.sin(swing*1.3)*.07,z);
+    g.scale.setScalar(Math.max(.001,dashLanternScale(z)));
+    g.children[0].rotation.set(Math.sin(swing*.8)*.06,Math.sin(swing*.5)*.35,Math.sin(swing)*.13);
+    g.children[1].scale.setScalar(.8+near*.75);
+    g.children[2].visible=true;g.children[2].scale.set(.7+near*.8,1.2+near*1.3,1);
+    g.visible=z<6.5&&z>DASH_GATE_Z;
    }
   }
   if(sparks.current){
@@ -88,10 +97,10 @@ function Road({lane,round,elapsed,duration,status,motion,avatar,relaxed,result,v
  const shown:number[]=[];for(let r=Math.max(0,round-2);r<=Math.min(rounds.length-1,round+DASH_AHEAD);r++)shown.push(r);
  return <><color attach="background" args={[DUSK_HAZE]}/><fog attach="fog" args={[DUSK_HAZE,16,62]}/>
   <DuskBackdrop/><DashStreetscape scroll={scroll}/>
-  {shown.map(r=><group key={r} ref={g=>{if(g)lanterns.current.set(r,g);else lanterns.current.delete(r)}} position={[lanes[laneAt(r)+1],LANTERN_Y,dashLanternZ(r,desired)]} visible={false}>
-   <group><DashLantern/></group><LanternGlow/>
+  {shown.map(r=><group key={r} ref={g=>{if(g)lanterns.current.set(r,g);else lanterns.current.delete(r)}} position={[lanes[laneAt(r)+1],LANTERN_Y,dashLanternZ(r,desired,relaxed)]} visible={false}>
+   <group><DashLantern/></group><LanternGlow/><LanternPool y={.07-LANTERN_Y}/>
    {/* Cue stays on the road even if the model is temporarily unavailable. */}
-   {r===round&&status!=='done'&&<mesh position={[0,.075-LANTERN_Y,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.5,.64,40]}/><meshBasicMaterial color="#fff0b0" transparent opacity={.92} depthWrite={false}/></mesh>}
+   {r===round&&status!=='done'&&<mesh position={[0,.085-LANTERN_Y,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.5,.64,40]}/><meshBasicMaterial color="#fff0b0" transparent opacity={.92} depthWrite={false}/></mesh>}
   </group>)}
   <instancedMesh ref={sparks} args={[undefined,undefined,SPARKS]} visible={false} frustumCulled={false}><octahedronGeometry args={[.11]}/><meshBasicMaterial color="#ffe9a8" fog={false}/></instancedMesh>
   <group ref={player} position={[lanes[lane+1],.035,2.1]}><ContactShadow/><group ref={body}><group ref={facing} rotation={[0,2.96,0]}><Character avatar={avatar} clip={clip} expression={clip==='Share'||clip==='Cheer'?'Smile':'Auto'} walking={clip==='Run'} motion={motion} scale={1.25}/></group></group></group>
