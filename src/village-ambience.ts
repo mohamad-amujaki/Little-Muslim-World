@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import type {Point} from './navigation';
 import {waterLevel} from './village-mood';
+import {closeAudio,openAudio} from './audio-output';
 // Original synthetic environmental sound only: filtered wind, running water and sparse bird calls.
 // No music, external samples, network, recording, microphone or autoplay.
 export type AmbienceStatus='off'|'on'|'unavailable';
@@ -25,18 +26,18 @@ export function makeAmbienceSample(kind:'wind'|'water'|'birds',rate:number,secon
 }
 type AudioGraph={ctx:AudioContext;master:GainNode;wind:GainNode;water:GainNode;birds:GainNode;sources:AudioBufferSourceNode[]};
 function makeGraph():AudioGraph{
- const ctor=window.AudioContext||(window as typeof window & {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
- if(!ctor)throw new Error('Web Audio unavailable');
- const ctx=new ctor();const master=ctx.createGain();master.gain.value=.13;master.connect(ctx.destination);
+ const ctx=openAudio();
+ if(!ctx)throw new Error('Web Audio unavailable');
+ const master=ctx.createGain();master.gain.value=.13;master.connect(ctx.destination);
  const sources:AudioBufferSourceNode[]=[];
  const make=(kind:'wind'|'water'|'birds',time:number)=>{
   const a=makeAmbienceSample(kind,ctx.sampleRate,time);const buffer=ctx.createBuffer(1,a.length,ctx.sampleRate);buffer.copyToChannel(new Float32Array(a),0);
   const s=ctx.createBufferSource();s.buffer=buffer;s.loop=true;const g=ctx.createGain();g.gain.value=0;s.connect(g);g.connect(master);s.start();sources.push(s);return g;
  };
  try{return {ctx,master,wind:make('wind',4),water:make('water',3),birds:make('birds',12),sources}}
- catch(e){void ctx.close().catch(()=>{});throw e}
+ catch(e){closeAudio(ctx);throw e}
 }
-function close(g:AudioGraph){for(const s of g.sources){try{s.stop()}catch{}}void g.ctx.close().catch(()=>{})}
+function close(g:AudioGraph){for(const s of g.sources){try{s.stop()}catch{}}closeAudio(g.ctx)}
 export function useVillageAmbience(p:Point,night:number,flow:boolean,active:boolean){
  const graph=useRef<AudioGraph|null>(null),[status,setStatus]=useState<AmbienceStatus>('off'),[visible,setVisible]=useState(true);
  useEffect(()=>{const update=()=>setVisible(!document.hidden);update();document.addEventListener('visibilitychange',update);return()=>document.removeEventListener('visibilitychange',update)},[]);

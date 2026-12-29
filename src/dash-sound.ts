@@ -1,6 +1,7 @@
 // Original sound, synthesized on the device. No samples, network, recording or autoplay:
 // the audio context is only created inside the child's own Play/sound button press.
 import {makeAmbienceSample} from './village-ambience';
+import {closeAudio,openAudio} from './audio-output';
 export type DashChannel='effects'|'ambience'|'rhythm';
 export type DashSound=ReturnType<typeof createDashSound>;
 // Twelve rising pentatonic bells: one full game sounds like one melody.
@@ -74,8 +75,7 @@ export function createDashSound(){
   start(chime=false){
    if(typeof window==='undefined'||!Object.values(on).some(Boolean))return;
    try{
-    const Ctor=window.AudioContext||(window as typeof window&{webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
-    if(!Ctor)return;ctx??=new Ctor();const c=ctx;void c.resume().then(()=>{if(chime&&c===ctx&&live()){bell(c,CATCH_NOTES[2],c.currentTime+.02,.2,.5,speaker(c));bell(c,CATCH_NOTES[4],c.currentTime+.16,.22,.7,speaker(c))}}).catch(()=>{});syncLoops();
+    const c=ctx??=openAudio();if(!c)return;void c.resume().then(()=>{if(chime&&c===ctx&&live()){bell(c,CATCH_NOTES[2],c.currentTime+.02,.2,.5,speaker(c));bell(c,CATCH_NOTES[4],c.currentTime+.16,.22,.7,speaker(c))}}).catch(()=>{});syncLoops();
    }catch{ctx=null}
   },
   /** Call from a button press only. */
@@ -93,6 +93,6 @@ export function createDashSound(){
   passed(pan=0){const c=live();if(c)rustle(c,c.currentTime,.42,520,1500,.26,output(c,pan))},
   moved(pan=0){awake();const c=live();if(c)rustle(c,c.currentTime,.16,900,2100,.3,output(c,pan))},
   finished(){const c=live();if(c)[0,2,4,5,7].forEach((n,i)=>bell(c,CATCH_NOTES[n],c.currentTime+.45+i*.14,.26,i===4?1.6:.9,speaker(c)))},
-  close(){const old=ctx;ctx=null;master=null;noise=null;delete loops.ambience;delete loops.rhythm;void old?.close().catch(()=>{})}
+  close(){const old=ctx;ctx=null;master=null;noise=null;delete loops.ambience;delete loops.rhythm;closeAudio(old)}
  };
 }

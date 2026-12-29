@@ -13,14 +13,14 @@ export function LetterShapeArt({id}:{id:LetterId}){
  </g></svg>
 }
 export function useLetterVoice(){
- const [voice]=useState(createLetterVoice),[on,setOn]=useState(true);
- useEffect(()=>()=>voice.close(),[voice]);
- return {on,toggle(){if(on)voice.stop();setOn(!on)},say:(id:LetterId,reading:'name'|'sound')=>on?voice.play(id,reading):Promise.resolve(false)};
+ const [voice]=useState(createLetterVoice),[on,setOn]=useState(true),[failed,setFailed]=useState(false),alive=useRef(true);
+ useEffect(()=>{alive.current=true;return()=>{alive.current=false;voice.close()}},[voice]);
+ return {on,failed:on&&failed,toggle(){if(on)voice.stop();setOn(!on)},async say(id:LetterId,reading:'name'|'sound'){if(!on)return;const r=await voice.play(id,reading);if(alive.current&&(r==='failed'||r==='ended'))setFailed(r==='failed')}};
 }
 export type LetterVoice=ReturnType<typeof useLetterVoice>;
 export function VoiceToggle({voice,lang}:{voice:LetterVoice;lang:Lang}){
  if(!hasVoice('name'))return null;
- return <button className="outline letter-voice-toggle" aria-pressed={voice.on} onClick={voice.toggle}><span aria-hidden="true">{voice.on?'🔊':'🔇'}</span> {lang==='id'?'Suara huruf':'Letter voice'}</button>
+ return <>{voice.failed&&<span className="letter-voice-note" role="status">{lang==='id'?'Suara belum bisa diputar di perangkat ini.':'This device could not play the sound.'}</span>}<button className="outline letter-voice-toggle" aria-pressed={voice.on} onClick={voice.toggle}><span aria-hidden="true">{voice.on?'🔊':'🔇'}</span> {lang==='id'?'Suara huruf':'Letter voice'}</button></>
 }
 export function LiveLetterCards({letters,lang,motion,voice}:{letters:readonly Letter[];lang:Lang;motion:boolean;voice:LetterVoice}){
  const [tap,setTap]=useState<LetterTap|null>(null),[active,setActive]=useState(false),timer=useRef(0),turn=useRef(0);

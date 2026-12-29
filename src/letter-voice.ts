@@ -1,7 +1,10 @@
 // Human letter recordings bundled with the game: no speech synthesis, network voice or microphone.
 // A missing recording is simply silent; the letter still moves and shows its written name.
 import type {LetterId} from './learning';
+import {closeAudio,openAudio} from './audio-output';
 export type Reading='name'|'sound';
+/** 'failed' means the device could not play a recording that exists; the page then says so. */
+export type Spoken='ended'|'stopped'|'silent'|'failed';
 export type LetterTap={id:LetterId;reading:Reading;turn:number};
 const files=import.meta.glob<string>('./assets/letters/*.mp3',{eager:true,query:'?url',import:'default'});
 export const clipUrl=(id:LetterId,reading:Reading):string|undefined=>files[`./assets/letters/${id}-${reading}.mp3`];
@@ -19,19 +22,19 @@ export function createLetterVoice(){
  const ready=new Map<string,Promise<AudioBuffer>>();
  const stop=()=>{token++;const p=playing;playing=null;try{p?.stop()}catch{/* already ended */}};
  return {
-  /** Call from a tap. Resolves true when the recording ends, or false if nothing plays. */
-  async play(id:LetterId,reading:Reading):Promise<boolean>{
+  /** Call from a tap. Resolves when the recording ends or is known not to play. */
+  async play(id:LetterId,reading:Reading):Promise<Spoken>{
    stop();const url=clipUrl(id,reading),mine=token;
-   if(!url||typeof AudioContext==='undefined')return false;
+   if(!url)return 'silent';
    try{
-    const c=ctx??=new AudioContext();void c.resume().catch(()=>{});
+    const c=ctx??=openAudio();if(!c)return 'failed';void c.resume().catch(()=>{});
     let clip=ready.get(url);
     if(!clip){clip=fetch(url).then(r=>{if(!r.ok)throw new Error('Letter recording unavailable');return r.arrayBuffer()}).then(b=>c.decodeAudioData(b));ready.set(url,clip);clip.catch(()=>ready.delete(url))}
-    const buffer=await clip;if(mine!==token)return false;
-    return await new Promise<boolean>(done=>{const s=c.createBufferSource();s.buffer=buffer;s.connect(c.destination);s.onended=()=>done(mine===token);playing=s;s.start()});
-   }catch{return false}
+    const buffer=await clip;if(mine!==token)return 'stopped';
+    return await new Promise<Spoken>(done=>{setTimeout(()=>{if(c.state!=='running')done(mine===token?'failed':'stopped')},1500);const s=c.createBufferSource();s.buffer=buffer;s.connect(c.destination);s.onended=()=>done(mine===token?'ended':'stopped');playing=s;s.start()});
+   }catch{return mine===token?'failed':'stopped'}
   },
   stop,
-  close(){stop();const old=ctx;ctx=null;ready.clear();void old?.close().catch(()=>{})}
+  close(){stop();const old=ctx;ctx=null;ready.clear();closeAudio(old)}
  };
 }
