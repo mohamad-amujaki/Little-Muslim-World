@@ -1,6 +1,8 @@
 # V0.10.2 — Premium Visual Fidelity, Cinematic Ramadan Dash & Adaptive Retina Rendering
 29 December 2026 · Bun Edition · source increment, not deployed.
 
+> Dash motion, camera and phone DPR values below are superseded by `RAMADAN_DASH_DUSK.md`.
+
 ## Goals and acceptance
 Resolve the strong mobile rendering regressions introduced by the former 1× Eco cap without sacrificing the V0.10.1 lazy loading or accessibility. Keep the existing 12 target lane sequence, relaxed mode, age-specific 2.6s/2s timed mode, no penalty, 5+collected reward with one claim, quest/learning/stars/appearance saves and existing 42 aggregate counters. No new games, analytics, dependencies, remote resources or public deployments.
 

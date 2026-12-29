@@ -1,7 +1,7 @@
 import React,{createContext,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
 import {Canvas,useFrame,useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {adaptiveMaxLevel,fitPixelRatio,renderProfile,type Quality} from './visual';
+import {adaptiveMaxLevel,adaptiveStep,fitPixelRatio,renderProfile,type Quality} from './visual';
 import {lightProfile,type StudioLighting} from './lighting';
 import type {Mood} from './village-mood';
 import {advanceAdaptive,freshAdaptive} from './device-optimization';
@@ -57,7 +57,7 @@ function LiveScene({children,runner=false,motion=false,active=true,measureActive
   function sample(value:Stats){
    if(debug.current)setStats(value);
    if(recording&&measureActive)recordFps(value.fps);
-   if(eligible){const next=advanceAdaptive(adaptive.current,value.fps,true);adaptive.current=next;if(next.eco){adaptive.current=freshAdaptive();setLevel(v=>Math.min(adaptiveMaxLevel(display.width,display),v+1));playtest.record('autoDownshifts')}}
+   if(eligible){const next=advanceAdaptive(adaptive.current,value.fps,true);adaptive.current=next;if(next.eco){adaptive.current=freshAdaptive();setLevel(v=>Math.min(adaptiveMaxLevel(display.width,display),v+adaptiveStep(value.fps)));playtest.record('autoDownshifts')}}
   }
   function onLost(){if(!lostRef.current){lostRef.current=true;playtest.record('contextLosses');setLost(true)}}
   if(lost||p.illustrated)return <>{fallback}</>;

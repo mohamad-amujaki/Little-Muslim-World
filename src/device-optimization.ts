@@ -1,5 +1,5 @@
 // No hardware fingerprinting: only current viewport and measured active frames.
-export type DisplayHints={height?:number;coarse?:boolean;downshifted?:boolean;level?:number};
+export type DisplayHints={height?:number;coarse?:boolean;downshifted?:boolean;level?:number;zoom?:number};
 export function compactDisplay(width:number,hints:DisplayHints={}){
  return width<820||(hints.coarse===true&&(width<=1100||(typeof hints.height==='number'&&hints.height<600)));
 }

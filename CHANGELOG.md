@@ -1,3 +1,10 @@
+# Unreleased — Ramadan Dash dusk
+
+- Lanterns travel with the road from the distance in both modes, with the next two visible; relaxed mode still waits without a time limit. Missed lanterns pass by.
+- Auto starts at native sharpness (DPR 3) on phones within the existing pixel budget, then steps down 2 / 1.5 / 1.25 only on sustained slow frames.
+- Closer low camera, dusk sky, crescent, mosque silhouette, lit lamps, catch flight with sparkles and an optional synthesized chime.
+- No change to saves, counters, scoring, rewards, GLBs or dependencies. See docs/04-ENGINEERING/RAMADAN_DASH_DUSK.md.
+
 # V0.10.2 — 29 December 2026
 
 ## 0.10.3 — 2026-12-29

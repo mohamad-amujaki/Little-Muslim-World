@@ -8,12 +8,12 @@ import {Dash,Chef} from './games';
 import {Studio} from './studio';
 describe('V0.10.1 device presets',()=>{
  it('starts Balanced on touch tablets, HD on a fine-pointer laptop',()=>{
-  for(const [w,h] of [[768,1024],[820,1180],[1024,768],[1100,834]]) expect(renderProfile('auto',w,{height:h,coarse:true})).toMatchObject({detail:false,actorDetail:true,dpr:1.5,shadows:false});
+  for(const [w,h] of [[768,1024],[820,1180],[1024,768],[1100,834]]) expect(renderProfile('auto',w,{height:h,coarse:true})).toMatchObject({detail:false,actorDetail:true,dpr:3,shadows:false});
   expect(renderProfile('auto',1024,{height:768,coarse:false})).toMatchObject({detail:true,dpr:2,shadows:true});
   expect(compactDisplay(1200,{height:800,coarse:true})).toBe(false);
  });
  it('keeps all explicit modes even when compact or downshifted',()=>{
-  expect(renderProfile('detail',390,{coarse:true,downshifted:true})).toMatchObject({detail:true,shadows:true,dpr:2.5});
+  expect(renderProfile('detail',390,{coarse:true,downshifted:true})).toMatchObject({detail:true,shadows:true,dpr:3});
   expect(renderProfile('eco',1440)).toMatchObject({detail:false,dpr:1.25});
   expect(renderProfile('illustrated',1024)).toMatchObject({illustrated:true});
  });

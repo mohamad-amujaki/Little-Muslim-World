@@ -374,12 +374,17 @@ footer button,.studio-link{min-height:44px}.motion-option{min-height:48px}.motio
 @media (max-width:480px){.lazy-visual-status{font-size:.72rem}}
 
 /* Ramadan Dash — camera options are DOM controls, not GPU content. */
-.cinematic-runner{background:#d9e8d3;border:1px solid #d6c9ac;border-radius:22px;overflow:hidden;isolation:isolate}
+.cinematic-runner{touch-action:pan-y pinch-zoom;background:#d99a90;border:1px solid #d6c9ac;border-radius:22px;overflow:hidden;isolation:isolate}
 .dash-camera-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px auto 0;font-size:.83rem}
 .dash-camera-controls>span{color:var(--dark);font-weight:700}
 .dash-camera-controls button{min-height:44px;padding:6px 14px}
 .dash-camera-controls button[aria-pressed=true]{background:#e0f0e6;border-color:#72a78d;color:#21564b}
 .runner-finished .game-cover{align-items:flex-start;padding-top:10px;background:linear-gradient(180deg,#eaf1e6b0 0%,transparent 70%)}
+/* Keep the corner free for lanterns flying to the counter. */
+.cinematic-runner .eco-status{right:auto;left:10px}
+@keyframes score-pop{40%{transform:scale(1.16)}100%{transform:scale(1)}}
+.score-pop{animation:score-pop .45s ease-out .35s}
+@media (prefers-reduced-motion:reduce){.score-pop{animation:none}}
 .runner-finished .game-popup{max-width:min(310px,96%);padding:12px 16px}
 .runner-finished .game-popup .big-emoji{font-size:24px}
 .runner-finished .game-popup h2{font-size:1.15rem;margin:4px 0}

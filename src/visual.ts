@@ -9,12 +9,22 @@ const tiers:Record<RenderTier,{dpr:number;pixelBudget:number;shadows:boolean;det
  hd:{dpr:2,pixelBudget:2_400_000,shadows:true,detail:true,actorDetail:true},
  ultra:{dpr:2.5,pixelBudget:3_200_000,shadows:true,detail:true,actorDetail:true},
 };
+// Phones start at native sharpness; the canvas pixel budget still bounds GPU work.
+// Sustained slow frames then lower resolution first, scenery/actor models last.
+type Step={tier:RenderTier;dpr:number};
+const compactSteps:Step[]=[{tier:'balanced',dpr:3},{tier:'balanced',dpr:2},{tier:'balanced',dpr:1.5},{tier:'performance',dpr:1.25}];
+const wideSteps:Step[]=[{tier:'hd',dpr:2},{tier:'balanced',dpr:1.5},{tier:'performance',dpr:1.25}];
 export function renderProfile(quality:Quality,width:number,hints:DisplayHints={}){
  const compact=compactDisplay(width,hints),level=Math.max(0,hints.level??(hints.downshifted?1:0));
- const tier:RenderTier=quality==='eco'||quality==='illustrated'?'performance':quality==='detail'?'ultra':compact?(level>=1?'performance':'balanced'):(level>=2?'performance':level===1?'balanced':'hd');
- return {...tiers[tier],tier,illustrated:quality==='illustrated'};
+ if(quality!=='auto'){const tier:RenderTier=quality==='detail'?'ultra':'performance';return {...tiers[tier],...(quality==='detail'&&compact?{dpr:3}:{}),tier,illustrated:quality==='illustrated'}}
+ const steps=compact?compactSteps:wideSteps,step=steps[Math.min(steps.length-1,Math.trunc(level))];
+ // Pinch zoom may use spare budget, only while the device is keeping up.
+ const zoom=compact&&level===0&&Number.isFinite(hints.zoom)?Math.max(1,Math.min(1.5,hints.zoom!)):1;
+ return {...tiers[step.tier],dpr:step.dpr*zoom,tier:step.tier,illustrated:false};
 }
-export function adaptiveMaxLevel(width:number,hints:DisplayHints={}){return compactDisplay(width,hints)?1:2}
+export function adaptiveMaxLevel(width:number,hints:DisplayHints={}){return (compactDisplay(width,hints)?compactSteps:wideSteps).length-1}
+/** Very slow devices skip one resolution step instead of waiting through each. */
+export const adaptiveStep=(fps:number)=>fps<18?2:1;
 // The actual canvas area—not the screen area—is the allocation budget. Quantize DOWN.
 export function fitPixelRatio(nativeDpr:number,cssWidth:number,cssHeight:number,cap:number,pixelBudget:number,zoom=1){
  const positive=(x:number,fallback:number)=>Number.isFinite(x)&&x>0?x:fallback;
