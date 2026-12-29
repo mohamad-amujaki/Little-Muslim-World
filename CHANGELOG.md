@@ -1,5 +1,6 @@
 # Unreleased — Ramadan Dash dusk
 
+- Game sounds and letter names now play on iPhone and iPad (iOS 17 or later) even when the silent switch is on; Web Audio was muted by it. Arabic Adventure says so if a device cannot play a recording.
 - Arabic Adventure letters move when tapped, dots land one by one, and all 28 letter names are spoken from an openly licensed human recording. No save or reward change.
 - Dash sounds are now clearly audible: about 26 dB louder through one shared limiter, brighter for small speakers, with a short confirming chime on Play and when Effects is switched on.
 - Dash score, start card, timed mode and 2D lane show the same gold lantern as the 3D collectible instead of the red emoji.

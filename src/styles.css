@@ -429,3 +429,4 @@ footer button,.studio-link{min-height:44px}.motion-option{min-height:48px}.motio
 @keyframes gentle-sway{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .arabic-answer.correct:not(.still) .arabic-glyph{animation:letter-bounce .62s cubic-bezier(.3,1.5,.5,1)}
 @media(max-width:600px){.letter-stage{width:min(100%,6.4rem)}.letter-guide{flex-wrap:wrap;gap:9px}.letter-guide p{flex:1 1 60%;font-size:.92rem}.letter-guide img{width:50px;height:50px}}
+.letter-voice-note{flex-basis:100%;color:#8a5a14;font-weight:700}

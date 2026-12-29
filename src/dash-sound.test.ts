@@ -18,6 +18,9 @@ function fakeAudio(){
 }
 afterEach(()=>vi.unstubAllGlobals());
 describe('Dash sound',()=>{
+ it('plays through the iPhone silent switch while open, then lets go',()=>{
+  const session={type:'auto'};vi.stubGlobal('navigator',{audioSession:session});fakeAudio();const s=createDashSound();expect(session.type).toBe('auto');s.start();expect(session.type).toBe('playback');s.close();expect(session.type).toBe('auto');
+ });
  it('creates no audio until a button press, and starts without ambience or drum',()=>{
   const {log}=fakeAudio(),s=createDashSound();s.setPlaying(true);s.tick(.5,0,true);s.caught(1);expect(log.contexts).toBe(0);
   s.start();s.caught(1);expect(log.contexts).toBe(1);expect(log.bells.length).toBeGreaterThan(0);expect(log.loops).toBe(0);
