@@ -1,6 +1,6 @@
 {
   "name": "little-muslim-world",
-  "version": "0.10.2",
+  "version": "0.10.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -31,7 +31,11 @@
     "creator:pro:preview": "bun admin/preview.ts",
     "creator:admin:verify": "bun admin/smoke.mjs",
     "creator:admin:browser": "bun admin/browser-check.mjs",
-    "creator:admin:browser:verify": "bun admin/browser-check-smoke.mjs"
+    "creator:admin:browser:verify": "bun admin/browser-check-smoke.mjs",
+    "creator:cloud:build": "tsc -p cloud-studio/tsconfig.json && esbuild cloud-studio/worker.ts --bundle --platform=browser --format=esm --target=es2022 --outfile=.cloud-build/worker.js --log-level=warning && node scripts/verify-cloud-bundle.mjs",
+    "creator:cloud:sql:verify": "bun cloud-studio/sql.smoke.ts",
+    "creator:cloud:preview": "bun cloud-studio/preview.ts",
+    "creator:cloud:verify": "bun run creator:cloud:build && bun run creator:cloud:sql:verify && vitest run cloud-studio/worker.test.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

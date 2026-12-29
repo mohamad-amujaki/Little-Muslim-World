@@ -1,5 +1,10 @@
 # First session — Bun Edition v0.10.2: copy a prompt to the chosen coding agent
 
+## V0.10.3 contract — Creator Studio Cloud Edition
+
+Read `docs/04-ENGINEERING/CREATOR_STUDIO_CLOUD_V0103.md`. Start from GitHub main 9ed44a8 (V0.10.2). Separate Fetch Worker and D1 singleton, Access JWT signature and strict founder/issuer/audience/expiry checks, session-bound CSRF, exact host/origin, no-store, rate limit and CAS; no unsigned header, local/dev bypass, real report import, telemetry or child IDs. Keep game Worker assets-only and all save/progression rules/GLBs; keep local admin separate and shared mutation policy. The private example config has no live route; configure Access before any hostname, disable previews/workers.dev, never commit secrets or provision paid resources. Founder approved V0.10.2 manual deployment; execution requires authenticated Cloudflare access. Cloud resources and deployment unverified. Run frozen install, build, test, creator:cloud:verify, creator:cloud:preview, existing local creator and PWA/asset/performance checks. Real edge/browser and independent review remain gates; do not mark readiness automatically.
+
+
 ## V0.10.2 contract — Premium Visual Fidelity, Cinematic Ramadan Dash & Adaptive Retina Rendering
 
 Read `docs/04-ENGINEERING/PREMIUM_DASH_RETINA_V0102.md` and `docs/04-ENGINEERING/CREATOR_STUDIO_CLOUD_BLUEPRINT_V0102.md`. Preserve all 8 original GLBs, new original Dash collectible, save v1/42 aggregate counters/12-round scoring and both locales, all lazy boundaries, pause and accessible Illustrated fallback. Auto: Balanced on compact, HD on wide, sustained active samples downshift scenery/shadows before actor Detail; pixel budget and requested antialiasing, no override of manual modes. Reuse authored rig clips with presentation-only result state; no new reward or educational rules. Cloud blueprint only, no deploy, DNS, API, data collection, secrets or cloud resources. Run `bun run dash:art:verify` after preview, plus previous full Bun regression suite. Device/browser QA still a gate.

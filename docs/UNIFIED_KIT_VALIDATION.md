@@ -1,4 +1,6 @@
 # V0.10.2 • 29 December 2026
+
+V0.10.3 Cloud Edition: [private Worker/D1/Access runbook](04-ENGINEERING/CREATOR_STUDIO_CLOUD_V0103.md). Game hosting unchanged; run `bun run creator:cloud:verify` after build and keep remote resources protected.
 Incremental patch against local V0.10.1, no new pull or deployment. Frozen Bun install, production build, 307/307 Vitest, 55/55 admin integration, 8/8 diagnostic HTTP fixtures, performance graph, 37-file PWA integrity, all eight existing GLBs plus original collectible, art and creator previews passed. Save, scoring, 42-counter analytics, canonical GLBs, bun.lock and production config unchanged. Cloud blueprint only. See [QA](QA_REPORT.md) and [device checklist](04-ENGINEERING/PREMIUM_DASH_RETINA_V0102.md).
 
 # V0.10.1 • 29 December 2026

@@ -1,5 +1,10 @@
 # V0.10.2 — 29 December 2026
 
+## 0.10.3 — 2026-12-29
+- Separate private Fetch Worker, D1 singleton migration and CAS store, strict signed Access JWT gate, session-bound CSRF and bounded requests, rate-limit binding, cloud dashboard and reviewed exports.
+- Shared pure admin mutation policy; local admin unchanged in functionality; fictional preview and signed fixture + SQLite regression tests.
+- No player save/schema, aggregate counters, original assets, public game hosting configuration, telemetry or data migration changes. Cloud account, native sign-in and deployment remain unverified.
+
 - Adaptive canvas resolution based on native DPR, actual scene area and bounded zoom; internal Performance/Balanced/HD/Ultra tiers, requested MSAA all tiers, progressive Auto downshift and unchanged manual settings/save.
 - Dash visual-only Run/Share/Cheer, body lean, contact shadow, original GLB collectable, instanced modular market trail, camera Trail/Closer, reduced-motion and 2D fallback. Same 12-round gameplay and rewards.
 - Blueprint for separate Access-protected Worker + D1 founder-only workspace (not deployed). No change to existing admin authentication, game hosting, counter schemas or original GLBs.

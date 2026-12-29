@@ -1,5 +1,8 @@
 # Little Muslim World — v0.10.2 Bun Edition
 
+## V0.10.3 — Creator Studio Cloud Edition
+Source implementation from merged V0.10.2; separate private Cloudflare Worker + D1 + Access JWT verification. No live cloud resource, automatic tracking or production configuration change. See the [implementation and activation runbook](docs/04-ENGINEERING/CREATOR_STUDIO_CLOUD_V0103.md). Run `bun run creator:cloud:verify` after the regular build; fictional HTML preview via `bun run creator:cloud:preview`. Local Studio Pro remains supported. Production game manual deployment requires authenticated Cloudflare account.
+
 **V0.10.2 — Premium Visual Fidelity & Cinematic Ramadan Dash**
 
 Adaptive retina renderer dengan batas piksel, karakter berlari, gestur tangkap dan selebrasi, kamera dekat/jalur, streetscape modular dan lentera GLB original. [Panduan V0.10.2](docs/04-ENGINEERING/PREMIUM_DASH_RETINA_V0102.md) · [Blueprint Creator Studio Cloud](docs/04-ENGINEERING/CREATOR_STUDIO_CLOUD_BLUEPRINT_V0102.md) (belum dideploy).

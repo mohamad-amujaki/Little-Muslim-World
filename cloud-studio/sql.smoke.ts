@@ -1,0 +1,23 @@
+// Executes real SQLite (Bun's in-memory SQLite, NOT a remote D1 instance).
+import {Database} from 'bun:sqlite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {d1Store,type D1,type Statement} from './store';
+import {emptyWorkspace} from '../admin/model';
+const sqlite=new Database(':memory:');
+sqlite.exec(readFileSync(new URL('./migrations/0001_workspace.sql',import.meta.url),'utf8'));
+const db:D1={prepare(sql){let args:(string|number)[]=[];const stmt:Statement={bind(...next){args=next;return stmt},async first<T>(){return sqlite.query(sql).get(...args) as T|null},async run(){const r=sqlite.query(sql).run(...args);return {success:true,meta:{changes:r.changes}}}};return stmt}};
+const store=d1Store(db),a=await store.load(),b=await store.load();
+assert.equal(a.exists,false);assert.equal(a.workspace.revision,0);
+assert.equal(sqlite.query('SELECT count(*) AS n FROM founder_workspace').get()!.n,0);
+const one={...emptyWorkspace(),revision:1};assert.equal(await store.save(a,one),true);assert.equal(await store.save(b,one),false);
+const c=await store.load(),d=await store.load();assert.equal(c.workspace.revision,1);assert.equal(await store.save(c,{...one,revision:2}),true);assert.equal(await store.save(d,{...one,revision:2}),false);
+await assert.rejects(()=>store.save(c,{...one,revision:3}));
+const next=await store.load();assert.equal(await store.save(next,{...emptyWorkspace(),revision:3}),true);
+assert.throws(()=>sqlite.query('INSERT INTO founder_workspace VALUES(2, 0, ?)').run(JSON.stringify(emptyWorkspace())));
+assert.throws(()=>sqlite.query('UPDATE founder_workspace SET revision = 4').run());
+assert.throws(()=>sqlite.query('UPDATE founder_workspace SET payload = ?').run('not json'));
+assert.throws(()=>sqlite.query('UPDATE founder_workspace SET payload = ?').run(JSON.stringify({...emptyWorkspace(),revision:3,extra:'a'.repeat(65536)})));
+sqlite.query('UPDATE founder_workspace SET payload = ?').run(JSON.stringify({...emptyWorkspace(),revision:3,extra:'invalid but SQL-valid'}));
+await assert.rejects(()=>store.load());sqlite.close();
+console.log('PASS real SQLite: singleton, no write on read, insert race, CAS, revision monotonicity, schema/size/JSON checks, app-level corruption rejection.');

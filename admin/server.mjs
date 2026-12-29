@@ -3,18 +3,17 @@ import {createServer} from 'node:http';
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
-import {BATCHES,CHECKS,FEEDBACK,emptyWorkspace,validateFeedback,validateWorkspace} from './model.ts';
+import {fields,safeInt,mutateWorkspace} from './actions.ts';
 import {fileStore} from './store.ts';
 import {dashboard,loginView} from './view.ts';
-import {parseReport,exportJson} from '../src/analytics.ts';
-import {validatePack} from '../src/content-pack.ts';
+import {exportJson} from '../src/analytics.ts';
 import {deriveIntelligence,exportIntelligenceCsv} from './intelligence.ts';
 const COOKIE='lmw_creator_local';
 const SESSION_MS=30*60*1000;
 const LIMIT=64*1024;
 const headers={
  'Cache-Control':'no-store, max-age=0','Pragma':'no-cache','Referrer-Policy':'same-origin',
- 'X-LMW-Creator-Studio':'0.10.2',
+ 'X-LMW-Creator-Studio':'0.10.3',
  'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Cross-Origin-Resource-Policy':'same-origin',
  'Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()',
  'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
@@ -22,7 +21,6 @@ const headers={
 const token=()=>randomBytes(24).toString('base64url');
 const digest=x=>createHash('sha256').update(x).digest();
 const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&timingSafeEqual(digest(a),digest(b));
-const safeInt=s=>typeof s==='string'&&/^\d{1,16}$/.test(s)&&Number.isSafeInteger(Number(s))?Number(s):null;
 function reject(status,text){return Object.assign(new Error(text),{status})}
 async function readForm(req){
  if(!/^application\/x-www-form-urlencoded(?:;|$)/i.test(req.headers['content-type']||''))throw reject(415,'Unsupported form.');
@@ -32,7 +30,6 @@ async function readForm(req){
  const form=new URLSearchParams(Buffer.concat(chunks).toString('utf8'));const keys=[...form.keys()];if(keys.length>30||new Set(keys).size!==keys.length)throw reject(400,'Invalid form.');
  return Object.fromEntries(form);
 }
-function fields(form,required,optional=[]){const k=Object.keys(form);return required.every(x=>Object.hasOwn(form,x))&&k.every(x=>required.includes(x)||optional.includes(x))}
 function cookieValue(req){
  const matches=(req.headers.cookie||'').split(';').map(s=>s.trim()).filter(s=>s.startsWith(COOKIE+'='));
  return matches.length===1?matches[0].slice(COOKIE.length+1):'';
@@ -104,39 +101,9 @@ export function createAdminServer({secret,store,clock=Date.now}){
     return reply(res,200,exportIntelligenceCsv(w),{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="LMW-Creator-Insights.csv"'});
    }
    if(path!=='/studio/update')return reply(res,404,'Not found.');
-   const w=store.load(),revision=safeInt(f.revision);
-   const required=['csrf','revision','action','lang'];
-   const show=(status,msg)=>reply(res,status,dashboard(w,{lang:l,csrf:a.csrf,message:msg}));
-   if(revision!==w.revision)return show(409,'Workspace changed. Review again before saving.');
-   if(w.revision>=Number.MAX_SAFE_INTEGER-1)return show(409,'Revision limit reached.');
-   const selected=BATCHES.includes(f.batch);
-   const reviewed=f.reviewed==='yes';
-   if(f.action==='report'){
-    const r=parseReport(f.report);
-    if(!fields(f,[...required,'batch','report','reviewed'])||!selected||!reviewed||!r||r.counts.runs<1)return show(400,'Invalid or unreviewed aggregate. No changes saved.');
-    const other=f.batch==='baseline'?'followup':'baseline';
-    if(w.reports[other]&&exportJson(w.reports[other])===exportJson(r))return show(409,'Exact matching aggregate already occupies the other round. Review independent data.');
-    w.reports[f.batch]=r;
-   }else if(f.action==='delete-report'){
-    if(!fields(f,[...required,'batch','reviewed'])||!selected||!reviewed)return show(400,'Confirm deletion.');
-    w.reports[f.batch]=null;
-   }else if(f.action==='feedback'){
-    const feedback=validateFeedback(Object.fromEntries(FEEDBACK.map(k=>[k,safeInt(f[k])])));
-    if(!fields(f,[...required,'batch','reviewed',...FEEDBACK])||!selected||!reviewed||!feedback)return show(400,'Invalid or unreviewed feedback counts.');
-    w.feedback[f.batch]=feedback;
-   }else if(f.action==='content'){
-    const p=validatePack({schema:'lmw-curated-content-v1',version:1,event:f.event,quest:f.quest,lesson:f.lesson});
-    if(!fields(f,[...required,'event','quest','lesson'],['reviewed'])||!p||(f.reviewed!==undefined&&!reviewed))return show(400,'Invalid curated selection.');
-    w.pack=p;w.packReviewed=reviewed;
-   }else if(f.action==='checks'){
-    if(!fields(f,required,CHECKS)||CHECKS.some(k=>f[k]!==undefined&&f[k]!=='yes'))return show(400,'Invalid checklist.');
-    for(const k of CHECKS)w.checks[k]=f[k]==='yes';
-   }else if(f.action==='reset'){
-    if(!fields(f,[...required,'reviewed'])||!reviewed)return show(400,'Confirm reset.');
-    const next=emptyWorkspace();next.revision=w.revision+1;store.save(next);return redirect(res,l);
-   }else return show(400,'Unknown action.');
-   w.revision++;if(!validateWorkspace(w))return show(400,'Invalid workspace.');
-   store.save(w);return redirect(res,l);
+   const w=store.load(),next=mutateWorkspace(w,f);
+   if(!next.ok)return reply(res,next.status,dashboard(w,{lang:l,csrf:a.csrf,message:next.message}));
+   store.save(next.workspace);return redirect(res,l);
   }catch(e){return reply(res,e.status||500,e.status?'Invalid request.':'Local workspace unavailable. No changes confirmed.')}
  });
  server.requestTimeout=15000;server.headersTimeout=10000;server.maxHeadersCount=50;
