@@ -14,7 +14,8 @@ async function signingKeys(issuer:string,now:number):Promise<Jwk[]>{
  if(cache?.issuer===issuer&&cache.until>now)return cache.keys;
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4000);
  try{
-  const res=await fetch(issuer+'/cdn-cgi/access/certs',{redirect:'error',signal:controller.signal,headers:{Accept:'application/json'}});
+  // 'error' throws before sending on compatibility dates before 2026-12-22; 'manual' keeps 3xx, which res.ok rejects.
+  const res=await fetch(issuer+'/cdn-cgi/access/certs',{redirect:'manual',signal:controller.signal,headers:{Accept:'application/json'}});
   if(!res.ok)throw Error('Keys unavailable');
   const text=await res.text();if(text.length>65536)throw Error('Invalid keys');
   const body:unknown=JSON.parse(text);
