@@ -14,12 +14,12 @@ export function LetterShapeArt({id}:{id:LetterId}){
 }
 export function useLetterVoice(){
  const [voice]=useState(createLetterVoice),[on,setOn]=useState(true);
- useEffect(()=>()=>voice.stop(),[voice]);
+ useEffect(()=>()=>voice.close(),[voice]);
  return {on,toggle(){if(on)voice.stop();setOn(!on)},say:(id:LetterId,reading:'name'|'sound')=>on?voice.play(id,reading):Promise.resolve(false)};
 }
 export type LetterVoice=ReturnType<typeof useLetterVoice>;
 export function VoiceToggle({voice,lang}:{voice:LetterVoice;lang:Lang}){
- if(!hasVoice)return null;
+ if(!hasVoice('name'))return null;
  return <button className="outline letter-voice-toggle" aria-pressed={voice.on} onClick={voice.toggle}><span aria-hidden="true">{voice.on?'🔊':'🔇'}</span> {lang==='id'?'Suara huruf':'Letter voice'}</button>
 }
 export function LiveLetterCards({letters,lang,motion,voice}:{letters:readonly Letter[];lang:Lang;motion:boolean;voice:LetterVoice}){
@@ -38,5 +38,5 @@ export function LiveLetterCards({letters,lang,motion,voice}:{letters:readonly Le
    <span className="letter-name">{l.name[lang]}</span>
    <span className={'letter-reading arabic-glyph'+(sound?' shown':'')} lang="ar" dir="rtl" aria-hidden={!sound}>{withFathah(l.id,l.glyph)}</span>
   </button>})}</div>
-  <div className="letter-guide"><img src={active?GUIDE_PORTRAITS.happy:GUIDE_PORTRAITS.curious} alt="" className={active&&!motion?'cheer':''}/><p>{hasVoice?t('Tap a letter to hear its name. Tap it again for its sound.','Sentuh huruf untuk mendengar namanya. Sentuh lagi untuk mendengar bunyinya.'):t('Tap a letter and watch how its dots land.','Sentuh huruf dan lihat titik-titiknya mendarat.')}</p><VoiceToggle voice={voice} lang={lang}/></div></>
+  <div className="letter-guide"><img src={active?GUIDE_PORTRAITS.happy:GUIDE_PORTRAITS.curious} alt="" className={active&&!motion?'cheer':''}/><p>{hasVoice('sound')?t('Tap a letter to hear its name. Tap it again for its sound.','Sentuh huruf untuk mendengar namanya. Sentuh lagi untuk mendengar bunyinya.'):hasVoice('name')?t('Tap a letter to hear its name.','Sentuh huruf untuk mendengar namanya.'):t('Tap a letter and watch how its dots land.','Sentuh huruf dan lihat titik-titiknya mendarat.')}</p><VoiceToggle voice={voice} lang={lang}/></div></>
 }

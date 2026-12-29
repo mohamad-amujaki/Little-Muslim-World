@@ -16,7 +16,7 @@ function performanceReport():Plugin{
 export default defineConfig(({command})=>({
  define:{__LMW_PWA_ENABLED__:JSON.stringify(command==='build')},
  plugins:[performanceReport()],
- // Recordings stay real files: the hosting CSP allows media from 'self' only, never data: URLs.
+ // Recordings stay separate files so letters do not weigh on the first load.
  build:{assetsInlineLimit:file=>file.endsWith('.mp3')?false:undefined,rollupOptions:{output:{onlyExplicitManualChunks:true,manualChunks(id){
   // Group the two Three.js distributions separately, without hoisting React or the game into 3D chunks.
   if(id.includes('/node_modules/three/build/three.core.js'))return 'three-core';
