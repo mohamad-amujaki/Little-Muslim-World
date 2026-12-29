@@ -2,13 +2,14 @@ import {afterEach,describe,expect,it,vi} from 'vitest';
 import {CATCH_NOTES,createDashSound,jingleGap,makeCrickets,makeFrameDrum} from './dash-sound';
 import {rounds} from './game-rules';
 function fakeAudio(){
- const log={contexts:0,bells:[] as number[],pans:[] as number[],loops:0,rustles:0,state:()=>''};
+ const log={contexts:0,limiters:0,bells:[] as number[],pans:[] as number[],loops:0,rustles:0,state:()=>''};
  const param=()=>({value:0,setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){},setTargetAtTime(v:number){this.value=v}});
  const gains:{gain:ReturnType<typeof param>}[]=[];
  class Ctx{state='running';currentTime=0;sampleRate=8000;destination={};constructor(){log.contexts++;log.state=()=>this.state}
   resume(){this.state='running';return Promise.resolve()}suspend(){this.state='suspended';return Promise.resolve()}close(){this.state='closed';return Promise.resolve()}
   createOscillator(){const f=param();return {type:'',frequency:f,connect(){},start(){log.bells.push(f.value)},stop(){}}}
   createGain(){const g={gain:param(),connect(){}};gains.push(g);return g}
+  createDynamicsCompressor(){log.limiters++;return {threshold:param(),knee:param(),ratio:param(),attack:param(),release:param(),connect(){}}}
   createBiquadFilter(){return {type:'',Q:param(),frequency:param(),connect(){}}}
   createStereoPanner(){const pan=param();return {pan,connect(){log.pans.push(pan.value)}}}
   createBuffer(){return {copyToChannel(){}}}
@@ -34,6 +35,10 @@ describe('Dash sound',()=>{
  it('background layers are silent while the game is paused',()=>{
   const {gains}=fakeAudio(),s=createDashSound();s.setChannel('rhythm',true);const bus=gains[0].gain;expect(bus.value).toBe(0);
   s.setPlaying(true);expect(bus.value).toBeGreaterThan(0);s.setPlaying(false);expect(bus.value).toBe(0);
+ });
+ it('confirms with a chime when effects start, but not when they are off',async()=>{
+  const {log}=fakeAudio(),s=createDashSound();s.start(true);await Promise.resolve();await Promise.resolve();expect(log.bells.length).toBeGreaterThan(0);expect(log.limiters).toBe(1);
+  s.setChannel('ambience',true);s.setChannel('effects',false);const n=log.bells.length;s.start(true);await Promise.resolve();await Promise.resolve();expect(log.bells).toHaveLength(n);expect(log.limiters).toBe(1);
  });
  it('synthesizes bounded loops with silent seams',()=>{for(const a of [makeCrickets(8000,6),makeFrameDrum(8000)]){expect(a.every(v=>Number.isFinite(v)&&Math.abs(v)<1)).toBe(true);expect(Math.abs(a[0])).toBeLessThan(.02);expect(Math.abs(a[a.length-1])).toBeLessThan(.02);expect(a.some(v=>Math.abs(v)>.05)).toBe(true)}});
  it('is optional when Web Audio is missing',()=>{vi.stubGlobal('window',{});vi.stubGlobal('document',{hidden:false});const s=createDashSound();expect(()=>{s.start();s.caught(1);s.passed();s.moved();s.finished();s.setChannel('rhythm',true);s.close()}).not.toThrow()});

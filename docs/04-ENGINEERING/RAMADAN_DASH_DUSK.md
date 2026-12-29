@@ -25,6 +25,10 @@ Original vector shapes only: gradient sky, crescent, stars, mosque silhouette, l
 ## Sound
 All synthesized locally in `src/dash-sound.ts`; no samples, downloads or licences. Audio is created only by the child's Play or sound button press, is silent while paused or hidden, and choices are not saved.
 
+Levels: the founder heard no effects on 29 Dec 2026; the first mix measured a median of about -56 dBFS. The mix now runs through one limiter at a median of about -30 dBFS with peaks below -3 dBFS (headless Chromium, measured after the limiter). Real speakers still need listening. The iPhone silent switch can still mute Web Audio; the game does not override it.
+
+Icon: `src/assets/dash-lantern-icon.webp` is a 128 px render of `public/models/dash-lantern.glb`; render it again if the model changes.
+
 | Button | Start | Content |
 |---|---|---|
 | Effects | On | Jingle that quickens near the child and is panned to the lantern's lane, 12 rising catch notes, soft footsteps, lane-change and passing breeze, closing bells |

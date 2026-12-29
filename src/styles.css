@@ -389,3 +389,6 @@ footer button,.studio-link{min-height:44px}.motion-option{min-height:48px}.motio
 .runner-finished .game-popup .big-emoji{font-size:24px}
 .runner-finished .game-popup h2{font-size:1.15rem;margin:4px 0}
 .runner-finished .game-popup p{margin:4px 0 8px}
+
+/* Same gold lantern as the 3D collectible, rendered from its GLB. */
+.dash-lantern-icon{width:1.7em;height:1.7em;margin:-.4em 0;vertical-align:middle;object-fit:contain}.big-emoji .dash-lantern-icon{width:1.4em;height:1.4em;margin:0}
