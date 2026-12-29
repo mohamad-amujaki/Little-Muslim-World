@@ -1,4 +1,9 @@
 # Technical architecture
+
+V0.10.2: `visual.ts` calculates graphics tiers and capped canvas DPR; `scene.tsx` measures actual CSS area and downshifts from active samples. `dash-presentation.ts` is pure camera/animation policy; `dash-art.tsx` renders instanced original environment and one optional collectible GLB. Only the 3D module graph imports Three. Creator Studio Cloud is a non-deployed blueprint (separate Worker + D1 + Access).
+
+V0.10.1: the static shell contains bilingual navigation, save, gameplay logic and illustrated views. `lazy-visual.tsx` isolates loading and failures; `world.tsx`, `game-scenes.tsx`, `explore-scene.tsx`, `studio-scene.tsx` and `wardrobe-scene.tsx` are optional dynamic modules. `game-rules.ts` is renderer-free. 3D wearables/decorations live in `personalization-3d.tsx`, separate from the 2D map. Vite splits Three core/renderer/add-ons and R3F. Graph and byte report lives in ignored `.performance-local/`, never dist. See [V0.10.1](CROSS_DEVICE_PERFORMANCE_V0101.md).
+
 Local-first modular SPA. V0.1 implemented React 19, TypeScript strict, Vite, Three.js, React Three Fiber, Zustand, CSS, Vitest. No server, authentication, third-party analytics or payment. Static hosting. Use actual locked versions in `bun.lock`. Prototype v0.9 extends the prior Bun Edition without changing dependency ranges or lockfile. Node.js remains the runtime for Node-oriented tooling and the local demo server.
 Current files:
 - src/main.tsx: application shell, navigation, settings, parent information, garden
@@ -62,3 +67,9 @@ V0.9 production-only service worker exact same-origin shell allowlist, integrity
 
 ## V0.9.8
 See [Creator Analytics](CREATOR_ANALYTICS_V098.md) for schema, controller, IDB snapshot, view, welcome and adaptive rendering. Existing v1 save unchanged, no network backend.
+
+## V0.9.9 local admin
+Game remains static dist; admin/server.mjs binds 127.0.0.1:4174, stores reviewed local aggregates in ignored .creator-local. Manual JSON only. Admin never in Cloudflare/PWA. See CREATOR_STUDIO_PRO_V099.md.
+
+## V0.10.0 admin insights
+admin/intelligence.ts derives 25 metrics from workspace v1; admin/intelligence-view.ts renders server-side HTML with textual paired A/B bars and native disclosures. POST /studio/export/insights is session/Origin/CSRF/revision/review guarded and returns fixed CSV without persistence. Admin module remains outside game/dist; no new tracking schema/dependency.

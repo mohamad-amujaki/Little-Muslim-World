@@ -1,3 +1,19 @@
+# V0.10.2 start here
+
+Read [Premium Dash and Retina Rendering](04-ENGINEERING/PREMIUM_DASH_RETINA_V0102.md), [Creator Studio Cloud Blueprint](04-ENGINEERING/CREATOR_STUDIO_CLOUD_BLUEPRINT_V0102.md) and [QA](QA_REPORT.md). No public deployment or cloud resources.
+
+# V0.10.1 start here
+
+Read [Cross-Device Excellence & Performance Optimization](04-ENGINEERING/CROSS_DEVICE_PERFORMANCE_V0101.md) and [QA](QA_REPORT.md). Run the full Bun regression suite before physical-device testing.
+
+# V0.10.0 start here
+
+Read [Creator Intelligence & Learning Insights](04-ENGINEERING/CREATOR_INTELLIGENCE_V0100.md). Local-only admin; no new data collection or deployment.
+
+# V0.9.9 start here
+
+Read [Creator Studio Pro](04-ENGINEERING/CREATOR_STUDIO_PRO_V099.md), [Private beta V0.9.9](06-OPERATIONS/PRIVATE_BETA_V099.md), [Cloudflare hosting](06-OPERATIONS/DEPLOY_CLOUDFLARE.md) and [QA](QA_REPORT.md). Admin stays localhost-only and out of dist.
+
 [V0.9.8 • Creator Analytics & Onboarding](04-ENGINEERING/CREATOR_ANALYTICS_V098.md) · [Playtest](06-OPERATIONS/PLAYTEST_V098.md)
 
 [V0.9.7 • Immersive Living Village](../art/village/README.md) · [Playtest](06-OPERATIONS/VILLAGE_PLAYTEST_V097.md)

@@ -30,3 +30,9 @@ V0.9 scope: four existing games only; optional offline preparation, relaxed Dash
 
 ## V0.9.8 acceptance
 Optional welcome, camera, reachable controls; adaptive Auto, no manual override; explicit local playtest, fixed aggregates, isolated sample, review export and snapshot and strict import. Actual device/qualified review remains P0.
+
+## V0.9.9 founder tooling
+Local workspace for opt-in reviewed A/B aggregates, fixed adult feedback, curated non-gated content suggestions and self-attested release checks. No unique counts/cloud/AI/monetization until later approval and review.
+
+## V0.10.0 accepted scope
+Local founder intelligence derived from reviewed A/B reports: 25 fixed metrics, explicit coverage and denominator suppression, two-round decision queue, bilingual activity observation prompts, reviewed insight CSV. Existing game/guest save and analytics schema unchanged. Browser regression and physical-device/content/privacy review still release gates. See CREATOR_INTELLIGENCE_V0100.md.

@@ -1,27 +1,23 @@
+import {LazyVisual} from './lazy-visual';
 import {playtest} from './analytics';
-import {cameraEase} from './device-optimization';
-import React,{useCallback,useEffect,useRef,useState,Suspense,type MutableRefObject} from 'react';
-import {useFrame,useThree} from '@react-three/fiber';
-import {Vector3} from 'three';
-import {SceneCanvas} from './scene';
-import {PremiumActor} from './premium';
+import React,{useCallback,useEffect,useRef,useState,lazy,type MutableRefObject} from 'react';
 import {ACTOR_NAMES,PORTRAITS,GUIDE_PORTRAITS,type Actor} from './rig';
-import {angularDifference,greetingDuration} from './character-animation';
+import {greetingDuration} from './character-animation';
 import {createCompanion,greetCompanion,stepCompanion,companionVisualChanged,suggestStory,toward,type Companion} from './companion';
 import {bounds,spawn,places,obstacles,move,follow,nearestPlace,findRoute,distance,type Point,type Place} from './navigation';
 import {useGame,type Game,type Lang} from './state';
-import {VillagePersonalDecor,MapPersonalDecor,PortraitLook} from './personalization-art';
+import {MapPersonalDecor,PortraitLook} from './personalization-art';
 import type {Personalization} from './progression';
 import {isQuest,questById,finished,stepOf,type QuestId,type QuestSave} from './quests';
-import {VillageStoryDecor,MapStoryDecor} from './story-decor';
+import {MapStoryDecor} from './story-decor';
 import type {Avatar,Quality} from './visual';
-import {VillageModel,LivingEffects} from './village-environment';
 import {initialActivities,nearSite,interactSite,sites,lightsOn,type Mood,type VillageActivities,type VillageMode,type SiteId} from './village-mood';
 import {useVillageClock} from './village-clock';
 import {useVillageAmbience} from './village-ambience';
 import {advancePatrol,patrolAt} from './village-patrol';
-type Snapshot={point:Point;route:Point[];moving:boolean;facing:number;companion:Companion;greeting:number;patrolTime:number};
+import type {Snapshot} from './explore-scene';
 type Props={lang:Lang;avatar:Avatar;motion:boolean;webgl:boolean;quality:Quality;blocked:boolean;position:MutableRefObject<Point>;onPlay:(game:Game)=>void;notice:string;decorations:number;quests:QuestSave;destination:QuestId|null;onStory:(id:QuestId)=>void;onJournal:()=>void;onBuilder:()=>void;onArabic:()=>void};
+const LazyExploreScene=lazy(()=>import('./explore-scene').then(m=>({default:m.ExploreScene})));
 const copy:Record<string,[string,string,string,string,Game?]>={
  noor:['We can explore together or take a little break. Choose any place on the map.','Kita bisa menjelajah bersama atau beristirahat sejenak. Pilih tempat mana saja di peta.','I am Noor, your village guide.','Aku Noor, pemandu desamu.'],
  friend:['A smile and a kind word can brighten someone’s day.','Senyum dan kata yang baik bisa menyenangkan hati seseorang.','Let’s spread kindness together!','Ayo sebarkan kebaikan bersama!'],
@@ -33,27 +29,6 @@ const copy:Record<string,[string,string,string,string,Game?]>={
 };
 const keys:Record<string,Point>={ArrowUp:{x:0,z:-1},w:{x:0,z:-1},ArrowDown:{x:0,z:1},s:{x:0,z:1},ArrowLeft:{x:-1,z:0},a:{x:-1,z:0},ArrowRight:{x:1,z:0},d:{x:1,z:0}};
 const pct=(p:Point)=>({left:((p.x+8.2)/16.4*100)+'%',top:((p.z+6.5)/13*100)+'%'});
-function LoadingWorld(){return <group><mesh position={[0,-.22,0]}><boxGeometry args={[16.4,.45,13]}/><meshStandardMaterial color="#93bd8c"/></mesh>{obstacles.map(o=><mesh key={o.id} position={[o.x,.45,o.z]}><boxGeometry args={[o.hx*2,.9,o.hz*2]}/><meshStandardMaterial color="#e4c8a2"/></mesh>)}</group>}
-function FollowCamera({point,motion}:{point:Point;motion:boolean}){
- const {camera}=useThree();const current=useRef(new Vector3(point.x,0,point.z)),target=useRef(new Vector3());
- useFrame((_,dt)=>{const next=target.current.set(point.x,0,point.z);current.current.lerp(next,motion?1:cameraEase(dt));const c=current.current;camera.position.set(c.x,12.8,c.z+7.4);camera.lookAt(c.x,0,c.z);});
- return null;
-}
-function SimpleActor({p,actor}:{p:Point;actor:Actor}){return <group position={[p.x,.06,p.z]}><mesh position={[0,.36,0]}><capsuleGeometry args={[.20,.3,4,8]}/><meshStandardMaterial color={actor==='maryam'?'#c084ab':actor==='noor'?'#f3c667':'#4e9e8e'}/></mesh><mesh position={[0,.81,0]}><sphereGeometry args={[.23,12,10]}/><meshStandardMaterial color="#e4bb8c"/></mesh></group>}
-function World({s,avatar,motion,onRoute,decorations,displayed,personalization,mood,activities}:{s:Snapshot;avatar:Avatar;motion:boolean;onRoute:(p:Point)=>void;decorations:number;displayed:QuestId[];personalization:Personalization;mood:Mood;activities:VillageActivities}){
- const friend=avatar==='zayd'?'maryam':'zayd';const npc=(id:string)=>places.find(p=>p.id===id)!;const target=s.route.at(-1);
- const patrol=patrolAt(s.patrolTime),friendPoint=patrol.point,friendNear=distance(s.point,npc('friend'))<1.8;const noorNear=distance(s.point,s.companion.point)<2.35;
- const friendYaw=friendNear?toward(friendPoint,s.point):patrol.yaw;const gazePoint=friendNear?friendPoint:noorNear?s.companion.point:null;
- return <><FollowCamera point={s.point} motion={motion}/><Suspense fallback={<LoadingWorld/>}><VillageModel mood={mood} activities={activities} motion={motion}/><LivingEffects mood={mood} activities={activities} motion={motion}/></Suspense>
- <mesh position={[0,.067,0]} rotation={[-Math.PI/2,0,0]} onClick={e=>{e.stopPropagation();onRoute({x:e.point.x,z:e.point.z})}}><planeGeometry args={[16.3,12.9]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/></mesh>
- {places.map(p=><group key={p.id} position={[p.x,.075,p.z]}><mesh rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.34,.44,24]}/><meshBasicMaterial color={p.id==='noor'||p.id==='friend'?'#fff5a0':'#f7f5df'} transparent opacity={.94}/></mesh></group>)}
- {target&&<mesh position={[target.x,.085,target.z]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.19,.31,20]}/><meshBasicMaterial color="#f6b52e" depthTest={false}/></mesh>}
- <PremiumActor actor={avatar} smoothFacing look={personalization.looks[avatar]} p={[s.point.x,.06,s.point.z]} scale={.73} clip={s.moving?'Walk':s.greeting>0?'Wave':'Idle'} gaze={gazePoint?angularDifference(toward(s.point,gazePoint),s.facing):undefined} rotation={s.facing} motion={motion} fallback={<SimpleActor p={s.point} actor={avatar}/>}/>
- <PremiumActor actor="noor" p={[s.companion.point.x,.20,s.companion.point.z]} scale={.93} smoothFacing rotation={s.companion.facing} clip={s.companion.mode==='greet'?'Wave':s.companion.mode==='follow'?'Walk':'Idle'} gaze={noorNear?0:undefined} motion={motion} fallback={<SimpleActor p={s.companion.point} actor="noor"/>}/>
- <PremiumActor actor={friend} p={[friendPoint.x,.06,friendPoint.z]} smoothFacing rotation={friendYaw} scale={.73} clip={friendNear?(s.greeting>0?'Wave':'Idle'):patrol.walking&&!motion?'Walk':'Idle'} gaze={friendNear?0:undefined} motion={motion} fallback={<SimpleActor p={friendPoint} actor={friend}/>}/>
- <VillageStoryDecor ids={displayed}/><VillagePersonalDecor value={personalization}/>
- {Array.from({length:decorations},(_,i)=><group key={i} position={[-6.8+i*.60,.66,5.0]}><mesh><boxGeometry args={[.18,.25,.17]}/><meshStandardMaterial color="#f5bd5c" emissive="#e7ab31" emissiveIntensity={.3}/></mesh><mesh position={[0,-.35,0]}><cylinderGeometry args={[.025,.04,.65,8]}/><meshStandardMaterial color="#936d4f"/></mesh></group>)}</>;
-}
 function MapView({s,avatar,lang,route,choose,displayed,personalization,mood,activities}:{s:Snapshot;avatar:Avatar;lang:Lang;route:(p:Point)=>void;choose:(p:Place)=>void;displayed:QuestId[];personalization:Personalization;mood:Mood;activities:VillageActivities}){
  return <div className={"explore-map "+(mood.night>.65?"map-night":mood.night>.15?"map-golden":"")} aria-label={lang==='id'?'Peta desa interaktif':'Interactive village map'} onClick={e=>{const el=e.currentTarget,r=el.getBoundingClientRect();route({x:(e.clientX-r.left-el.clientLeft)/el.clientWidth*16.4-8.2,z:(e.clientY-r.top-el.clientTop)/el.clientHeight*13-6.5})}}>
  <div className="map-lane north"/><div className="map-lane south"/><div className="map-lane vertical"/><div className="map-lane side west"/><div className="map-lane side east"/><div className="map-plaza"/>
@@ -108,7 +83,7 @@ export function Explore({lang,avatar,motion,webgl,quality,blocked,position,onPla
  const pad=(k:string,label:string,symbol:string)=><button type="button" aria-label={label} className={'pad-key '+k} onPointerDown={e=>{if(!active)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);touch.current.set(e.pointerId,keys[k]);state.current.route=[];setStatus('')}} onPointerUp={e=>touch.current.delete(e.pointerId)} onPointerCancel={e=>touch.current.delete(e.pointerId)} onLostPointerCapture={e=>touch.current.delete(e.pointerId)} onClick={e=>{if(e.detail===0&&active){state.current={...state.current,point:move(state.current.point,keys[k],.12),route:[],facing:Math.atan2(keys[k].x,keys[k].z)};publish()}}}>{symbol}</button>;
  return <section className="explore"><div className="explore-heading"><div><h1>{t('Explore the village','Jelajahi desa')}</h1><p>{t('Walk to a friend or a place to discover something new.','Temui sahabat atau kunjungi tempat untuk menemukan hal baru.')}</p></div><div className="explore-header-actions"><button className="outline explore-reset" onClick={reset}>{t('⌂ Go home','⌂ Pulang')}</button><button className="outline" onClick={onBuilder}>{t("Village builder","Bangun desa")} ✦</button><button className="primary" onClick={onJournal}>{t('Stories & passport','Cerita & paspor')} ▤</button></div></div>
  {notice&&<p role="status" className="explore-reward">{notice}</p>}
- <div className="explore-grid" inert={!!dialog}><div className="explore-card"><div className="explore-stage">{webgl&&quality!=='illustrated'?<SceneCanvas quality={quality} motion={motion} active={active} framing={[11.7,9.6]} fallback={map} environment={mood}><World s={s} avatar={avatar} motion={motion} onRoute={routeTo} decorations={decorations} displayed={quests.displayed} personalization={personalization} mood={mood} activities={activities}/></SceneCanvas>:map}</div>
+ <div className="explore-grid" inert={!!dialog}><div className="explore-card"><div className="explore-stage">{webgl&&quality!=='illustrated'?<LazyVisual lang={lang} fallback={map}><LazyExploreScene quality={quality} motion={motion} active={active} map={map} mood={mood} s={s} avatar={avatar} routeTo={routeTo} decorations={decorations} displayed={quests.displayed} personalization={personalization} activities={activities}/></LazyVisual>:map}</div>
  <div className="explore-toolbar"><div className="near-message"><strong>{near?t('You found '+near.en,'Kamu menemukan '+near.idn):s.route.length?t('On our way…','Sedang menuju…'):t('Choose a destination or walk','Pilih tujuan atau berjalan')}</strong><small>{near?t('Press E or interact','Tekan E atau berinteraksi'):status==='blocked'?t('Try a different place.','Coba tempat lain.'):t('Arrows / WASD · Tap the ground','Panah / WASD · Sentuh tanah')}</small></div><button className="primary interact" ref={interactRef} disabled={!near||!active} onClick={talk}>{t('Interact','Interaksi')} {near?'✦':''}</button></div>
 </div>
  <aside className="explore-side"><div className="explore-directions"><div><h2>{t('Walk','Berjalan')}</h2><p>{t('Hold an arrow','Tahan tombol panah')}</p></div><div className="direction-pad">{pad('ArrowUp',t('Walk north','Berjalan ke utara'),'↑')}{pad('ArrowLeft',t('Walk west','Berjalan ke barat'),'←')}<span className="pad-middle">✦</span>{pad('ArrowRight',t('Walk east','Berjalan ke timur'),'→')}{pad('ArrowDown',t('Walk south','Berjalan ke selatan'),'↓')}</div></div>

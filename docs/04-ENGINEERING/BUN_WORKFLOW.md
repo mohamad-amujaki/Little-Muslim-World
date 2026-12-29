@@ -1,4 +1,8 @@
-# Bun workflow — v0.9 Bun Edition
+# Bun workflow — v0.10.2 Bun Edition
+
+After build and standalone preview, run `bun run dash:art:verify` to check original GLB bounds/byte budget, hash and embed. Rebuild it only when editing its source (`bun run dash:lantern:build`). No dependencies or lock changes.
+
+After `bun run build`, run `bun run performance:verify`. This checks the static/dynamic graph, actual JS sizes and PWA integrity. No new dependencies or lockfile changes. Standalone HTML intentionally inlines all modules and assets and is not a network-loading benchmark.
 
 ## Toolchain contract
 - Package manager: Bun. Validated version 1.5.0, specified in package.json as packageManager.
@@ -40,3 +44,9 @@ V0.9 build includes deterministic generated service worker. After build run bun 
 
 ## V0.9.8
 Dependencies and bun.lock unchanged. After normal build and preview, run bun run creator:preview and bun run creator:verify for the separately generated sample-only HTML.
+
+## V0.9.9
+Run bun run creator:admin (local terminal), creator:admin:verify (HTTP integration), creator:pro:preview (fictional sample). Bun lock unchanged. Preserve Cloudflare static-only config, no deploy.
+
+## V0.10.0 checks
+Run bun install --frozen-lockfile, bun run test, bun run build, bun run pwa:verify, bun run creator:admin:verify, bun run creator:admin:browser:verify, bun run creator:pro:preview, bun run preview:html, bun run creator:preview, bun run creator:verify, bun run assets:verify, bun run world:verify and bun run art:verify. Use bun run creator:admin:browser on actual founder browser separately; its HTTP verification does not prove native browser.

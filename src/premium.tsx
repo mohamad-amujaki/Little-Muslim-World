@@ -8,7 +8,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {KAMIL_WAVE_TIME,isHuman,ASSETS,animationStep,lodFor,type Actor,type Clip,type Expression} from './rig';
 import {useRenderSettings} from './scene';
-import {Wearable} from './personalization-art';
+import {Wearable} from './personalization-3d';
 import type {Look} from './progression';
 
 type P=[number,number,number];
@@ -66,7 +66,7 @@ function Rigged({actor,url,clip,expression,motion=false,look,gaze,showProp=false
  useEffect(()=>()=>{mixer.stopAllAction();mixer.uncacheRoot(model);const skeletons=new Set(model.getObjectsByProperty('isSkinnedMesh',true).map(n=>(n as SkinnedMesh).skeleton));skeletons.forEach(s=>s.dispose())},[mixer,model]);
  useFrame((_,delta)=>{
   if(motion||holdWave||!settings.active)return;
-  const {step,remaining}=animationStep(accumulator.current,delta,settings.detail);accumulator.current=remaining;
+  const {step,remaining}=animationStep(accumulator.current,delta,settings.actorDetail);accumulator.current=remaining;
   if(!step)return;
   mixer.update(step);time.current+=step;updateFace(time.current,step);
   if(prop.current&&rightHand&&leftHand&&current.current){
@@ -85,7 +85,7 @@ function Rigged({actor,url,clip,expression,motion=false,look,gaze,showProp=false
  </group>}{look&&chest&&createPortal(isHuman(actor)?<group scale={actor==='maryam'?.72:.76} position={actor==='maryam'?(look.accessory==='badge'?[-.012,.012,.083]:[.012,-.055,.065]):(look.accessory==='badge'?[-.012,.028,-.044]:[.01,-.008,.004])}><Wearable look={look}/></group>:<Wearable look={look}/>,chest)}</>;
 }
 export function PremiumActor({actor,clip='Idle',expression='Auto',motion=false,p=[0,0,0],scale=1,rotation=0,holdWave=false,fallback=null,loadingFallback,look,gaze,showProp=false,smoothFacing=false}:{actor:Actor;clip?:Clip;expression?:Expression;motion?:boolean;holdWave?:boolean;p?:P;scale?:number;rotation?:number;fallback?:ReactNode;loadingFallback?:ReactNode;look?:Look;gaze?:number;showProp?:boolean;smoothFacing?:boolean}){
- const {detail,active}=useRenderSettings();const group=useRef<Group>(null);const desired=useRef(rotation);desired.current=rotation;const bind=useCallback((node:Group|null)=>{group.current=node;if(node)node.rotation.y=desired.current},[]);const invalidate=useThree(s=>s.invalidate);
+ const {actorDetail:detail,active}=useRenderSettings();const group=useRef<Group>(null);const desired=useRef(rotation);desired.current=rotation;const bind=useCallback((node:Group|null)=>{group.current=node;if(node)node.rotation.y=desired.current},[]);const invalidate=useThree(s=>s.invalidate);
  const smooth=smoothFacing&&!motion&&active;
  useEffect(()=>{if(!smooth&&group.current){group.current.rotation.y=rotation;invalidate()}},[rotation,smooth,invalidate]);
  useFrame((_,dt)=>{if(group.current&&smooth)group.current.rotation.y=followHeading(group.current.rotation.y,rotation,dt)});

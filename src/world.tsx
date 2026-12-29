@@ -60,10 +60,10 @@ function ProceduralCharacter({p=[0,0,0],avatar='zayd',scale=1,motion=false,walki
  {[-1,1].map(n=><group key={n} ref={n<0?leg1:leg2} position={[n*.115,.43,0]}><Ball p={[0,-.14,0]} s={[.105,.20,.115]} color={c.pants}/><Ball p={[0,-.35,.055]} s={[.13,.079,.20]} color="#634d42"/></group>)}
  </group></group>
 }
-export function Character(props:ComponentProps<typeof ProceduralCharacter>){
+export function Character(props:ComponentProps<typeof ProceduralCharacter>&{clip?:import("./rig").Clip;expression?:import("./rig").Expression}){
  const {avatar='zayd',p=[0,0,0],scale=1,rotation=0,motion=false,walking=false,wave=false}=props;
  const look=useGame(s=>s.personalization.looks[avatar]);
- return <PremiumActor actor={avatar} look={look} p={p} scale={scale*.93} rotation={rotation} clip={clipFor(walking,wave)} motion={motion} fallback={<ProceduralCharacter {...props}/>}/>;
+ return <PremiumActor actor={avatar} look={look} p={p} scale={scale*.93} rotation={rotation} clip={props.clip??clipFor(walking,wave)} expression={props.expression} motion={motion} fallback={<ProceduralCharacter {...props}/>}/>;
 }
 const starShape=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2-i*Math.PI/5,r=i%2?.15:.31;const x=Math.cos(a)*r,y=Math.sin(a)*r;i===0?starShape.moveTo(x,y):starShape.lineTo(x,y)}starShape.closePath();
 const starGeometry=new THREE.ExtrudeGeometry(starShape,{depth:.08,bevelEnabled:true,bevelSegments:2,bevelThickness:.035,bevelSize:.027,steps:1,curveSegments:1});

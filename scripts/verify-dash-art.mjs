@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {createHash} from 'node:crypto';
+const bytes=read('public/models/dash-lantern.glb');
+assert.equal(bytes.toString('ascii',0,4),'glTF');
+assert.equal(bytes.readUInt32LE(4),2);
+assert.equal(bytes.readUInt32LE(8),bytes.length);
+const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
+assert.ok(bytes.length<300_000,'lantern byte budget');
+assert.ok(gltf.materials.length<=6&&gltf.materials.some(m=>m.emissiveFactor?.some(x=>x>0)),'emissive material');
+let triangles=0,primitives=0;
+for(const m of gltf.meshes)for(const p of m.primitives){assert.equal(p.mode??4,4);primitives++;triangles+=gltf.accessors[p.indices].count/3;const a=gltf.accessors[p.attributes.POSITION];assert.ok(a.count>0&&a.min.every(Number.isFinite)&&a.max.every(Number.isFinite))}
+assert.ok(triangles<7500&&primitives<=6,'collectible geometry budget');
+assert.ok(!gltf.images?.length&&!gltf.buffers.some(b=>b.uri),'fully embedded and untextured');
+const meta=JSON.parse(read('dist/pwa-meta.json','utf8'));
+assert.ok(meta.files.includes('/models/dash-lantern.glb'));
+assert.equal(meta.integrity['/models/dash-lantern.glb'],'sha256-'+createHash('sha256').update(bytes).digest('base64'));
+const v=JSON.parse(read('package.json','utf8')).version;
+const html=read('preview/Little-Muslim-World-Playable-v'+v+'.html','utf8');assert.ok(html.includes('data:model/gltf-binary;base64,'+bytes.toString('base64')),'standalone embeds entire collectible');
+console.log('PASS original lantern GLB: '+bytes.length+' bytes, '+triangles+' triangles, '+primitives+' primitives, hashed PWA + standalone HTML');

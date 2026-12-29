@@ -1,4 +1,20 @@
-# MASTER PROMPT — Bun Edition v0.9.8 (copy to coding agent)
+# MASTER PROMPT — Bun Edition v0.10.2 (copy to coding agent)
+
+## V0.10.2 contract — Premium Visual Fidelity, Cinematic Ramadan Dash & Adaptive Retina Rendering
+
+Read `docs/04-ENGINEERING/PREMIUM_DASH_RETINA_V0102.md` and `docs/04-ENGINEERING/CREATOR_STUDIO_CLOUD_BLUEPRINT_V0102.md`. Preserve all 8 original GLBs, new original Dash collectible, save v1/42 aggregate counters/12-round scoring and both locales, all lazy boundaries, pause and accessible Illustrated fallback. Auto: Balanced on compact, HD on wide, sustained active samples downshift scenery/shadows before actor Detail; pixel budget and requested antialiasing, no override of manual modes. Reuse authored rig clips with presentation-only result state; no new reward or educational rules. Cloud blueprint only, no deploy, DNS, API, data collection, secrets or cloud resources. Run `bun run dash:art:verify` after preview, plus previous full Bun regression suite. Device/browser QA still a gate.
+
+## V0.10.1 contract — Cross-Device Excellence & Performance Optimization
+
+Read `docs/04-ENGINEERING/CROSS_DEVICE_PERFORMANCE_V0101.md`. Keep five lazy 3D module boundaries and interactive, bilingual illustrated fallbacks, with gameplay state outside Suspense; no Three/R3F in the initial static dependency graph. Auto uses Eco for compact displays and coarse-pointer tablets up to 1100px; only sustained active frame samples may downshift larger Auto scenes. Manual Eco/Detail/Illustrated always win. Keep all 8 GLBs, `bun.lock`, v1 saves, canonical layout, all 42 supervised counters, learning/quest content, local admin privacy/authentication and reviewed exports unchanged. No new tracking/dependencies or deploy. Run `bun run performance:verify` after build in addition to all existing checks; real device and browser regression remain gates.
+
+## V0.10.0 contract — Creator Intelligence & Learning Insights
+
+Founder reported V0.9.9 native browser 6/6 and normal login successful on 29 Dec 2026. Preserve exact hotfix policy. Read docs/04-ENGINEERING/CREATOR_INTELLIGENCE_V0100.md. Scope: local founder-only 25 derived metrics, A/B paired visuals, explicit small-sample withholding, both-round P0 action queue, adult-reviewed POST CSV export. No added capture, storage fields, dependency, child tracker, revenue or deployment. Preserve 42-counter report, workspace v1, guest v1, eight GLBs, gameplay, content and hosting config. Build/test via Bun 1.5.0 frozen; run creator:admin:verify, creator:admin:browser:verify, preview and all existing verifiers. Actual V0.10.0 browser layout/export regression and P23/P24/P26 physical devices/privacy/education/consent/security still required. No real evidence flags auto-marked.
+
+## Current V0.9.9 contract — Creator Studio Pro and local beta preparation
+
+Continue from GitHub main adedcaca04dd4ece384252cbbaac3cbc6a73e2dd; preserve Cloudflare static config and never deploy without founder instruction. Admin is a separate loopback-only tool within this repo, not a rewrite. Read docs/04-ENGINEERING/CREATOR_STUDIO_PRO_V099.md and docs/06-OPERATIONS/PRIVATE_BETA_V099.md. Run Bun frozen install, test, build, pwa:verify, creator:admin:verify, preview:html, creator:preview, creator:pro:preview, creator:verify, art:verify, world:verify, assets:verify. Keep guest save, 8 GLBs, layout, 42 counters and learning content unchanged. Admin authenticates local founder via per-run secret, expiring memory session, strict Origin/Host/CSRF and no-store. No cloud, child IDs, raw tracking, feedback free text, auto-upload, revenue, AI or remote CMS. Store only reviewed aggregate A/B slots, fixed adult tallies, 10 manual readiness flags and allowlisted content pack. .creator-local ignored, admin never in dist. Pack import explicit adult review, tab only, curated links with no reward/save change. Do not claim compliance, verified consent, physical-device QA, actual beta or mastery. P0 gates require founder evidence.
 
 ## Current V0.9.8 contract — onboarding and local Creator Studio
 

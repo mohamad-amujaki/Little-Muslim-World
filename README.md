@@ -1,8 +1,22 @@
-# Little Muslim World — v0.9.8 Bun Edition
+# Little Muslim World — v0.10.2 Bun Edition
 
-**Immersive UX, Cinematic Onboarding, Device Optimization & Creator Analytics Foundation**
+**V0.10.2 — Premium Visual Fidelity & Cinematic Ramadan Dash**
 
-**Baru V0.9.8:** Tur opsional tiga langkah bersama Noor, pemilihan sahabat, panduan navigasi, transisi kamera lembut, kontrol jelajah dekat peta di mobile, Auto Eco berdasarkan sampel FPS, dan Creator Studio lokal. Akses **Untuk orang tua & guru → Saya orang dewasa · Creator Studio**. Statistik mati secara default. Mulai playtest terawasi, mainkan aktivitas, hentikan pencatatan, tinjau agregat lalu ekspor JSON/CSV atau simpan snapshot IndexedDB secara eksplisit. Tidak ada akun anak, ID, data pribadi, raw event log, backend atau tracking jaringan. Mode contoh terpisah dan tidak dapat diekspor. Lihat [Creator analytics](docs/04-ENGINEERING/CREATOR_ANALYTICS_V098.md) dan [Device playtest](docs/06-OPERATIONS/PLAYTEST_V098.md).
+Adaptive retina renderer dengan batas piksel, karakter berlari, gestur tangkap dan selebrasi, kamera dekat/jalur, streetscape modular dan lentera GLB original. [Panduan V0.10.2](docs/04-ENGINEERING/PREMIUM_DASH_RETINA_V0102.md) · [Blueprint Creator Studio Cloud](docs/04-ENGINEERING/CREATOR_STUDIO_CLOUD_BLUEPRINT_V0102.md) (belum dideploy).
+
+**V0.10.1 — Cross-Device Excellence & Performance Optimization**
+
+3D lazy-loading per area, fallback ilustrasi interaktif, Eco otomatis untuk HP/tablet, optimasi responsif Creator Studio. JavaScript awal turun sekitar 69% berdasarkan build (bukan pengukuran waktu muat perangkat). `bun run performance:verify` memeriksa graph, budget dan integritas cache. [Panduan V0.10.1](docs/04-ENGINEERING/CROSS_DEVICE_PERFORMANCE_V0101.md).
+
+**Creator Studio Pro — Creator Intelligence & Learning Insights**
+
+**Baru V0.10.0:** 25 metrik turunan dari 42 counter lama; visual A/B, cakupan data, Learning Insights, antrian P0/P1, feedback/performa, CSV agregat dengan review. Tidak ada tracking baru, cloud, data anak, AI atau perubahan save. Founder mengonfirmasi login 6/6 pada V0.9.9; regresi browser versi ini masih diperlukan. [Panduan V0.10.0](docs/04-ENGINEERING/CREATOR_INTELLIGENCE_V0100.md).
+
+**V0.9.9:** Dashboard founder localhost dalam repo yang sama, kode akses per-run, dua putaran laporan agregat, insight berbasis aturan, feedback dewasa, paket kurasi cerita/Arabic Adventure dan 10 checklist private beta. Jalankan bun run creator:admin lalu buka http://127.0.0.1:4174/studio/ dan gunakan kode akses dari terminal. Jangan expose admin ke LAN/internet/Cloudflare. Game tetap tanpa tracking otomatis dan tidak terhubung ke admin. Lihat [Creator Studio Pro](docs/04-ENGINEERING/CREATOR_STUDIO_PRO_V099.md) dan [Plan private beta](docs/06-OPERATIONS/PRIVATE_BETA_V099.md). Basis GitHub main adedcaca04dd4ece384252cbbaac3cbc6a73e2dd.
+
+**Verifikasi browser Creator Studio (setelah Login Hotfix 2):** hentikan admin normal, jalankan `bun run creator:admin:browser`, lalu ikuti instruksi terminal di jendela privat. Enam tahap diperiksa terhadap workspace sementara, tanpa memodifikasi statistik asli. Jangan impor data nyata. Lihat [panduan browser](docs/04-ENGINEERING/CREATOR_STUDIO_PRO_V099.md#isolated-browser-verification).
+
+**Sebelumnya V0.9.8:** Tur opsional tiga langkah bersama Noor, pemilihan sahabat, panduan navigasi, transisi kamera lembut, kontrol jelajah dekat peta di mobile, Auto Eco berdasarkan sampel FPS, dan Creator Studio lokal. Akses **Untuk orang tua & guru → Saya orang dewasa · Creator Studio**. Statistik mati secara default. Mulai playtest terawasi, mainkan aktivitas, hentikan pencatatan, tinjau agregat lalu ekspor JSON/CSV atau simpan snapshot IndexedDB secara eksplisit. Tidak ada akun anak, ID, data pribadi, raw event log, backend atau tracking jaringan. Mode contoh terpisah dan tidak dapat diekspor. Lihat [Creator analytics](docs/04-ENGINEERING/CREATOR_ANALYTICS_V098.md) dan [Device playtest](docs/06-OPERATIONS/PLAYTEST_V098.md).
 
 **Sebelumnya V0.9.7:** [Galeri desa](art/village/index.html), model GLB lingkungan Detail/Eco baru, sumber Blender, suasana siang/senja/malam dan siklus opsional, aktivitas air mancur, menyiram bunga dan menyalakan lentera, gerakan sahabat lokal serta audio lingkungan opt-in. Seluruh aktivitas desa tersedia di 3D atau peta 2D, tidak menghasilkan mata uang/reward dan tidak menambah schema save. Mulai di Jelajahi desa → Suasana desa. [Playtest](docs/06-OPERATIONS/VILLAGE_PLAYTEST_V097.md).
 
@@ -14,11 +28,11 @@ Little Muslim World dikembangkan untuk anak Muslim usia 5–12 tahun dalam bahas
 
 ## 1. Mulai di sini
 
-Ekstrak ZIP, lalu buka folder **Little-Muslim-World** (folder yang mengandung `package.json`, `AGENTS.md`, dan `CLAUDE.md`) sebagai workspace di Codex, Claude Code, atau editor lokal. Jangan membuka folder `src` atau `docs` saja. Tidak perlu menggabungkan file lagi.
+Clone/pull repository sendiri atau ekstrak snapshot, lalu buka folder **Little-Muslim-World** (folder yang mengandung `package.json`, `AGENTS.md`, dan `CLAUDE.md`) sebagai workspace di Codex, Claude Code, atau editor lokal. Jangan membuka folder `src` atau `docs` saja. Tidak perlu menggabungkan file lagi.
 
 ### Pilihan A — mainkan demo tanpa setup project
 
-Buka `preview/Little-Muslim-World-Playable-v0.9.8.html` menggunakan browser laptop. Demo v0.9.8 ini bisa dibuka langsung untuk meninjau tampilan. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser. Untuk pratinjau khusus, buka `preview/Little-Muslim-World-Creator-Studio-Preview-v0.9.8.html` (hanya data fiktif, EN/ID, tanpa ekspor atau playtest).
+Buka `preview/Little-Muslim-World-Playable-v0.10.2.html` menggunakan browser laptop. Demo v0.10.2 ini bisa dibuka langsung untuk meninjau tampilan. Penyimpanan lokal pada skema file:// dapat dibatasi oleh browser. Untuk pratinjau khusus, buka `preview/Little-Muslim-World-Creator-Studio-Pro-v0.10.2.html` (hanya data fiktif, EN/ID, tanpa ekspor atau playtest).
 
 ### Pilihan B — jalankan production build yang sudah tersedia
 

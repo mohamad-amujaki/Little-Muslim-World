@@ -360,3 +360,27 @@ footer button,.studio-link{min-height:44px}.motion-option{min-height:48px}.motio
 .creator-footer{font-size:.76rem;color:#5c7264}
 @media(max-width:860px){.creator-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.creator-callout{grid-template-columns:minmax(0,1fr)}.creator-callout-actions{justify-content:flex-start}.creator-devices .creator-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.creator-page{padding-top:16px;gap:12px}.creator-header{flex-direction:column;align-items:stretch;gap:9px}.creator-header-right{justify-content:space-between}.creator-columns{grid-template-columns:minmax(0,1fr)}.creator-card{padding:13px}.creator-kpi{padding:11px}.creator-callout{padding:16px;gap:11px}.creator-callout-actions button{flex:1 1 100%;min-width:0;white-space:normal}.creator-card-head span{max-width:46%}.creator-report-actions button{flex:1 1 135px}.creator-disclosure dl{grid-template-columns:1fr}}
+
+/* V0.9.9 curated suggestions, never a timed promotion or reward gate. */
+.curated-spotlight{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.25rem;background:#e9f2e7;border:1px solid #b9d6c4;border-radius:1.35rem;margin:1rem 0;color:#17483e}
+.curated-spotlight h2{font-size:1.25rem;margin:.2rem 0}.curated-spotlight p{font-size:.9rem;margin:.4rem 0}.spotlight-kicker{color:#8b6822}
+.spotlight-choices{display:flex;gap:.5rem;flex-wrap:wrap}.spotlight-choices button{min-height:44px;text-align:left;display:flex;align-items:center;gap:.5rem;background:#fffdf8}
+.spotlight-tools{margin:1.1rem 0}.spotlight-tools h2{margin-top:0}.spotlight-review{background:#edf4ef;padding:1rem;border-radius:.75rem;margin:.75rem 0}.spotlight-tools p{overflow-wrap:anywhere}
+@media(max-width:700px){.curated-spotlight{align-items:stretch;flex-direction:column}.spotlight-choices{display:grid;grid-template-columns:1fr}.spotlight-choices button{width:100%}}
+
+/* V0.10.1: keep the illustrated interaction at the same size while 3D code loads. */
+.lazy-visual{position:relative;width:100%;height:100%;min-width:0}
+.lazy-visual-status{position:absolute;z-index:2;bottom:8px;left:50%;transform:translateX(-50%);max-width:calc(100% - 16px);white-space:normal;text-align:center;padding:5px 10px;border-radius:12px;background:#fcf8ebf2;color:#315d53;font-size:.78rem;font-weight:600;line-height:1.3;pointer-events:none;box-shadow:0 2px 8px #26544b24}
+@media (max-width:480px){.lazy-visual-status{font-size:.72rem}}
+
+/* Ramadan Dash — camera options are DOM controls, not GPU content. */
+.cinematic-runner{background:#d9e8d3;border:1px solid #d6c9ac;border-radius:22px;overflow:hidden;isolation:isolate}
+.dash-camera-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px auto 0;font-size:.83rem}
+.dash-camera-controls>span{color:var(--dark);font-weight:700}
+.dash-camera-controls button{min-height:44px;padding:6px 14px}
+.dash-camera-controls button[aria-pressed=true]{background:#e0f0e6;border-color:#72a78d;color:#21564b}
+.runner-finished .game-cover{align-items:flex-start;padding-top:10px;background:linear-gradient(180deg,#eaf1e6b0 0%,transparent 70%)}
+.runner-finished .game-popup{max-width:min(310px,96%);padding:12px 16px}
+.runner-finished .game-popup .big-emoji{font-size:24px}
+.runner-finished .game-popup h2{font-size:1.15rem;margin:4px 0}
+.runner-finished .game-popup p{margin:4px 0 8px}

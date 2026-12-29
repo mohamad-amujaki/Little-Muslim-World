@@ -16,3 +16,6 @@ V0.9: parent-triggered asset cache only, no user data caching or outbound reques
 
 ## V0.9.8 Creator Studio
 No background tracking or external sending. Explicit adult-started supervised local playtest counts only, visible stop, stop on adult area/reload. No identifiers, time, raw events, answers or position. Explicit adult-reviewed save/download; separate sample, strict import, deletion. Adult gate is not authentication or verified consent. Review any pilot and downstream report use before collection from children.
+
+## V0.9.9 boundary
+No auto collection, profile, free text, contact. Local founder authentication is not parental consent. Aggregate files can remain sensitive. Qualified privacy/education/security review before pilot. Never expose admin or commit .creator-local.

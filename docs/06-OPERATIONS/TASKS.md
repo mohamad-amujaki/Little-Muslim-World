@@ -38,5 +38,27 @@
 | P24 | P0 | Creator Studio privacy and real-device review | Actual iPhone/Android/iPad/laptop supervised playtest, consent/privacy review, verify zero normal counts, stop, export JSON/CSV, IndexedDB denied storage, no upload |
 | D01 | P0 | Hosting Cloudflare di game-edukatif-anak.my.id | Live sejak 28 Desember 2026 dan lolos smoke test. Always Use HTTPS aktif. Masih terbuka: uji perangkat fisik dan review P23/P24. Lihat DEPLOY_CLOUDFLARE.md |
 
+| P25 | Done (prototype) | Creator Studio Pro + curated content pack | Local login, HTTP smoke, A/B reports, feedback, curated suggestions, no upload |
+| P25a | Done — founder-reported V0.9.9 | Creator Studio native-form login hotfix | Founder reported 6/6 and normal login successful 29 Dec 2026; does not close other readiness gates |
+| P27 | Done (prototype) | V0.10.0 Creator Intelligence | 25 derived metrics; small denominator cells withheld; stable A/B, both-round P0 queue, reviewed POST CSV; build and tests |
+| P28 | P0 | V0.10.0 actual-browser regression | 6/6, bilingual paired metrics, native CSV, auth and mobile/desktop admin readability; separate from real-device game QA |
+| P26 | P0 | Independent security/privacy review, physical devices and private beta | Real device evidence, review consent/content before voluntary pilot; no public deployment |
+
 ## 20 hours
 0–2 read and test; 2–5 setup/architecture; 5–8 scene and camera; 8–11 game logic; 11–14 UX and accessibility; 14–17 data/rewards and localization; 17–20 QA/deployment. Timebox, learn only what blocks the next increment.
+
+## V0.10.1
+
+| ID | Priority | Task | Acceptance |
+|---|---|---|---|
+| P29 | Done (prototype) | Lazy visual boundaries and performance budgets | Build graph excludes eager Three/R3F; five dynamic modules; every JS chunk at most 500 kB; full PWA integrity; 294/294 Vitest |
+| P30 | P0 | Real-device + network regression | Checklist in CROSS_DEVICE_PERFORMANCE_V0101.md: slow network, chunk failure, offline, touch, frame time/first usable screen; iOS Safari, iPad, Android, laptop |
+| P31 | P0 | Creator Studio browser regression | Retest native 6/6, normal login, responsive layout, two-round insights/CSV with fictional data; HTTP smoke is not native browser evidence |
+
+## V0.10.2
+
+| ID | Priority | Task | Acceptance |
+|---|---|---|---|
+| P32 | Done (prototype) | Cinematic Dash, Retina graphics | Pure policy/camera/reward tests, GLB offline/standalone, build and performance gate; prior save/analytics unchanged |
+| P33 | P0 | Physical device validation | Real Android/iPhone/iPad/laptop sharpness, FPS, touch, camera, fallback, full 12-round score and offline review per PREMIUM_DASH_RETINA_V0102.md |
+| P34 | Planned | Creator Studio Cloud Edition | Blueprint approved only; implement Worker/D1/Access locally next, security/privacy gate before cloud provisioning or deployment |

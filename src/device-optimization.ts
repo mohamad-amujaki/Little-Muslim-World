@@ -1,7 +1,7 @@
 // No hardware fingerprinting: only current viewport and measured active frames.
-export type DisplayHints={height?:number;coarse?:boolean;downshifted?:boolean};
+export type DisplayHints={height?:number;coarse?:boolean;downshifted?:boolean;level?:number};
 export function compactDisplay(width:number,hints:DisplayHints={}){
- return width<820||(hints.coarse===true&&typeof hints.height==='number'&&hints.height<600);
+ return width<820||(hints.coarse===true&&(width<=1100||(typeof hints.height==='number'&&hints.height<600)));
 }
 export type Adaptive={warmup:number;low:number;eco:boolean};
 export const freshAdaptive=():Adaptive=>({warmup:0,low:0,eco:false});
