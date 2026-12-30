@@ -33,7 +33,7 @@ const reviewedReport=()=>{const r=emptyReport();r.counts.runs=5;r.counts.wideRun
 beforeAll(async()=>{
  keys=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
  const jwk={...await crypto.subtle.exportKey('jwk',keys.publicKey),kid:'fixture-key',alg:'RS256',use:'sig'};
- vi.stubGlobal('fetch',vi.fn(async(url:string,init:RequestInit)=>{expect(url).toBe(issuer+'/cdn-cgi/access/certs');expect(init.redirect).toBe('error');return Response.json({keys:[jwk]})}));
+ vi.stubGlobal('fetch',vi.fn(async(url:string,init:RequestInit)=>{expect(url).toBe(issuer+'/cdn-cgi/access/certs');expect(init.redirect).toBe('manual');return Response.json({keys:[jwk]})}));
  token=await signed();
 });
 afterAll(()=>vi.unstubAllGlobals());
@@ -49,6 +49,11 @@ describe('Creator Studio Cloud signed Access gate',()=>{
  it('requires real configured issuer, audience, owner and secret',async()=>{env.CSRF_SECRET='';expect((await call()).status).toBe(503)});
  it.each([['issuer',{iss:'https://evil.cloudflareaccess.com'}],['audience',{aud:['b'.repeat(64)]}],['email',{email:'other@fixture.test'}],['service token',{type:'org'}],['expired',{exp:1}],['not yet valid',{nbf:4102444800}],['future issue',{iat:4102444800}],['missing subject',{sub:''}]])('denies %s claim',async(_name,patch)=>{const bad=await signed({...claims(),email:env.FOUNDER_EMAIL,...patch});expect((await call('/studio/',bad)).status).toBe(401);expect(db.reads).toBe(0)});
  it('denies tampered signature and unknown kid',async()=>{const [h,p,s]=token.split('.');expect((await call('/studio/',h+'.'+p+'.'+(s[0]==='A'?'B':'A')+s.slice(1))).status).toBe(401);expect((await call('/studio/',await signed({...claims(),email:env.FOUNDER_EMAIL},{alg:'RS256',kid:'unknown',typ:'JWT'}))).status).toBe(401)});
+ it('fails closed when the signing-key endpoint redirects',async()=>{
+  vi.resetModules();const fresh=await import('./auth'),before=globalThis.fetch;
+  vi.stubGlobal('fetch',vi.fn(async()=>new Response(null,{status:302,headers:{Location:'https://evil.example/certs'}})));
+  try{expect(await fresh.verifyAccess(req(),env)).toBeNull();expect(globalThis.fetch).toHaveBeenCalledTimes(1)}finally{vi.stubGlobal('fetch',before)}
+ });
  it('rejects algorithm confusion',async()=>{expect((await call('/studio/',await signed({...claims(),email:env.FOUNDER_EMAIL},{alg:'none',kid:'fixture-key',typ:'JWT'}))).status).toBe(401)});
  it('serves authenticated empty dashboard without persistence',async()=>{const r=await call();expect(r.status).toBe(200);expect(r.headers.get('cache-control')).toContain('no-store');expect(r.headers.get('content-security-policy')).toContain("form-action 'self'");expect(await r.text()).toContain('ZERO TRUST');expect(db.row).toBeNull();expect(db.writes).toBe(0)});
  it('applies rate limiting, never reads DB on denial',async()=>{env.STUDIO_RATE_LIMIT={limit:async()=>({success:false})};const r=await call();expect(r.status).toBe(429);expect(db.reads).toBe(0)});
